@@ -24,10 +24,10 @@ function ha_ajax_filter_tours_handler()
     $paged = isset($_POST['paged']) ? max(1, intval($_POST['paged'])) : 1;
 
     $args = array(
-        'post_type'      => 'tours',
-        'post_status'    => 'publish',
+        'post_type' => 'tours',
+        'post_status' => 'publish',
         'posts_per_page' => 12,
-        'paged'          => $paged,
+        'paged' => $paged,
     );
 
     // Search query
@@ -41,16 +41,16 @@ function ha_ajax_filter_tours_handler()
             $args['tax_query'] = array(
                 array(
                     'taxonomy' => 'tour_cats',
-                    'field'    => 'term_id',
-                    'terms'    => intval($tour_cat),
+                    'field' => 'term_id',
+                    'terms' => intval($tour_cat),
                 ),
             );
         } else {
             $args['tax_query'] = array(
                 array(
                     'taxonomy' => 'tour_cats',
-                    'field'    => 'slug',
-                    'terms'    => $tour_cat,
+                    'field' => 'slug',
+                    'terms' => $tour_cat,
                 ),
             );
         }
@@ -61,9 +61,9 @@ function ha_ajax_filter_tours_handler()
 
     if ($price_max >= 0 && $price_max >= $price_min) {
         $meta_query[] = array(
-            'key'     => 'price_tour',
-            'value'   => array($price_min, $price_max),
-            'type'    => 'NUMERIC',
+            'key' => 'price_tour',
+            'value' => array($price_min, $price_max),
+            'type' => 'NUMERIC',
             'compare' => 'BETWEEN',
         );
     }
@@ -76,25 +76,25 @@ function ha_ajax_filter_tours_handler()
     switch ($sort) {
         case 'price_low':
             $args['meta_key'] = 'price_tour';
-            $args['orderby']  = 'meta_value_num';
-            $args['order']    = 'ASC';
+            $args['orderby'] = 'meta_value_num';
+            $args['order'] = 'ASC';
             break;
         case 'price_high':
             $args['meta_key'] = 'price_tour';
-            $args['orderby']  = 'meta_value_num';
-            $args['order']    = 'DESC';
+            $args['orderby'] = 'meta_value_num';
+            $args['order'] = 'DESC';
             break;
         case 'newest':
             $args['orderby'] = 'date';
-            $args['order']   = 'DESC';
+            $args['order'] = 'DESC';
             break;
         case 'title_az':
             $args['orderby'] = 'title';
-            $args['order']   = 'ASC';
+            $args['order'] = 'ASC';
             break;
         default:
             $args['orderby'] = 'menu_order date';
-            $args['order']   = 'DESC';
+            $args['order'] = 'DESC';
             break;
     }
 
@@ -115,10 +115,10 @@ function ha_ajax_filter_tours_handler()
     $pagination = ob_get_clean();
 
     wp_send_json_success(array(
-        'html'       => $html,
+        'html' => $html,
         'pagination' => $pagination,
-        'count'      => $query->found_posts,
-        'max_pages'  => $query->max_num_pages,
+        'count' => $query->found_posts,
+        'max_pages' => $query->max_num_pages,
     ));
 }
 
@@ -139,10 +139,10 @@ function ha_ajax_filter_cars_handler()
     $paged = isset($_POST['paged']) ? max(1, intval($_POST['paged'])) : 1;
 
     $args = array(
-        'post_type'      => 'cars',
-        'post_status'    => 'publish',
+        'post_type' => 'cars',
+        'post_status' => 'publish',
         'posts_per_page' => 9,
-        'paged'          => $paged,
+        'paged' => $paged,
     );
 
     // Search query
@@ -163,8 +163,8 @@ function ha_ajax_filter_cars_handler()
         $args['tax_query'] = array(
             array(
                 'taxonomy' => $tax_to_use,
-                'field'    => is_numeric($car_cat) ? 'term_id' : 'slug',
-                'terms'    => is_numeric($car_cat) ? intval($car_cat) : $car_cat,
+                'field' => is_numeric($car_cat) ? 'term_id' : 'slug',
+                'terms' => is_numeric($car_cat) ? intval($car_cat) : $car_cat,
             ),
         );
     }
@@ -174,9 +174,9 @@ function ha_ajax_filter_cars_handler()
 
     if ($price_max >= 0 && $price_max >= $price_min) {
         $meta_query[] = array(
-            'key'     => 'price_car',
-            'value'   => array($price_min, $price_max),
-            'type'    => 'NUMERIC',
+            'key' => 'price_car',
+            'value' => array($price_min, $price_max),
+            'type' => 'NUMERIC',
             'compare' => 'BETWEEN',
         );
     }
@@ -189,25 +189,25 @@ function ha_ajax_filter_cars_handler()
     switch ($sort) {
         case 'price_low':
             $args['meta_key'] = 'price_car';
-            $args['orderby']  = 'meta_value_num';
-            $args['order']    = 'ASC';
+            $args['orderby'] = 'meta_value_num';
+            $args['order'] = 'ASC';
             break;
         case 'price_high':
             $args['meta_key'] = 'price_car';
-            $args['orderby']  = 'meta_value_num';
-            $args['order']    = 'DESC';
+            $args['orderby'] = 'meta_value_num';
+            $args['order'] = 'DESC';
             break;
         case 'newest':
             $args['orderby'] = 'date';
-            $args['order']   = 'DESC';
+            $args['order'] = 'DESC';
             break;
         case 'title_az':
             $args['orderby'] = 'title';
-            $args['order']   = 'ASC';
+            $args['order'] = 'ASC';
             break;
         default:
             $args['orderby'] = 'menu_order date';
-            $args['order']   = 'DESC';
+            $args['order'] = 'DESC';
             break;
     }
 
@@ -228,10 +228,10 @@ function ha_ajax_filter_cars_handler()
     $pagination = ob_get_clean();
 
     wp_send_json_success(array(
-        'html'       => $html,
+        'html' => $html,
         'pagination' => $pagination,
-        'count'      => $query->found_posts,
-        'max_pages'  => $query->max_num_pages,
+        'count' => $query->found_posts,
+        'max_pages' => $query->max_num_pages,
     ));
 }
 
@@ -242,15 +242,15 @@ function ha_ajax_filter_posts_handler()
 {
     check_ajax_referer('ha_filter_posts', 'nonce');
 
-    $s        = isset($_POST['s']) ? sanitize_text_field(wp_unslash($_POST['s'])) : '';
+    $s = isset($_POST['s']) ? sanitize_text_field(wp_unslash($_POST['s'])) : '';
     $category = isset($_POST['category']) ? sanitize_text_field(wp_unslash($_POST['category'])) : (isset($_POST['post_cat']) ? sanitize_text_field(wp_unslash($_POST['post_cat'])) : 'all');
-    $paged    = isset($_POST['paged']) ? max(1, intval($_POST['paged'])) : 1;
+    $paged = isset($_POST['paged']) ? max(1, intval($_POST['paged'])) : 1;
 
     $args = array(
-        'post_type'      => 'post',
-        'post_status'    => 'publish',
+        'post_type' => 'post',
+        'post_status' => 'publish',
         'posts_per_page' => 12,
-        'paged'          => $paged,
+        'paged' => $paged,
     );
 
     // Search query
@@ -271,8 +271,8 @@ function ha_ajax_filter_posts_handler()
             $args['tax_query'] = array(
                 array(
                     'taxonomy' => 'category',
-                    'field'    => 'term_id',
-                    'terms'    => $selected_term->term_id,
+                    'field' => 'term_id',
+                    'terms' => $selected_term->term_id,
                 ),
             );
         }
@@ -302,10 +302,10 @@ function ha_ajax_filter_posts_handler()
     $pagination = ob_get_clean();
 
     wp_send_json_success(array(
-        'html'          => $html,
-        'pagination'    => $pagination,
-        'count'         => $query->found_posts,
-        'max_pages'     => $query->max_num_pages,
+        'html' => $html,
+        'pagination' => $pagination,
+        'count' => $query->found_posts,
+        'max_pages' => $query->max_num_pages,
         'category_name' => $selected_term ? $selected_term->name : '',
     ));
 }
@@ -321,9 +321,9 @@ function ha_ajax_check_availability_handler()
         wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
     }
 
-    $post_id  = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
-    $date     = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults   = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
+    $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
     $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id) {
@@ -355,7 +355,7 @@ function ha_ajax_check_availability_handler()
     if (empty($tour_options)) {
         wp_reset_postdata();
         wp_send_json_success(array(
-            'html'  => '',
+            'html' => '',
             'count' => 0,
         ));
     }
@@ -367,7 +367,7 @@ function ha_ajax_check_availability_handler()
     wp_reset_postdata();
 
     wp_send_json_success(array(
-        'html'  => $html,
+        'html' => $html,
         'count' => count($tour_options),
     ));
 }
@@ -383,11 +383,11 @@ function ha_ajax_process_booking_handler()
         wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
     }
 
-    $post_id   = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
+    $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $option_id = isset($_POST['option_id']) ? intval($_POST['option_id']) : -1;
-    $date      = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults    = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
-    $children  = isset($_POST['children']) ? intval($_POST['children']) : 0;
+    $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id || $option_id < 0 || empty($date)) {
         wp_send_json_error(array('message' => __('Invalid booking details.', 'ha')));
@@ -419,14 +419,14 @@ function ha_ajax_process_booking_handler()
     $selected_option = $tour_options[$option_id];
     $token = bin2hex(random_bytes(16));
     $booking_data = array(
-        'tour_id'     => $post_id,
-        'option_id'   => $option_id,
+        'tour_id' => $post_id,
+        'option_id' => $option_id,
         'option_name' => $selected_option['name'] ?? '',
-        'date'        => $date,
-        'date_visit'  => $date,
-        'adults'      => $adults,
-        'children'    => $children,
-        'created_at'  => current_time('mysql'),
+        'date' => $date,
+        'date_visit' => $date,
+        'adults' => $adults,
+        'children' => $children,
+        'created_at' => current_time('mysql'),
     );
 
     set_transient('ha_booking_' . $token, $booking_data, HOUR_IN_SECONDS);
@@ -440,9 +440,9 @@ function ha_ajax_process_booking_handler()
 
     $checkout_url = home_url('/checkout/');
     $checkout_pages = get_pages(array(
-        'meta_key'   => '_wp_page_template',
+        'meta_key' => '_wp_page_template',
         'meta_value' => 'checkout-template.php',
-        'number'     => 1,
+        'number' => 1,
     ));
     if (empty($checkout_pages)) {
         $page_by_path = get_page_by_path('checkout');
@@ -458,7 +458,7 @@ function ha_ajax_process_booking_handler()
 
     wp_send_json_success(array(
         'redirect_url' => add_query_arg('token', $token, $checkout_url),
-        'token'        => $token,
+        'token' => $token,
     ));
 }
 
@@ -473,9 +473,9 @@ function ha_ajax_check_car_availability_handler()
         wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
     }
 
-    $post_id  = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
-    $date     = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults   = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
+    $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
     $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id) {
@@ -508,8 +508,8 @@ function ha_ajax_check_car_availability_handler()
 
     if (empty($car_options) || !is_array($car_options)) {
         wp_send_json_success(array(
-            'html'          => '',
-            'count'         => 0,
+            'html' => '',
+            'count' => 0,
             'total_options' => 0,
         ));
     }
@@ -525,20 +525,20 @@ function ha_ajax_check_car_availability_handler()
 
     ob_start();
     get_template_part('template-parts/single-car/car-options', null, array(
-        'post_id'          => $post_id,
-        'date'             => $date,
-        'adults'           => $adults,
-        'children'         => $children,
+        'post_id' => $post_id,
+        'date' => $date,
+        'adults' => $adults,
+        'children' => $children,
         'total_passengers' => $total_passengers,
-        'options'          => $car_options,
-        'suitable_count'   => $suitable_count,
+        'options' => $car_options,
+        'suitable_count' => $suitable_count,
     ));
     $html = ob_get_clean();
 
     wp_send_json_success(array(
-        'html'             => $html,
-        'count'            => $suitable_count,
-        'total_options'    => count($car_options),
+        'html' => $html,
+        'count' => $suitable_count,
+        'total_options' => count($car_options),
         'total_passengers' => $total_passengers,
     ));
 }
@@ -554,11 +554,11 @@ function ha_ajax_process_car_booking_handler()
         wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
     }
 
-    $post_id   = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
+    $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $option_id = isset($_POST['option_id']) ? intval($_POST['option_id']) : -1;
-    $date      = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults    = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
-    $children  = isset($_POST['children']) ? intval($_POST['children']) : 0;
+    $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id || $option_id < 0 || empty($date)) {
         wp_send_json_error(array('message' => __('Invalid car booking details.', 'ha')));
@@ -612,21 +612,21 @@ function ha_ajax_process_car_booking_handler()
 
     $token = bin2hex(random_bytes(16));
     $booking_data = array(
-        'booking_type'     => 'cars',
-        'tour_id'          => $post_id,
-        'car_id'           => $post_id,
-        'option_id'        => $option_id,
-        'option_name'      => !empty($selected_option['name']) ? $selected_option['name'] : ha_get_car_type_label($capacity),
-        'vehicle_type'     => $capacity,
-        'date'             => $date,
-        'date_visit'       => $date,
-        'adults'           => $adults,
-        'children'         => $children,
-        'total_pax'        => $total_passengers,
+        'booking_type' => 'cars',
+        'tour_id' => $post_id,
+        'car_id' => $post_id,
+        'option_id' => $option_id,
+        'option_name' => !empty($selected_option['name']) ? $selected_option['name'] : ha_get_car_type_label($capacity),
+        'vehicle_type' => $capacity,
+        'date' => $date,
+        'date_visit' => $date,
+        'adults' => $adults,
+        'children' => $children,
+        'total_pax' => $total_passengers,
         'total_passengers' => $total_passengers,
-        'price'            => $total_price,
-        'total_price'      => $total_price,
-        'created_at'       => current_time('mysql'),
+        'price' => $total_price,
+        'total_price' => $total_price,
+        'created_at' => current_time('mysql'),
     );
 
     set_transient('ha_booking_' . $token, $booking_data, HOUR_IN_SECONDS);
@@ -640,9 +640,9 @@ function ha_ajax_process_car_booking_handler()
 
     $checkout_url = home_url('/checkout/');
     $checkout_pages = get_pages(array(
-        'meta_key'   => '_wp_page_template',
+        'meta_key' => '_wp_page_template',
         'meta_value' => 'checkout-template.php',
-        'number'     => 1,
+        'number' => 1,
     ));
     if (empty($checkout_pages)) {
         $page_by_path = get_page_by_path('checkout');
@@ -658,7 +658,7 @@ function ha_ajax_process_car_booking_handler()
 
     wp_send_json_success(array(
         'redirect_url' => add_query_arg('token', $token, $checkout_url),
-        'token'        => $token,
+        'token' => $token,
     ));
 }
 
@@ -688,14 +688,14 @@ function ha_ajax_submit_checkout_handler()
     }
 
     // Extract and sanitize customer info
-    $customer_name     = isset($_POST['customer_name']) ? sanitize_text_field(wp_unslash($_POST['customer_name'])) : '';
-    $customer_email    = isset($_POST['customer_email']) ? sanitize_email(wp_unslash($_POST['customer_email'])) : '';
-    $customer_phone    = isset($_POST['customer_phone']) ? sanitize_text_field(wp_unslash($_POST['customer_phone'])) : '';
-    $customer_pickup   = isset($_POST['customer_pickup']) ? sanitize_text_field(wp_unslash($_POST['customer_pickup'])) : '';
-    $customer_dropoff  = isset($_POST['customer_dropoff']) ? sanitize_text_field(wp_unslash($_POST['customer_dropoff'])) : '';
-    $customer_country  = isset($_POST['customer_country']) ? sanitize_text_field(wp_unslash($_POST['customer_country'])) : '';
+    $customer_name = isset($_POST['customer_name']) ? sanitize_text_field(wp_unslash($_POST['customer_name'])) : '';
+    $customer_email = isset($_POST['customer_email']) ? sanitize_email(wp_unslash($_POST['customer_email'])) : '';
+    $customer_phone = isset($_POST['customer_phone']) ? sanitize_text_field(wp_unslash($_POST['customer_phone'])) : '';
+    $customer_pickup = isset($_POST['customer_pickup']) ? sanitize_text_field(wp_unslash($_POST['customer_pickup'])) : '';
+    $customer_dropoff = isset($_POST['customer_dropoff']) ? sanitize_text_field(wp_unslash($_POST['customer_dropoff'])) : '';
+    $customer_country = isset($_POST['customer_country']) ? sanitize_text_field(wp_unslash($_POST['customer_country'])) : '';
     $customer_messages = isset($_POST['customer_messages']) ? sanitize_textarea_field(wp_unslash($_POST['customer_messages'])) : '';
-    $payment_method    = isset($_POST['payment_method']) ? sanitize_text_field(wp_unslash($_POST['payment_method'])) : 'pay_on_arrival';
+    $payment_method = isset($_POST['payment_method']) ? sanitize_text_field(wp_unslash($_POST['payment_method'])) : 'pay_on_arrival';
 
     if (empty($customer_name) || empty($customer_email) || empty($customer_phone) || empty($customer_pickup) || empty($customer_dropoff)) {
         wp_send_json_error(array('message' => __('Please fill in all required fields.', 'ha')));
@@ -706,9 +706,9 @@ function ha_ajax_submit_checkout_handler()
     }
 
     // Re-validate tour & option details from DB
-    $tour_id   = isset($booking_data['tour_id']) ? intval($booking_data['tour_id']) : 0;
+    $tour_id = isset($booking_data['tour_id']) ? intval($booking_data['tour_id']) : 0;
     $option_id = isset($booking_data['option_id']) ? intval($booking_data['option_id']) : 0;
-    $tour      = get_post($tour_id);
+    $tour = get_post($tour_id);
 
     if (!$tour) {
         wp_send_json_error(array('message' => __('The selected tour or vehicle is no longer available.', 'ha')));
@@ -716,8 +716,8 @@ function ha_ajax_submit_checkout_handler()
 
     $is_car_booking = (isset($booking_data['booking_type']) && $booking_data['booking_type'] === 'cars') || ($tour->post_type === 'cars');
 
-    $adults    = isset($booking_data['adults']) ? max(1, intval($booking_data['adults'])) : 2;
-    $children  = isset($booking_data['children']) ? max(0, intval($booking_data['children'])) : 0;
+    $adults = isset($booking_data['adults']) ? max(1, intval($booking_data['adults'])) : 2;
+    $children = isset($booking_data['children']) ? max(0, intval($booking_data['children'])) : 0;
     $total_pax = $adults + $children;
 
     if ($is_car_booking) {
@@ -741,9 +741,9 @@ function ha_ajax_submit_checkout_handler()
         }
 
         // Price is calculated strictly per vehicle/option
-        $pricing            = ha_calculate_car_price($selected_option, $adults, $children, $tour_id);
-        $price_per_person   = $pricing['price'];
-        $total_price        = $pricing['total_price'];
+        $pricing = ha_calculate_car_price($selected_option, $adults, $children, $tour_id);
+        $price_per_person = $pricing['price'];
+        $total_price = $pricing['total_price'];
         $is_price_available = $pricing['is_price_available'];
     } else {
         $tour_options = get_field('tour_options', $tour_id);
@@ -751,20 +751,20 @@ function ha_ajax_submit_checkout_handler()
             wp_send_json_error(array('message' => __('The selected tour option is no longer available.', 'ha')));
         }
 
-        $selected_option    = $tour_options[$option_id];
-        $pricing            = ha_calculate_tour_price($selected_option, $adults, $children, $tour_id);
-        $price_per_person   = $pricing['price_per_person'];
-        $total_price        = $pricing['total_price'];
+        $selected_option = $tour_options[$option_id];
+        $pricing = ha_calculate_tour_price($selected_option, $adults, $children, $tour_id);
+        $price_per_person = $pricing['price_per_person'];
+        $total_price = $pricing['total_price'];
         $is_price_available = $pricing['is_price_available'];
     }
 
     // Prevent duplicate booking submission server-side
     $existing_booking = get_posts(array(
-        'post_type'      => 'tour_booking',
-        'meta_key'       => 'booking_token',
-        'meta_value'     => $token,
-        'post_status'    => 'any',
-        'fields'         => 'ids',
+        'post_type' => 'tour_booking',
+        'meta_key' => 'booking_token',
+        'meta_value' => $token,
+        'post_status' => 'any',
+        'fields' => 'ids',
         'posts_per_page' => 1,
     ));
 
@@ -778,9 +778,9 @@ function ha_ajax_submit_checkout_handler()
 
     // Save Booking to Database (Custom Post Type)
     $booking_post_id = wp_insert_post(array(
-        'post_title'  => $booking_ref,
+        'post_title' => $booking_ref,
         'post_status' => 'publish',
-        'post_type'   => 'tour_booking',
+        'post_type' => 'tour_booking',
     ), true);
 
     if (is_wp_error($booking_post_id) || empty($booking_post_id)) {
@@ -815,23 +815,23 @@ function ha_ajax_submit_checkout_handler()
     update_post_meta($booking_post_id, 'total_price', $total_price);
 
     $payment_method_label = $payment_method === 'bank_transfer' ? 'Bank Transfer' : 'Pay on Arrival';
-    $formatted_date       = date('F j, Y', strtotime($booking_data['date']));
-    $formatted_price      = ha_format_price($total_price);
-    $service_label        = $is_car_booking ? 'Private Car Transfer' : 'Tour';
-    $option_label         = $is_car_booking ? 'Vehicle Option' : 'Tour Option';
+    $formatted_date = date('F j, Y', strtotime($booking_data['date']));
+    $formatted_price = ha_format_price($total_price);
+    $service_label = $is_car_booking ? 'Private Car Transfer' : 'Tour';
+    $option_label = $is_car_booking ? 'Vehicle Option' : 'Tour Option';
 
     // HTML Email Styling
     $table_style = 'width: 100%; max-width: 600px; border-collapse: collapse; margin-bottom: 20px; font-family: Arial, sans-serif; font-size: 14px;';
-    $th_style    = 'padding: 12px; border: 1px solid #e7e5e4; background-color: #FAF8F5; text-align: left; font-weight: bold; width: 35%; color: #19232B;';
-    $td_style    = 'padding: 12px; border: 1px solid #e7e5e4; color: #555; text-align: left;';
-    $h2_style    = 'color: #C24A2D; font-family: Arial, sans-serif; font-size: 24px; border-bottom: 2px solid #DFA128; padding-bottom: 10px; margin-bottom: 20px;';
-    $h3_style    = 'color: #19232B; font-family: Arial, sans-serif; font-size: 18px; margin-top: 30px; margin-bottom: 15px;';
+    $th_style = 'padding: 12px; border: 1px solid #e7e5e4; background-color: #FAF8F5; text-align: left; font-weight: bold; width: 35%; color: #19232B;';
+    $td_style = 'padding: 12px; border: 1px solid #e7e5e4; color: #555; text-align: left;';
+    $h2_style = 'color: #C24A2D; font-family: Arial, sans-serif; font-size: 24px; border-bottom: 2px solid #DFA128; padding-bottom: 10px; margin-bottom: 20px;';
+    $h3_style = 'color: #19232B; font-family: Arial, sans-serif; font-size: 18px; margin-top: 30px; margin-bottom: 15px;';
 
     // 1. Admin Email
-    $admin_email   = get_field('booking_notification_email', 'option') ?: get_option('admin_email');
+    $admin_email = get_field('booking_notification_email', 'option') ?: get_option('admin_email');
     $subject_admin = ($is_car_booking ? 'New Car Booking: ' : 'New Tour Booking: ') . $booking_ref;
 
-    $message_admin  = "<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;'>";
+    $message_admin = "<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;'>";
     $message_admin .= "<h2 style='{$h2_style}'>" . ($is_car_booking ? 'New Car Booking Request' : 'New Tour Booking Request') . ": {$booking_ref}</h2>";
     $message_admin .= "<h3 style='{$h3_style}'>Customer Information</h3>";
     $message_admin .= "<table style='{$table_style}'>";
@@ -869,7 +869,7 @@ function ha_ajax_submit_checkout_handler()
     if (is_email($customer_email)) {
         $subject_customer = ($is_car_booking ? 'Car Booking Confirmation: ' : 'Booking Confirmation: ') . $booking_ref . ' - Hoi An Travel';
 
-        $message_customer  = "<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;'>";
+        $message_customer = "<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;'>";
         $message_customer .= "<h2 style='{$h2_style}'>" . ($is_car_booking ? 'Car Booking Confirmation' : 'Booking Confirmation') . ": {$booking_ref}</h2>";
         $message_customer .= "<p style='font-size: 15px; line-height: 1.6; color: #555;'>Dear <strong>" . esc_html($customer_name) . "</strong>,</p>";
         $message_customer .= "<p style='font-size: 15px; line-height: 1.6; color: #555;'>Thank you for choosing Hoi An Travel! We have received your booking details and our team will contact you shortly to confirm your reservation.</p>";
@@ -926,12 +926,12 @@ function ha_ajax_submit_checkout_handler()
     }
 
     wp_send_json_success(array(
-        'message'        => __('Booking submitted successfully.', 'ha'),
-        'reference'      => $booking_ref,
-        'date'           => $formatted_date,
+        'message' => __('Booking submitted successfully.', 'ha'),
+        'reference' => $booking_ref,
+        'date' => $formatted_date,
         'payment_method' => $payment_method_label,
-        'status'         => __('Pending Confirmation', 'ha'),
-        'country'        => $customer_country,
+        'status' => __('Pending Confirmation', 'ha'),
+        'country' => $customer_country,
     ));
 }
 

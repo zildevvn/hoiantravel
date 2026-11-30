@@ -10,6 +10,7 @@ if (empty($token) && isset($_COOKIE['ha_booking_token'])) {
 }
 $booking_data = $token ? get_transient('ha_booking_' . $token) : false;
 
+
 $error_msg = '';
 $tour = null;
 $selected_option = null;
@@ -125,16 +126,14 @@ $is_car_booking = isset($is_car) && $is_car;
                                     </div>
                                 </div>
 
-
-
-                                <div style="margin-top: 32px;">
+                                <div style="margin-top: 24px;">
                                     <?php if ($is_car_booking): ?>
                                         <a href="<?php echo esc_url(home_url('/hoi-an-car-rental/')); ?>" class="ha-button">
-                                            <span><?php esc_html_e('Browse More Cars', 'ha'); ?></span>
+                                            <?php esc_html_e('Browse More Cars', 'ha'); ?>
                                         </a>
                                     <?php else: ?>
                                         <a href="<?php echo esc_url(site_url('/tours')); ?>" class="ha-button">
-                                            <span><?php esc_html_e('Browse More Tours', 'ha'); ?></span>
+                                            <?php esc_html_e('Browse More Tours', 'ha'); ?>
                                         </a>
                                     <?php endif; ?>
                                 </div>
@@ -264,7 +263,8 @@ $is_car_booking = isset($is_car) && $is_car;
                                         <?= ha_svg_icon('users'); ?>
                                         <div>
                                             <span>Passengers</span>
-                                            <strong><?= esc_html($total_pax) ?> Passengers (<?= esc_html($booking_data['adults']) ?>
+                                            <strong><?= esc_html($total_pax) ?> Passengers
+                                                (<?= esc_html($booking_data['adults']) ?>
                                                 Adults, <?= esc_html($booking_data['children']) ?> Children)</strong>
                                         </div>
                                     </li>
@@ -285,7 +285,8 @@ $is_car_booking = isset($is_car) && $is_car;
                                         <ul class="price-list">
                                             <?php if ($is_car_booking): ?>
                                                 <li>
-                                                    Vehicle Total (<?= esc_html(ha_get_car_type_label($selected_option['type'] ?? 0)); ?>)
+                                                    Vehicle Total
+                                                    (<?= esc_html(ha_get_car_type_label($selected_option['type'] ?? 0)); ?>)
                                                     <strong><?= esc_html(ha_format_price($total_price, $currency)); ?></strong>
                                                 </li>
                                                 <li style="font-size: 13px; color: #22c55e;">
@@ -313,7 +314,8 @@ $is_car_booking = isset($is_car) && $is_car;
                                         </ul>
                                         <div class="total-price-box">
                                             <span>Total Price</span>
-                                            <strong class="total-amount"><?= esc_html(ha_format_price($total_price, $currency)); ?></strong>
+                                            <strong
+                                                class="total-amount"><?= esc_html(ha_format_price($total_price, $currency)); ?></strong>
                                         </div>
                                     <?php endif; ?>
                                 </div>

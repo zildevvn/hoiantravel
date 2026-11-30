@@ -248,7 +248,7 @@ foreach ($car_options as $option) {
                     <div class="option-item__cta mt-3">
                         <?php if ($is_fit): ?>
                             <button type="button"
-                                class="btn btn-select btn-select-car <?= $is_active ? 'btn-select--active' : ''; ?>"
+                                class="btn btn-select btn-select-car ha-button <?= $is_active ? 'btn-select--active' : ''; ?>"
                                 data-option-id="<?= esc_attr($key); ?>" data-car-id="<?= esc_attr($post_id); ?>"
                                 data-capacity="<?= esc_attr($capacity); ?>">
                                 <?= $is_active ? esc_html__('Continue', 'hoiantravel') : esc_html__('Select', 'hoiantravel'); ?>

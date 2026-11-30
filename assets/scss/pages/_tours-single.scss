@@ -2146,11 +2146,12 @@
             box-shadow: 0 12px 28px rgba(194, 74, 45, 0.12);
 
             .option-item__radio {
-                border-color: $color-primary;
+                border-color: $color-primary !important;
+                background-color: $color-primary !important;
             }
 
             .option-item__radio-inner {
-                background-color: $color-primary;
+                background-color: $color-primary !important;
                 transform: scale(1);
             }
         }
@@ -2304,14 +2305,14 @@
             .btn-select {
                 width: 100%;
                 display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 0.75rem 1.25rem;
-                border-radius: 9999px;
-                font-family: $font-second;
-                font-weight: 700;
-                font-size: 0.9375rem;
-                transition: all 0.25s ease;
+                // align-items: center;
+                // justify-content: center;
+                // padding: 0.75rem 1.25rem;
+                // border-radius: 9999px;
+                // font-family: $font-second;
+                // font-weight: 700;
+                // font-size: 0.9375rem;
+                // transition: all 0.25s ease;
                 background: transparent;
                 color: $color-primary;
                 border: 2px solid $color-primary;
@@ -2328,6 +2329,7 @@
 
                     &:hover {
                         background: darken(#C24A2D, 5%);
+                        border-color: darken(#C24A2D, 5%);
                     }
                 }
 

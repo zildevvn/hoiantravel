@@ -21296,10 +21296,11 @@ body.admin-bar .tour-section-block {
   box-shadow: 0 12px 28px rgba(194, 74, 45, 0.12);
 }
 .ha-tour-options .option-item.is-selected .option-item__radio {
-  border-color: #DFA128;
+  border-color: #DFA128 !important;
+  background-color: #DFA128 !important;
 }
 .ha-tour-options .option-item.is-selected .option-item__radio-inner {
-  background-color: #DFA128;
+  background-color: #DFA128 !important;
   transform: scale(1);
 }
 .ha-tour-options .option-item__header {
@@ -21430,14 +21431,6 @@ body.admin-bar .tour-section-block {
 .ha-tour-options .option-item__cta .btn-select {
   width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
-  font-family: "IBM Plex Sans", sans-serif;
-  font-weight: 700;
-  font-size: 0.9375rem;
-  transition: all 0.25s ease;
   background: transparent;
   color: #DFA128;
   border: 2px solid #DFA128;
@@ -21453,6 +21446,7 @@ body.admin-bar .tour-section-block {
 }
 .ha-tour-options .option-item__cta .btn-select.btn-select--active:hover {
   background: rgb(67.9612765608%, 25.9233735335%, 15.7642136352%);
+  border-color: rgb(67.9612765608%, 25.9233735335%, 15.7642136352%);
 }
 .ha-tour-options .option-item__cta .btn-select.is-loading {
   opacity: 0.75;
@@ -21487,14 +21481,14 @@ body.admin-bar .tour-section-block {
   box-shadow: 0 2px 8px rgba(194, 74, 45, 0.08);
 }
 .single-car-page .car-highlights-block {
-  border-left-color: #00656D;
+  border-left-color: #1E4D48;
 }
 .single-car-page .car-highlights-block .tour-heritage-highlights__icon {
   background: rgba(0, 101, 109, 0.1);
-  color: #00656D;
+  color: #1E4D48;
 }
 .single-car-page .car-highlights-block .tour-heritage-highlights__content ul li::before {
-  background: #00656D;
+  background: #1E4D48;
   box-shadow: 0 0 0 3px rgba(0, 101, 109, 0.2);
 }
 .single-car-page .ha-form-booking--car .ha-form-booking__header {
@@ -21547,7 +21541,7 @@ body.admin-bar .tour-section-block {
   justify-content: center;
   width: 54px;
   height: 38px;
-  color: #00656D;
+  color: #1E4D48;
   margin-bottom: 0.75rem;
 }
 .single-car-page .car-fleet-cards .car-fleet-card__icon svg {
@@ -21576,7 +21570,7 @@ body.admin-bar .tour-section-block {
 .single-car-page .car-fleet-cards .car-fleet-card__specs li svg {
   width: 0.875rem;
   height: 0.875rem;
-  color: #00656D;
+  color: #1E4D48;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -21814,7 +21808,7 @@ body.admin-bar .tour-section-block {
 .single-car-page .single-car-related-section .car-card__spec-item svg {
   width: 14px;
   height: 14px;
-  color: #00656D;
+  color: #1E4D48;
   flex-shrink: 0;
 }
 .single-car-page .single-car-related-section .car-card__spec-item span {
@@ -21867,36 +21861,11 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #00656D;
+  color: #1E4D48;
 }
 .ha-car-options .car-option-item__icon svg {
   width: 32px;
   height: 24px;
-}
-.ha-car-options .car-option-item:hover:not(.is-disabled) {
-  border-color: rgba(0, 101, 109, 0.4);
-  box-shadow: 0 10px 24px rgba(25, 35, 43, 0.08);
-  transform: translateY(-2px);
-}
-.ha-car-options .car-option-item.is-selected {
-  border-color: #00656D;
-  background-color: #f7faf9;
-  box-shadow: 0 12px 28px rgba(0, 101, 109, 0.12);
-}
-.ha-car-options .car-option-item.is-selected .option-item__radio {
-  border-color: #00656D;
-}
-.ha-car-options .car-option-item.is-selected .option-item__radio-inner {
-  background-color: #00656D;
-  transform: scale(1);
-}
-.ha-car-options .car-option-item.is-selected .btn-select-car {
-  background-color: #00656D;
-  color: #fff;
-  border-color: #00656D;
-}
-.ha-car-options .car-option-item.is-selected .btn-select-car:hover {
-  border-color: #C24A2D;
 }
 .ha-car-options .car-option-item.is-unfit {
   display: none !important;
@@ -22523,7 +22492,7 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
 }
 
 .ha-checkout-page {
-  background-color: #faf8f5;
+  background-color: #1E4D48;
   min-height: 80vh;
 }
 .ha-checkout-page .ha-checkout-wrap {
@@ -22534,6 +22503,12 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
     padding-top: 120px;
   }
 }
+.ha-checkout-page .ha-checkout-wrap > .container > .row {
+  background: #FBF9F5;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  border-radius: 20px;
+}
 .ha-checkout-page .checkout-form-box {
   background: #fff;
   border-radius: 1.5rem;
@@ -22543,7 +22518,7 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
 }
 @media (min-width: 768px) {
   .ha-checkout-page .checkout-form-box {
-    padding: 2.5rem;
+    padding: 2rem;
   }
 }
 .ha-checkout-page .checkout-form-box h2, .ha-checkout-page .checkout-form-box .h2 {
