@@ -6,7 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google-site-verification" content="2mpfUMJmwRUQF5ZE9UEn7dZiskd0XSM3HiLv_0UxQc4" />
     <link rel="profile" href="https://gmpg.org/xfn/11">
-    <meta name='robots' content='noindex,nofollow' />
+    <!-- <meta name='robots' content='noindex,nofollow' /> -->
+    <meta name="google-site-verification" content="uCxUnEU1PcI1z19UGqzCIu_Oow3XWENc_dLopscbVwI" />
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNMQ8CC2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
 
     <!-- Tailwind CSS CDN with forms and container queries plugins -->
     <!-- <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script> -->
