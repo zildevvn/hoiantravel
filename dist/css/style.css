@@ -9251,7 +9251,7 @@ body.search-modal-open {
 
 .ha-back-to-top {
   position: fixed;
-  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   right: 28px;
   z-index: 999;
   width: 46px;
