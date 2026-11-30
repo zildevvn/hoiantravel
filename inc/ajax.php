@@ -118,6 +118,7 @@ function ha_ajax_filter_tours_handler()
         'html' => $html,
         'pagination' => $pagination,
         'count' => $query->found_posts,
+        'current_page' => $paged,
         'max_pages' => $query->max_num_pages,
     ));
 }
@@ -231,6 +232,7 @@ function ha_ajax_filter_cars_handler()
         'html' => $html,
         'pagination' => $pagination,
         'count' => $query->found_posts,
+        'current_page' => $paged,
         'max_pages' => $query->max_num_pages,
     ));
 }

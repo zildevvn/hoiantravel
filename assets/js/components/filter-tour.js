@@ -86,6 +86,7 @@
         let searchDebounceTimer = null;
         let sliderDebounceTimer = null;
         let activeXHR = null;
+        let currentPage = parseInt(resultsContainer?.getAttribute('data-currentpage') || '1', 10) || 1;
 
         const isMobileDrawerMode = () => {
             return window.innerWidth < 768;
@@ -422,6 +423,7 @@
         // 8. AJAX Tour Fetcher
         // ----------------------------------------------------
         const fetchTours = (page = 1, shouldScroll = false) => {
+            currentPage = Math.max(1, parseInt(page, 10) || 1);
             const ajaxUrl = (typeof php_data !== 'undefined' && php_data.ajax_url)
                 ? php_data.ajax_url
                 : '/wp-admin/admin-ajax.php';
@@ -459,17 +461,19 @@
                     price_min: priceMin,
                     price_max: priceMax,
                     sort: sort,
-                    paged: page
+                    paged: currentPage
                 },
                 success: function (res) {
                     if (loadingOverlay) loadingOverlay.classList.remove('is-active');
 
                     if (res && res.success && res.data) {
                         const data = res.data;
+                        const resolvedPage = parseInt(data.current_page, 10) || currentPage;
+                        currentPage = resolvedPage;
 
                         if (resultsContainer) {
                             resultsContainer.innerHTML = data.html || '';
-                            resultsContainer.setAttribute('data-currentpage', page);
+                            resultsContainer.setAttribute('data-currentpage', resolvedPage);
                         }
 
                         if (countDisplay) {
@@ -478,7 +482,6 @@
 
                         if (paginationContainer) {
                             paginationContainer.innerHTML = data.pagination || '';
-                            bindPagination();
                         }
 
                         if (emptyState) {
@@ -488,8 +491,18 @@
                         updateActiveChips();
 
                         if (shouldScroll) {
-                            const offset = section.getBoundingClientRect().top + window.pageYOffset - 80;
-                            window.scrollTo({ top: offset, behavior: 'smooth' });
+                            const adminBar = document.getElementById('wpadminbar');
+                            const adminBarHeight = adminBar ? adminBar.offsetHeight : 0;
+                            const siteHeader = document.getElementById('site-header');
+                            const headerPos = siteHeader ? window.getComputedStyle(siteHeader).position : '';
+                            const headerHeight = (headerPos === 'fixed' || headerPos === 'sticky') ? siteHeader.offsetHeight : 0;
+                            const scrollTarget = section.querySelector('.tours-list-intro') || section;
+                            const targetTop = scrollTarget.getBoundingClientRect().top + window.pageYOffset - adminBarHeight - headerHeight - 16;
+
+                            window.scrollTo({
+                                top: Math.max(0, targetTop),
+                                behavior: 'smooth',
+                            });
                         }
                     }
                 },
@@ -502,27 +515,37 @@
         };
 
         // ----------------------------------------------------
-        // 9. Pagination Clicks (Delegated)
+        // 9. Pagination Clicks (Delegated on #ha-tours-pagination)
         // ----------------------------------------------------
         const bindPagination = () => {
-            if (!paginationContainer) return;
-            const links = paginationContainer.querySelectorAll('.page-numbers:not(.current):not(.dots)');
-            links.forEach((link) => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    let targetPage = 1;
-                    const href = this.getAttribute('href') || '';
-                    const match = href.match(/page[=\/](\d+)/i) || href.match(/paged=(\d+)/i);
-                    if (match && match[1]) {
-                        targetPage = parseInt(match[1], 10);
-                    } else {
-                        const textVal = parseInt(this.textContent.trim(), 10);
-                        if (!isNaN(textVal)) {
-                            targetPage = textVal;
+            if (!paginationContainer || paginationContainer.dataset.haPaginationBound === '1') return;
+            paginationContainer.dataset.haPaginationBound = '1';
+
+            paginationContainer.addEventListener('click', function (e) {
+                const link = e.target.closest('.page-numbers:not(.current):not(.dots)');
+                if (!link || !paginationContainer.contains(link)) return;
+
+                e.preventDefault();
+                let targetPage = 1;
+                const href = link.getAttribute('href') || '';
+
+                if (link.classList.contains('prev')) {
+                    targetPage = Math.max(1, currentPage - 1);
+                } else if (link.classList.contains('next')) {
+                    targetPage = currentPage + 1;
+                } else {
+                    const textVal = parseInt(link.textContent.trim(), 10);
+                    if (!isNaN(textVal)) {
+                        targetPage = textVal;
+                    } else if (href) {
+                        const match = href.match(/[?&]paged=(\d+)/i) || href.match(/\/page\/(\d+)/i);
+                        if (match && match[1]) {
+                            targetPage = parseInt(match[1], 10);
                         }
                     }
-                    fetchTours(targetPage, false);
-                });
+                }
+
+                fetchTours(targetPage, true);
             });
         };
 

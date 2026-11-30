@@ -3,14 +3,15 @@ $heading = get_field('hd_list_tours') ?? '';
 $desc = get_field('desc_list_tours') ?? '';
 $badge = get_field('badge_list_tours') ?? '';
 $currency = function_exists('ha_get_currency') ? ha_get_currency() : get_field('currency', 'option');
+$paged = max(1, intval(get_query_var('paged') ?: (get_query_var('page') ?: 1)));
 $args = array(
     'post_type' => 'tours',
-    'posts_per_page' => 9,
+    'posts_per_page' => 12,
+    'paged' => $paged,
     'post_status' => 'publish',
 );
 
 $query = new WP_Query($args);
-$paged = get_query_var('paged') ? get_query_var('paged') : 1;
 
 // echo "<pre>";
 // echo print_r($query->max_num_pages);
@@ -218,7 +219,7 @@ $paged = get_query_var('paged') ? get_query_var('paged') : 1;
                 </div>
 
                 <!-- Tour Results Grid (3 Columns) -->
-                <div id="ha-tours-results" class="tours-grid" data-query='<?= json_encode($args) ?>' data-currentpage="1">
+                <div id="ha-tours-results" class="tours-grid" data-query='<?= json_encode($args) ?>' data-currentpage="<?= esc_attr($paged); ?>">
                     <?php while ($query->have_posts()):
                         $query->the_post();
                         ha_item_tour();
