@@ -235,9 +235,7 @@ foreach ($car_options as $option) {
                                 </h4>
                                 <span class="text-muted small">/ <?php esc_html_e('car', 'hoiantravel'); ?></span>
                             </div>
-                            <div class="option-item__price-calc">
-                                <span><?php esc_html_e('Fixed rate — NOT per passenger', 'hoiantravel'); ?></span>
-                            </div>
+
                             <div class="option-item__price-tax">
                                 <?php esc_html_e('All road tolls, airport fees & fuel included', 'hoiantravel'); ?>
                             </div>
