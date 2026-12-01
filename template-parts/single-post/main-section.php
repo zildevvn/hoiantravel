@@ -17,6 +17,7 @@ $author_avatar = get_avatar($author_id, 72, '', esc_attr($author_name), ['class'
 
 // Post tags
 $post_tags = get_the_tags($post_id);
+$has_toc_shortcode = has_shortcode((string) get_post_field('post_content', $post_id), 'vm_table_of_content');
 ?>
 
 <section class="ha-section main-section single-post-main">
@@ -24,8 +25,10 @@ $post_tags = get_the_tags($post_id);
         <div class="main-section-inner d-flex justify-content-between">
             <!-- Article Body Column -->
             <article class="main-section-left single-post-article">
-                <!-- Dynamic Table of Contents (Generated automatically if headings exist) -->
-                <div id="vm-table-of-content"></div>
+                <?php if (!$has_toc_shortcode): ?>
+                    <!-- Dynamic Table of Contents fallback when [vm_table_of_content] shortcode is not placed in content -->
+                    <div id="vm-table-of-content"></div>
+                <?php endif; ?>
 
                 <!-- Rich Long-form Prose Content -->
                 <div class="main-section-left__content single-post-content single-post-prose entry-content">
