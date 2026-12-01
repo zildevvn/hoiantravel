@@ -9,44 +9,25 @@
     <!-- <meta name='robots' content='noindex,nofollow' /> -->
     <meta name="google-site-verification" content="uCxUnEU1PcI1z19UGqzCIu_Oow3XWENc_dLopscbVwI" />
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNMQ8CC2"></script>
+
+    <!-- seo yandex -->
+    <meta name="yandex-verification" content="0b8a10ae54bc5c25" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DC4Y65WT4V"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-    </script>
 
-    <!-- Tailwind CSS CDN with forms and container queries plugins -->
-    <!-- <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script> -->
+        gtag('config', 'G-DC4Y65WT4V');
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Lexend:wght@100..900&display=swap"
         rel="stylesheet">
-
-    <!-- Tailwind Configuration for bespoke fonts and luxury palette -->
-    <!-- <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        playfair: ['"Playfair Display"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        heritage: {
-                            charcoal: '#241C1A',
-                            terracotta: '#C24A2D',
-                            gold: '#DFA128',
-                            creme: '#FBF9F5',
-                            pine: '#1E4D48',
-                        }
-                    }
-                }
-            }
-        }
-    </script> -->
     <?php wp_head(); ?>
 </head>
 
