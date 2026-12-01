@@ -3,15 +3,20 @@ $heading = get_field('heading_tour_home');
 $badge = get_field('badge_tour_home');
 $desc = get_field('desc_tours_home');
 $currency = get_field('currency', 'option');
-// ₫ : VND
-// $ : USD
-// € : EUR
+$list_tour = get_field('list_tours_home');
 
 $args = array(
     'post_type' => 'tours',
     'posts_per_page' => 5,
     'post_status' => 'publish',
 );
+
+if (!empty($list_tour)) {
+    $args['post__in'] = $list_tour;
+    $args['orderby'] = 'post__in';
+    $args['posts_per_page'] = -1;
+}
+
 $query = new WP_Query($args);
 ?>
 <?php if ($query->have_posts()): ?>

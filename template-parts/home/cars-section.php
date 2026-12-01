@@ -4,12 +4,20 @@ $badge = get_field('badge_cars_home');
 $desc = get_field('desc_cars_home');
 $services = get_field('list_services');
 $currency = get_field('currency', 'option');
+$list_cars = get_field('list_cars_home');
 
 $args = array(
     'post_type' => 'cars',
     'posts_per_page' => 6,
     'post_status' => 'publish',
 );
+
+if (!empty($list_cars)) {
+    $args['post__in'] = $list_cars;
+    $args['orderby'] = 'post__in';
+    $args['posts_per_page'] = -1;
+}
+
 $query = new WP_Query($args);
 ?>
 <?php if ($query->have_posts()): ?>

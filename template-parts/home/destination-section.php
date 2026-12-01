@@ -4,49 +4,58 @@ $badge = get_field('badge_destination_home');
 $button = get_field('btn_destination_home');
 $desc = get_field('desc_destination_home');
 $action = get_field('action_destination_home');
+$list_destinations = get_field('list_destination_home');
+
+
+
+$args = [
+    'taxonomy' => 'tour_locations',
+    'hide_empty' => false,
+];
+
+if (!empty($list_destinations)) {
+    $args['include'] = $list_destinations;
+    $args['orderby'] = 'include';
+}
+
+$terms = get_terms($args);
 ?>
-<section class="ha-section destination-section" id="destination-hub-section">
-    <div aria-hidden="true" class="destination-section__ambient">
-        <div class="destination-section__ribbon"
-            style="background: linear-gradient(90deg, rgb(30, 77, 72), rgb(223, 161, 40), rgb(30, 77, 72));">
-            <?php echo ha_svg_icon('indochine-ribbon'); ?>
+<?php if (!is_wp_error($terms) && !empty($terms)): ?>
+    <section class="ha-section destination-section" id="destination-hub-section">
+        <div aria-hidden="true" class="destination-section__ambient">
+            <div class="destination-section__ribbon"
+                style="background: linear-gradient(90deg, rgb(30, 77, 72), rgb(223, 161, 40), rgb(30, 77, 72));">
+                <?php echo ha_svg_icon('indochine-ribbon'); ?>
+            </div>
+
+            <div class="destination-section__vignette" style="box-shadow: rgba(36, 28, 26, 0.06) 0px 0px 100px inset;">
+            </div>
+            <?php echo ha_svg_icon('destination-lanterns'); ?>
+            <div class="destination-section__watermark">
+                <?php echo ha_svg_icon('chua-cau-bridge'); ?>
+            </div>
         </div>
 
-        <div class="destination-section__vignette" style="box-shadow: rgba(36, 28, 26, 0.06) 0px 0px 100px inset;">
-        </div>
-        <?php echo ha_svg_icon('destination-lanterns'); ?>
-        <div class="destination-section__watermark">
-            <?php echo ha_svg_icon('chua-cau-bridge'); ?>
-        </div>
-    </div>
+        <div class="container">
+            <div class="destination-section__intro">
+                <?php if (!empty($badge)): ?>
+                    <div class="ha-badge">
+                        <span class="ha-badge__icon" aria-hidden="true"><?php echo ha_svg_icon('location'); ?></span>
+                        <span class="ha-badge__text"><?= $badge ?></span>
+                    </div>
+                <?php endif; ?>
 
-    <div class="container">
-        <div class="destination-section__intro">
-            <?php if (!empty($badge)): ?>
-                <div class="ha-badge">
-                    <span class="ha-badge__icon" aria-hidden="true"><?php echo ha_svg_icon('location'); ?></span>
-                    <span class="ha-badge__text"><?= $badge ?></span>
-                </div>
-            <?php endif; ?>
+                <?php if (!empty($heading)): ?>
+                    <h2> <?= $heading ?> </h2>
+                <?php endif; ?>
 
-            <?php if (!empty($heading)): ?>
-                <h2> <?= $heading ?> </h2>
-            <?php endif; ?>
+                <?php if (!empty($desc)): ?>
+                    <p class="mt-3">
+                        <?= $desc ?>
+                    </p>
+                <?php endif; ?>
+            </div>
 
-            <?php if (!empty($desc)): ?>
-                <p class="mt-3">
-                    <?= $desc ?>
-                </p>
-            <?php endif; ?>
-        </div>
-
-        <?php
-        $terms = get_terms([
-            'taxonomy' => 'tour_locations',
-        ]);
-        ?>
-
-        <?php if (!is_wp_error($terms) && !empty($terms)): ?>
             <?php
             $first_term = $terms[0];
 
@@ -89,6 +98,7 @@ $action = get_field('action_destination_home');
             <div class="destination-section__grid">
                 <!-- LEFT COLUMN: The Editorial Destination List -->
                 <div class="destination-section__list" id="destinations-editorial-list" role="tablist"
+                    aria-orientation="vertical"
                     aria-label="<?php esc_attr_e('Destinations List', 'hoiantravel'); ?>">
                     <?php foreach ($terms as $index => $term): ?>
                         <?php
@@ -118,11 +128,13 @@ $action = get_field('action_destination_home');
                             : __('Browse all private & small group itineraries →', 'hoiantravel');
                         ?>
                         <div class="destination-row <?= $is_active ? 'active is-active' : '' ?>"
+                            id="destination-tab-<?= esc_attr($term->term_id) ?>"
                             data-term-id="<?= esc_attr($term->term_id) ?>" data-dest="<?= esc_attr($term->slug) ?>"
                             data-image="<?= esc_url($term_image_url) ?>" data-title="<?= esc_attr($term->name) ?>"
                             data-desc="<?= esc_attr($term->description) ?>" data-badge="<?= esc_attr($preview_badge) ?>"
-                            data-cta="<?= esc_attr($cta_text) ?>" data-link="<?= esc_url($term_link) ?>" tabindex="0"
-                            role="button" aria-selected="<?= $is_active ? 'true' : 'false' ?>"
+                            data-cta="<?= esc_attr($cta_text) ?>" data-link="<?= esc_url($term_link) ?>"
+                            tabindex="<?= $is_active ? '0' : '-1' ?>"
+                            role="tab" aria-selected="<?= $is_active ? 'true' : 'false' ?>"
                             aria-label="<?= esc_attr($term->name) ?>" aria-controls="destination-preview-card">
                             <div class="dest-info">
                                 <span class="dest-number"><?= esc_html(str_pad($index + 1, 2, '0', STR_PAD_LEFT)) ?></span>
@@ -132,9 +144,9 @@ $action = get_field('action_destination_home');
                             </div>
                             <div class="dest-meta">
                                 <span class="dest-badge"><?= esc_html($tours_badge) ?></span>
-                                <div class="dest-arrow">
+                                <span class="dest-arrow" aria-hidden="true">
                                     <?php echo ha_svg_icon('dest-arrow'); ?>
-                                </div>
+                                </span>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -142,7 +154,8 @@ $action = get_field('action_destination_home');
 
                 <!-- RIGHT COLUMN: High-Resolution Showcase Card -->
                 <div class="destination-section__preview">
-                    <div class="destination-preview-card" id="destination-preview-card">
+                    <div class="destination-preview-card" id="destination-preview-card" role="tabpanel"
+                        aria-labelledby="destination-tab-<?= esc_attr($first_term->term_id) ?>" tabindex="0">
                         <img alt="<?= esc_attr($first_term->name) ?>" class="destination-preview-card__image"
                             id="preview-image" src="<?= esc_url($first_image_url) ?>" />
                         <div class="destination-preview-card__overlay"></div>
@@ -165,61 +178,61 @@ $action = get_field('action_destination_home');
                     </div>
                 </div>
             </div>
-        <?php endif; ?>
 
-        <!-- BOTTOM INVITATION BAR: LUXURY CONCIERGE & CUSTOM ITINERARY -->
-        <div class="destination-section__invitation">
-            <div class="destination-section__invitation-box">
-                <!-- Left Content: Icon Accent + Question & Description -->
-                <div class="destination-section__invitation-content">
-                    <div class="destination-section__invitation-icon" aria-hidden="true">
-                        <?php echo ha_svg_icon('feature-compass'); ?>
-                    </div>
-                    <div class="destination-section__invitation-text">
-                        <?php
-                        $action_title = "Can't find your exact spot?";
-                        $action_desc = "Our local travel concierges craft bespoke private itineraries tailored to your schedule and personal style.";
 
-                        if (!empty($action)) {
-                            $clean_action = trim(wp_strip_all_tags($action));
-                            if (strpos($clean_action, '?') !== false) {
-                                $parts = explode('?', $clean_action, 2);
-                                $action_title = trim($parts[0]) . '?';
-                                $action_desc = trim($parts[1]);
-                            } elseif (strpos($clean_action, "\n") !== false) {
-                                $parts = explode("\n", $clean_action, 2);
-                                $action_title = trim($parts[0]);
-                                $action_desc = trim($parts[1]);
-                            } else {
-                                $action_title = $clean_action;
-                                $action_desc = '';
+            <!-- BOTTOM INVITATION BAR: LUXURY CONCIERGE & CUSTOM ITINERARY -->
+            <div class="destination-section__invitation">
+                <div class="destination-section__invitation-box">
+                    <!-- Left Content: Icon Accent + Question & Description -->
+                    <div class="destination-section__invitation-content">
+                        <div class="destination-section__invitation-icon" aria-hidden="true">
+                            <?php echo ha_svg_icon('feature-compass'); ?>
+                        </div>
+                        <div class="destination-section__invitation-text">
+                            <?php
+                            $action_title = "Can't find your exact spot?";
+                            $action_desc = "Our local travel concierges craft bespoke private itineraries tailored to your schedule and personal style.";
+
+                            if (!empty($action)) {
+                                $clean_action = trim(wp_strip_all_tags($action));
+                                if (strpos($clean_action, '?') !== false) {
+                                    $parts = explode('?', $clean_action, 2);
+                                    $action_title = trim($parts[0]) . '?';
+                                    $action_desc = trim($parts[1]);
+                                } elseif (strpos($clean_action, "\n") !== false) {
+                                    $parts = explode("\n", $clean_action, 2);
+                                    $action_title = trim($parts[0]);
+                                    $action_desc = trim($parts[1]);
+                                } else {
+                                    $action_title = $clean_action;
+                                    $action_desc = '';
+                                }
                             }
-                        }
-                        ?>
-                        <h3 class="destination-section__invitation-title">
-                            <?= esc_html($action_title); ?>
-                        </h3>
-                        <?php if (!empty($action_desc)): ?>
-                            <p class="destination-section__invitation-desc">
-                                <?= esc_html($action_desc); ?>
-                            </p>
-                        <?php endif; ?>
+                            ?>
+                            <h3 class="destination-section__invitation-title">
+                                <?= esc_html($action_title); ?>
+                            </h3>
+                            <?php if (!empty($action_desc)): ?>
+                                <p class="destination-section__invitation-desc">
+                                    <?= esc_html($action_desc); ?>
+                                </p>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Right Content: CTA Button -->
-                <?php if (!empty($button)): ?>
-                    <div class="destination-section__invitation-action">
-                        <a href="<?= esc_url($button['url'] ?? '#'); ?>"
-                            target="<?= esc_attr(!empty($button['target']) ? $button['target'] : '_self'); ?>"
-                            class="ha-button">
-                            <?= esc_html($button['title'] ?? 'Request a Custom Itinerary'); ?>
-                            <?php echo ha_svg_icon('arrow_next'); ?>
-                        </a>
-                    </div>
-                <?php endif; ?>
+                    <!-- Right Content: CTA Button -->
+                    <?php if (!empty($button)): ?>
+                        <div class="destination-section__invitation-action">
+                            <a href="<?= esc_url($button['url'] ?? '#'); ?>"
+                                target="<?= esc_attr(!empty($button['target']) ? $button['target'] : '_self'); ?>"
+                                class="ha-button">
+                                <?= esc_html($button['title'] ?? 'Request a Custom Itinerary'); ?>
+                                <?php echo ha_svg_icon('arrow_next'); ?>
+                            </a>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
-    </div>
-</section>
-<!-- END: AmbientBottomMeta -->
+    </section>
+<?php endif; ?>

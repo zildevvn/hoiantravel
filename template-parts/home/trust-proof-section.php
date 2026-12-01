@@ -34,7 +34,8 @@ $cards = get_field('list_cards_trust_proof');
                     <div class="card-item">
                         <?php if (!empty($card['icon'])): ?>
                             <div class="card-item__icon">
-                                <img src="<?= $card['icon'] ?>" alt="icon hoi an travel for <?= $card['heading'] ?>" />
+                                <img src="<?= $card['icon'] ?>" alt="icon hoi an travel for <?= $card['heading'] ?>" width="24"
+                                    height="24" />
                             </div>
                         <?php endif; ?>
 

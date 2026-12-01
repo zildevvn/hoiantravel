@@ -568,6 +568,10 @@ body.page-template-port-template {
                 transition: all 0.3s ease;
                 flex-shrink: 0;
 
+                >* {
+                    color: inherit;
+                }
+
                 svg {
                     width: 16px;
                     height: 16px;

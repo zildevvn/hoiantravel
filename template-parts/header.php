@@ -75,7 +75,8 @@ $email = get_field('email', 'option');
     </div>
 
     <div class="mobile-menu-drawer__footer">
-        <a class="ha-button w-100 justify-content-center">
+        <a href="<?php echo home_url('/hoi-an-tours/') ?>" class="ha-button w-100 justify-content-center"
+            aria-label="book tour now">
             Book Now
             <?php echo ha_svg_icon('arrow_next'); ?>
         </a>

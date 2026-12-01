@@ -209,6 +209,9 @@ import { CountUp } from 'countup.js';
                     seg.className = 'hero-slider-progress-segment' + (i === 0 ? ' is-active' : '');
                     seg.setAttribute('data-index', String(i));
                     seg.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                    if (i === 0) {
+                        seg.setAttribute('aria-current', 'true');
+                    }
                     const fill = document.createElement('span');
                     fill.className = 'hero-slider-progress-segment__fill';
                     seg.appendChild(fill);
@@ -297,12 +300,15 @@ import { CountUp } from 'countup.js';
 
                         if (idx < realIdx) {
                             seg.classList.add('is-completed');
+                            seg.removeAttribute('aria-current');
                             fill.style.width = '100%';
                         } else if (idx === realIdx) {
                             seg.classList.add('is-active');
+                            seg.setAttribute('aria-current', 'true');
                             fill.style.width = isAutoplayEnabled ? '0%' : '100%';
                         } else {
                             seg.classList.add('is-upcoming');
+                            seg.removeAttribute('aria-current');
                             fill.style.width = '0%';
                         }
                     });
@@ -430,16 +436,26 @@ import { CountUp } from 'countup.js';
         });
 
         // Helper to update active location and preview card
-        const setActiveDestination = (targetRow) => {
+        const setActiveDestination = (targetRow, shouldFocus = false) => {
             if (!targetRow) return;
 
-            // Update row active state
+            // Update row active state & roving tabindex (WAI-ARIA Tabs)
             rows.forEach((row) => {
                 const isSelected = (row === targetRow);
                 row.classList.toggle('active', isSelected);
                 row.classList.toggle('is-active', isSelected);
                 row.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                row.setAttribute('tabindex', isSelected ? '0' : '-1');
             });
+
+            const tabId = targetRow.getAttribute('id');
+            if (tabId) {
+                previewCard.setAttribute('aria-labelledby', tabId);
+            }
+
+            if (shouldFocus) {
+                targetRow.focus();
+            }
 
             const imageUrl = targetRow.getAttribute('data-image');
             const title = targetRow.getAttribute('data-title');
@@ -501,7 +517,7 @@ import { CountUp } from 'countup.js';
         };
 
         // Attach event listeners
-        rows.forEach((row) => {
+        rows.forEach((row, index) => {
             // Desktop hover
             row.addEventListener('mouseenter', () => {
                 setActiveDestination(row);
@@ -514,11 +530,37 @@ import { CountUp } from 'countup.js';
                 setActiveDestination(row);
             });
 
-            // Keyboard accessibility (Enter / Space)
+            // Keyboard accessibility (WAI-ARIA Tabs: Arrows, Home, End, Enter, Space)
             row.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                let nextIndex = null;
+
+                switch (e.key) {
+                    case 'ArrowDown':
+                    case 'ArrowRight':
+                        nextIndex = (index + 1) % rows.length;
+                        break;
+                    case 'ArrowUp':
+                    case 'ArrowLeft':
+                        nextIndex = (index - 1 + rows.length) % rows.length;
+                        break;
+                    case 'Home':
+                        nextIndex = 0;
+                        break;
+                    case 'End':
+                        nextIndex = rows.length - 1;
+                        break;
+                    case 'Enter':
+                    case ' ':
+                        e.preventDefault();
+                        setActiveDestination(row);
+                        return;
+                    default:
+                        return;
+                }
+
+                if (nextIndex !== null && rows[nextIndex]) {
                     e.preventDefault();
-                    setActiveDestination(row);
+                    setActiveDestination(rows[nextIndex], true);
                 }
             });
         });

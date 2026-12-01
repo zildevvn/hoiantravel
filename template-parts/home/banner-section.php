@@ -5,13 +5,27 @@ $sub_heading = get_field('sub_heading_banner_home');
 $button = get_field('button_heading_banner_home');
 $services = get_field('list_services_banner_home');
 $image = get_field('image_heading_banner_home');
+$img_alt = 'Hoi An Travel';
+$img_url = '';
+
+if (is_array($image)) {
+    $img_alt = !empty($image['alt']) ? $image['alt'] : 'Hoi An Travel';
+    $img_url = $image['url'] ?? '';
+} elseif (is_string($image)) {
+    $img_url = $image;
+} elseif (is_numeric($image)) {
+    $img_url = wp_get_attachment_image_url($image, 'full');
+}
 
 // var_dump($image);
 ?>
 <section class="ha-section banner-section" id="section-car-rental-banner">
     <div class="container">
         <div class="banner-section__card">
-            <img alt="<?= $image['alt'] ?>" class="banner-section__bg-img" src="<?= $image['url'] ?>" />
+            <?php if ($img_url): ?>
+                <img class="banner-section__bg-img" src="<?php echo esc_url($img_url); ?>"
+                    alt="<?php echo esc_attr($img_alt); ?>">
+            <?php endif; ?>
             <div class="banner-section__overlay"></div>
             <div class="banner-section__glow"></div>
             <div class="banner-section__content">

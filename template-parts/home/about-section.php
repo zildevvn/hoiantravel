@@ -83,8 +83,8 @@ $hd_img = get_field('hd_image_ab_home');
                         <?php foreach ($cards as $key => $card): ?>
                             <div class="about-feature-card">
                                 <div class="about-feature-card__icon">
-                                    <img src="<?= $card['icon'] ?>"
-                                        alt="hoi an travel icon about for <?= $card['heading'] ?>" />
+                                    <img src="<?= $card['icon'] ?>" alt="hoi an travel icon about for <?= $card['heading'] ?>"
+                                        width="24" height="24" />
                                 </div>
 
                                 <span class="about-feature-card__title">

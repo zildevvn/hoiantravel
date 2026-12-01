@@ -53,11 +53,13 @@ $sliders = get_field('sliders_hero_home');
                         </div>
 
                         <!-- Center: Segmented Progress -->
-                        <div class="hero-slider-controls__progress" role="tablist" aria-label="Slide progress">
+                        <div class="hero-slider-controls__progress" role="group" aria-label="<?php esc_attr_e('Slide progress', 'hoiantravel'); ?>">
                             <?php for ($i = 0; $i < $slider_count; $i++): ?>
                                 <button type="button" class="hero-slider-progress-segment <?= $i === 0 ? 'is-active' : '' ?>"
-                                    data-index="<?= $i ?>" aria-label="<?= esc_attr(sprintf('Go to slide %d', $i + 1)) ?>">
-                                    <span class="hero-slider-progress-segment__fill"></span>
+                                    data-index="<?= $i ?>"
+                                    aria-label="<?= esc_attr(sprintf(__('Go to slide %d', 'hoiantravel'), $i + 1)) ?>"
+                                    <?= $i === 0 ? 'aria-current="true"' : '' ?>>
+                                    <span class="hero-slider-progress-segment__fill" aria-hidden="true"></span>
                                 </button>
                             <?php endfor; ?>
                         </div>
