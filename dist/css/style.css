@@ -23635,7 +23635,6 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
 }
 .best-time-section__map-label {
   font-family: "Lexend", sans-serif;
-  font-size: 0.875rem;
   font-weight: 700;
   color: #19232B;
   line-height: 1.3;
@@ -23859,15 +23858,13 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
   gap: 10px;
 }
 .visit-block__index {
-  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
 .visit-block__kicker {
-  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 .visit-block__icon {
@@ -23884,8 +23881,11 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
   height: 19px;
 }
 .visit-block__title {
+  font-family: "Lexend", sans-serif;
+  font-weight: 600;
   letter-spacing: -0.015em;
   margin: 0 0 10px;
+  color: #19232B;
 }
 .visit-block__desc {
   font-size: 0.9375rem;
@@ -23961,14 +23961,12 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
 }
 .visit-block--tickets .visit-block__spec-label {
   font-family: "Lexend", sans-serif;
-  font-size: 0.8125rem;
   font-weight: 600;
   color: #DFA128;
   letter-spacing: 0.02em;
 }
 .visit-block--tickets .visit-block__spec-value {
   font-family: "IBM Plex Sans", sans-serif;
-  font-size: 0.875rem;
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.84);
 }
@@ -24046,10 +24044,8 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
   flex-shrink: 0;
 }
 .visit-block--food .visit-block__menu-note {
-  font-family: "IBM Plex Sans", sans-serif;
-  font-size: 0.875rem;
   line-height: 1.55;
-  color: rgba(36, 28, 26, 0.76);
+  color: rgba(36, 28, 26, 0.86);
   margin: 0;
 }
 .visit-block--tips {
@@ -24132,7 +24128,6 @@ body.single-cars #ha-review-form .ha-reviews__form-row:nth-child(2) {
 }
 .visit-block--tips .visit-block__tip-text {
   font-family: "IBM Plex Sans", sans-serif;
-  font-size: 0.875rem;
   line-height: 1.55;
   color: rgba(36, 28, 26, 0.78);
   margin: 0;

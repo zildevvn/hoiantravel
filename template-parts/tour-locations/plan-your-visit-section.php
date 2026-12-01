@@ -94,9 +94,9 @@ $tip_icons = ['clock-circle', 'check-circle', 'info-circle'];
                         <?php if ($tickets_hd !== '' || $tickets_desc !== ''): ?>
                             <div class="visit-block__body">
                                 <?php if ($tickets_hd !== ''): ?>
-                                    <h3 class="visit-block__title h5">
+                                    <p class="visit-block__title">
                                         <?= esc_html($tickets_hd); ?>
-                                    </h3>
+                                    </p>
                                 <?php endif; ?>
                                 <?php if ($tickets_desc !== ''): ?>
                                     <p class="visit-block__desc">
@@ -143,9 +143,9 @@ $tip_icons = ['clock-circle', 'check-circle', 'info-circle'];
                         <?php if ($food_hd !== '' || $food_desc !== ''): ?>
                             <div class="visit-block__body">
                                 <?php if ($food_hd !== ''): ?>
-                                    <h3 class="visit-block__title h5">
+                                    <p class="visit-block__title">
                                         <?= esc_html($food_hd); ?>
-                                    </h3>
+                                    </p>
                                 <?php endif; ?>
                                 <?php if ($food_desc !== ''): ?>
                                     <p class="visit-block__desc">
@@ -202,10 +202,11 @@ $tip_icons = ['clock-circle', 'check-circle', 'info-circle'];
                             </div>
 
                             <?php if ($tips_hd !== ''): ?>
-                                <h3 class="visit-block__title h5">
+                                <p class="visit-block__title">
                                     <?= esc_html($tips_hd); ?>
-                                </h3>
+                                </p>
                             <?php endif; ?>
+
                             <?php if ($tips_desc !== ''): ?>
                                 <p class="visit-block__desc">
                                     <?= nl2br(esc_html($tips_desc)); ?>
