@@ -12,7 +12,7 @@ $sliders = get_field('sliders_hero_home');
                 <?php foreach ($sliders as $slider): ?>
                     <div class="swiper-slide hero-slider-item" data-title="<?= esc_attr($slider['title'] ?? '') ?>">
                         <div class="hero-slider-item__bg">
-                            <img src="<?= $slider['image']['url'] ?>" alt="<?= $slider['image']['alt'] ?>" />
+                            <img src="<?= $slider['image']['url'] ?>" alt="<?= $slider['image']['alt'] ?>" fetchpriority="high" loading="eager" decoding="async" />
                         </div>
                         <div class="container">
                             <div class="hero-slider-item__content">
