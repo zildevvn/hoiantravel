@@ -18451,7 +18451,7 @@ body.single-post .single-post-prose ol li:last-child {
 body.single-post .single-post-prose table {
   width: 100%;
   border-collapse: collapse;
-  margin: 2rem 0;
+  margin: 0;
   font-size: 0.9375rem;
 }
 body.single-post .single-post-prose table th,
