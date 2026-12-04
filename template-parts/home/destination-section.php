@@ -61,18 +61,39 @@ $terms = get_terms($args);
 
             // Determine initial preview image: use first term with a valid image if available
             $first_image_url = '';
+            $first_image_alt = '';
             foreach ($terms as $t) {
                 $img = function_exists('get_field') ? get_field('image', $t) : null;
+
+                // echo "<pre>";
+                // echo print_r($img);
+                // echo "</pre>";
+        
+                // echo "<br/>";
+                // echo $img['alt'];
+        
+
                 $url = '';
                 if (is_array($img)) {
-                    $url = !empty($img['url']) ? $img['url'] : (!empty($img['sizes']['large']) ? $img['sizes']['large'] : '');
+                    $url = !empty($img['sizes']['large'])
+                        ? $img['sizes']['large']
+                        : (!empty($img['url']) ? $img['url'] : '');
+                    // echo $img['sizes']['large'];
+                    // echo "th1";
                 } elseif (is_numeric($img)) {
                     $url = wp_get_attachment_image_url((int) $img, 'full');
+                    echo "th2";
                 } elseif (is_string($img)) {
                     $url = $img;
                 }
                 if (!empty($url)) {
                     $first_image_url = $url;
+                    $first_image_alt = $img['alt'];
+                    // echo "<br/>";
+                    // echo $first_image_alt;
+                    // echo "<br/>";
+                    // echo $first_image_url;
+                    // echo "th3";
                     break;
                 }
             }
@@ -98,8 +119,7 @@ $terms = get_terms($args);
             <div class="destination-section__grid">
                 <!-- LEFT COLUMN: The Editorial Destination List -->
                 <div class="destination-section__list" id="destinations-editorial-list" role="tablist"
-                    aria-orientation="vertical"
-                    aria-label="<?php esc_attr_e('Destinations List', 'hoiantravel'); ?>">
+                    aria-orientation="vertical" aria-label="<?php esc_attr_e('Destinations List', 'hoiantravel'); ?>">
                     <?php foreach ($terms as $index => $term): ?>
                         <?php
                         $is_active = ($index === 0);
@@ -128,14 +148,13 @@ $terms = get_terms($args);
                             : __('Browse all private & small group itineraries →', 'hoiantravel');
                         ?>
                         <div class="destination-row <?= $is_active ? 'active is-active' : '' ?>"
-                            id="destination-tab-<?= esc_attr($term->term_id) ?>"
-                            data-term-id="<?= esc_attr($term->term_id) ?>" data-dest="<?= esc_attr($term->slug) ?>"
-                            data-image="<?= esc_url($term_image_url) ?>" data-title="<?= esc_attr($term->name) ?>"
-                            data-desc="<?= esc_attr($term->description) ?>" data-badge="<?= esc_attr($preview_badge) ?>"
-                            data-cta="<?= esc_attr($cta_text) ?>" data-link="<?= esc_url($term_link) ?>"
-                            tabindex="<?= $is_active ? '0' : '-1' ?>"
-                            role="tab" aria-selected="<?= $is_active ? 'true' : 'false' ?>"
-                            aria-label="<?= esc_attr($term->name) ?>" aria-controls="destination-preview-card">
+                            id="destination-tab-<?= esc_attr($term->term_id) ?>" data-term-id="<?= esc_attr($term->term_id) ?>"
+                            data-dest="<?= esc_attr($term->slug) ?>" data-image="<?= esc_url($term_image_url) ?>"
+                            data-title="<?= esc_attr($term->name) ?>" data-desc="<?= esc_attr($term->description) ?>"
+                            data-badge="<?= esc_attr($preview_badge) ?>" data-cta="<?= esc_attr($cta_text) ?>"
+                            data-link="<?= esc_url($term_link) ?>" tabindex="<?= $is_active ? '0' : '-1' ?>" role="tab"
+                            aria-selected="<?= $is_active ? 'true' : 'false' ?>" aria-label="<?= esc_attr($term->name) ?>"
+                            aria-controls="destination-preview-card">
                             <div class="dest-info">
                                 <span class="dest-number"><?= esc_html(str_pad($index + 1, 2, '0', STR_PAD_LEFT)) ?></span>
                                 <div class="dest-content">
@@ -156,7 +175,7 @@ $terms = get_terms($args);
                 <div class="destination-section__preview">
                     <div class="destination-preview-card" id="destination-preview-card" role="tabpanel"
                         aria-labelledby="destination-tab-<?= esc_attr($first_term->term_id) ?>" tabindex="0">
-                        <img alt="<?= esc_attr($first_term->name) ?>" class="destination-preview-card__image"
+                        <img alt="<?= esc_attr($first_image_alt) ?>" class="destination-preview-card__image"
                             id="preview-image" src="<?= esc_url($first_image_url) ?>" />
                         <div class="destination-preview-card__overlay"></div>
                         <!-- Top Badges -->
