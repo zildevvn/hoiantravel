@@ -8,6 +8,7 @@
     <link rel="profile" href="https://gmpg.org/xfn/11">
     <!-- <meta name='robots' content='noindex,nofollow' /> -->
     <meta name="google-site-verification" content="uCxUnEU1PcI1z19UGqzCIu_Oow3XWENc_dLopscbVwI" />
+    <meta name="google-site-verification" content="kSx9n5buAg4mBKTK2cWvqDrX8t84DBxkK1D-HeDvNpI" />
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNMQ8CC2"></script>
 
     <!-- seo yandex -->
