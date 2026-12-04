@@ -163,9 +163,11 @@ $terms = get_terms($args);
                             </div>
                             <div class="dest-meta">
                                 <span class="dest-badge"><?= esc_html($tours_badge) ?></span>
-                                <span class="dest-arrow" aria-hidden="true">
+                                <a href="<?= esc_url($first_term_link) ?>" class="dest-arrow"
+                                    aria-label="read more <?= esc_attr($term->name) ?>">
                                     <?php echo ha_svg_icon('dest-arrow'); ?>
-                                </span>
+                                </a>
+
                             </div>
                         </div>
                     <?php endforeach; ?>
