@@ -197,7 +197,9 @@ $desc = get_field('desc_blog_tpl') ?: get_field('desc_cars_home');
                 </div>
             </div>
 
-            <div id="vm-posts-pagination" class="posts-pagination-wrapper"
+            <div id="vm-posts-pagination" class="posts-pagination-wrapper" data-ajax="true"
+                data-action="ha_ajax_filter_posts" data-container="#vm-posts-results"
+                data-nonce="<?= esc_attr(wp_create_nonce('ha_filter_posts')) ?>"
                 style="<?= $query->have_posts() ? '' : 'display: none;' ?>">
                 <?php
                 if ($query->have_posts()) {

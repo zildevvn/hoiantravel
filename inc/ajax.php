@@ -307,6 +307,7 @@ function ha_ajax_filter_posts_handler()
         'html' => $html,
         'pagination' => $pagination,
         'count' => $query->found_posts,
+        'current_page' => $paged,
         'max_pages' => $query->max_num_pages,
         'category_name' => $selected_term ? $selected_term->name : '',
     ));

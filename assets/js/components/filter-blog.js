@@ -2,6 +2,8 @@
  * Blog Filter: Live AJAX Search, Category Filter, and AJAX Pagination
  * Scope: #posts-list-section
  */
+import { bindAjaxPagination, scrollToSectionTop } from './ajax-pagination';
+
 (function ($) {
     'use strict';
 
@@ -31,7 +33,11 @@
         const clearBtn           = section.querySelector('#ha-posts-clear-filters');
         const emptyResetBtn      = section.querySelector('#ha-posts-empty-reset');
 
-        const nonce   = section.getAttribute('data-nonce') || '';
+        const nonce   = (paginationContainer && paginationContainer.getAttribute('data-nonce'))
+            || section.getAttribute('data-nonce')
+            || '';
+        const action  = (paginationContainer && paginationContainer.getAttribute('data-action'))
+            || 'ha_ajax_filter_posts';
         const ajaxUrl = (window.php_data && window.php_data.ajax_url)
             ? window.php_data.ajax_url
             : '/wp-admin/admin-ajax.php';
@@ -140,7 +146,7 @@
                 type: 'POST',
                 dataType: 'json',
                 data: {
-                    action: 'ha_ajax_filter_posts',
+                    action: action,
                     nonce: nonce,
                     s: state.s,
                     category: state.category,
@@ -152,11 +158,13 @@
                     if (res && res.success && res.data) {
                         const data  = res.data;
                         const count = parseInt(data.count, 10) || 0;
+                        const resolvedPage = parseInt(data.current_page, 10) || state.page;
+                        state.page = resolvedPage;
 
                         // 1. Update Results Grid
                         if (resultsContainer) {
                             resultsContainer.innerHTML = data.html || '';
-                            resultsContainer.setAttribute('data-currentpage', page);
+                            resultsContainer.setAttribute('data-currentpage', resolvedPage);
                         }
 
                         // 2. Update Count
@@ -168,7 +176,6 @@
                         // 3. Update Pagination
                         if (paginationContainer) {
                             paginationContainer.innerHTML = data.pagination || '';
-                            bindPagination();
                         }
 
                         // 4. Toggle Empty State vs Results
@@ -178,7 +185,7 @@
                             if (emptyState) emptyState.style.display = 'block';
                         } else {
                             if (resultsContainer) resultsContainer.style.display = 'grid';
-                            if (paginationContainer) paginationContainer.style.display = 'block';
+                            if (paginationContainer) paginationContainer.style.display = data.pagination ? 'block' : 'none';
                             if (emptyState) emptyState.style.display = 'none';
                         }
 
@@ -186,8 +193,7 @@
 
                         // 5. Smooth scroll if requested (e.g. on pagination navigation)
                         if (shouldScroll) {
-                            const offset = section.getBoundingClientRect().top + window.pageYOffset - 90;
-                            window.scrollTo({ top: offset, behavior: 'smooth' });
+                            scrollToSectionTop(section);
                         }
                     }
                 },
@@ -340,38 +346,12 @@
         if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
 
         // ----------------------------------------------------
-        // 9. Delegated Pagination Clicks
+        // 9. Delegated Pagination Clicks (#vm-posts-pagination)
         // ----------------------------------------------------
-        const bindPagination = () => {
-            if (!paginationContainer) return;
-            const links = paginationContainer.querySelectorAll('.page-numbers:not(.current):not(.dots)');
-            links.forEach((link) => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    let targetPage = 1;
-                    const href = this.getAttribute('href') || '';
-
-                    if (this.classList.contains('prev')) {
-                        targetPage = Math.max(1, state.page - 1);
-                    } else if (this.classList.contains('next')) {
-                        targetPage = state.page + 1;
-                    } else {
-                        const pageNum = parseInt(this.textContent.trim(), 10);
-                        if (!isNaN(pageNum)) {
-                            targetPage = pageNum;
-                        } else if (href) {
-                            const match = href.match(/paged=(\d+)/) || href.match(/page\/(\d+)/);
-                            if (match) targetPage = parseInt(match[1], 10);
-                        }
-                    }
-
-                    fetchPosts(targetPage, false);
-                });
-            });
-        };
-
-        // Initialize pagination click events on initial page load
-        bindPagination();
+        bindAjaxPagination(paginationContainer, {
+            getCurrentPage: () => state.page,
+            onPageSelect: (targetPage) => fetchPosts(targetPage, true),
+        });
     };
 
     $(document).ready(function () {

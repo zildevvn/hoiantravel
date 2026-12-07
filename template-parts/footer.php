@@ -37,7 +37,7 @@ if (strpos($copyright, '{{Year}}') !== false) {
 
 $footer_menus = [
     'daily-tours-menu' => __('Daily Tours', 'hoiantravel'),
-    'package-tours-menu' => __('Holiday Packages', 'hoiantravel'),
+    'package-tours-menu' => __('Services', 'hoiantravel'),
     'company-menu' => __('Company', 'hoiantravel'),
 ];
 

@@ -4,6 +4,8 @@
  * Handles all tour filtering, drawer toggles, sliders, and AJAX updates.
  */
 
+import { bindAjaxPagination } from './ajax-pagination';
+
 (function ($) {
     "use strict";
 
@@ -517,40 +519,10 @@
         // ----------------------------------------------------
         // 9. Pagination Clicks (Delegated on #ha-tours-pagination)
         // ----------------------------------------------------
-        const bindPagination = () => {
-            if (!paginationContainer || paginationContainer.dataset.haPaginationBound === '1') return;
-            paginationContainer.dataset.haPaginationBound = '1';
-
-            paginationContainer.addEventListener('click', function (e) {
-                const link = e.target.closest('.page-numbers:not(.current):not(.dots)');
-                if (!link || !paginationContainer.contains(link)) return;
-
-                e.preventDefault();
-                let targetPage = 1;
-                const href = link.getAttribute('href') || '';
-
-                if (link.classList.contains('prev')) {
-                    targetPage = Math.max(1, currentPage - 1);
-                } else if (link.classList.contains('next')) {
-                    targetPage = currentPage + 1;
-                } else {
-                    const textVal = parseInt(link.textContent.trim(), 10);
-                    if (!isNaN(textVal)) {
-                        targetPage = textVal;
-                    } else if (href) {
-                        const match = href.match(/[?&]paged=(\d+)/i) || href.match(/\/page\/(\d+)/i);
-                        if (match && match[1]) {
-                            targetPage = parseInt(match[1], 10);
-                        }
-                    }
-                }
-
-                fetchTours(targetPage, true);
-            });
-        };
-
-        // Initial bindings
-        bindPagination();
+        bindAjaxPagination(paginationContainer, {
+            getCurrentPage: () => currentPage,
+            onPageSelect: (targetPage) => fetchTours(targetPage, true),
+        });
         updateActiveChips();
     };
 
