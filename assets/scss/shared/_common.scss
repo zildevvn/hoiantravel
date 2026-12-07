@@ -351,3 +351,209 @@ a>* {
     align-items: center;
     gap: 8px;
 }
+
+// ==========================================
+// GUTENBERG TABLE BLOCK (.wp-block-table)
+// Responsive Comparison & Mobile Touch UX
+// ==========================================
+figure.wp-block-table,
+.wp-block-table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 2rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    background-color: $color-white;
+    scrollbar-width: thin;
+    scrollbar-color: rgba($color-heading, 0.25) transparent;
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #FAF8F5;
+        border-radius: 9999px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba($color-heading, 0.24);
+        border-radius: 9999px;
+    }
+
+    >table {
+        width: 100%;
+        min-width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        font-family: $font-body;
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: $color-body;
+        background-color: $color-white;
+
+        &.has-fixed-layout {
+            @include media-breakpoint-down(lg) {
+                table-layout: auto;
+            }
+        }
+    }
+
+    thead {
+
+        th,
+        td {
+            background-color: #FAF8F5;
+            color: $color-heading;
+            font-weight: 600;
+            vertical-align: middle;
+            border-bottom: 2px solid rgba($color-primary, 0.45);
+        }
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+        border: 1px solid #E5E7EB;
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: break-word;
+        word-break: normal;
+
+        &.has-text-align-left {
+            text-align: left;
+        }
+
+        &.has-text-align-center {
+            text-align: center;
+        }
+
+        &.has-text-align-right {
+            text-align: right;
+        }
+
+        a {
+            color: $color-secondary;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            overflow-wrap: anywhere;
+
+            &:hover {
+                color: $color-primary;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        ul,
+        ol {
+            margin: 0.25rem 0;
+            padding-left: 1.125rem;
+        }
+    }
+
+    tbody {
+        th {
+            background-color: #FAF8F5;
+            color: $color-heading;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #F9FAFB;
+        }
+    }
+
+    &.is-style-stripes {
+        border: 1px solid #E5E7EB;
+        border-bottom: 1px solid #E5E7EB;
+
+        tbody tr:nth-child(odd) {
+            background-color: #FAF8F5;
+
+            td {
+                background-color: #FAF8F5;
+            }
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: $color-white;
+
+            td {
+                background-color: $color-white;
+            }
+        }
+
+        th,
+        td {
+            border-color: #E5E7EB;
+        }
+    }
+
+    figcaption,
+    .wp-element-caption {
+        padding: 10px 10px;
+        margin: 0;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: #6B7280;
+        background-color: #FAF8F5;
+        border-top: 1px solid #E5E7EB;
+        text-align: center;
+    }
+
+    @include media-breakpoint-down(lg) {
+        margin: 1.75rem 0;
+
+        th,
+        td {
+            padding: 11px 14px;
+            min-width: 120px;
+
+            &:first-child {
+                min-width: 135px;
+            }
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        margin: 1.5rem 0;
+        border-radius: 10px;
+        box-shadow: inset -12px 0 14px -12px rgba($color-heading, 0.16);
+
+        >table {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            min-width: 132px;
+
+            &:first-child {
+                min-width: 110px;
+            }
+
+            a {
+                display: inline-block;
+                padding: 2px 0;
+            }
+        }
+
+        thead th {
+            white-space: normal;
+            font-size: 0.84375rem;
+        }
+    }
+}
