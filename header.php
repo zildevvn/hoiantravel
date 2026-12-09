@@ -12,12 +12,12 @@
 
     <!-- seo yandex -->
     <meta name="yandex-verification" content="0b8a10ae54bc5c25" />
+
     <!-- seo Bing -->
     <meta name="msvalidate.01" content="9C40FD75B52279021D9829DE594C05FC" />
 
     <!-- Pinterest Domain Verification -->
-    <meta name="p:domain_verify" content="5f905511c4ec47a39fb91b4b90247e87" />
-    <meta name="p:domain_verify" content="f8ec28b880444a96ae5ac299abb99560" />
+    <meta name="p:domain_verify" content="22717dc62c66eb09fb255063caa823d3" />
 
     <!-- Bing Webmaster Tools Verification -->
     <meta name="msvalidate.01" content="C77642FD45C66167D06ACE1AEC3401F3" />
