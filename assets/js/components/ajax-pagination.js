@@ -55,6 +55,56 @@ export function scrollToSectionTop(targetElement) {
 }
 
 /**
+ * Scroll smoothly so the full target section is visible below the sticky header.
+ * Runs inside requestAnimationFrame after DOM/slideDown settles.
+ */
+export function scrollToFullSection(containerElement) {
+    if (!containerElement) {
+        return;
+    }
+
+    const performScroll = () => {
+        const targetEl = containerElement.querySelector('.ha-section') || containerElement;
+        const stickyOffset = getStickyOffset();
+        const extraTopGap = stickyOffset > 0 ? 12 : 16;
+        const bottomPadding = 16;
+        const scrollY = window.scrollY !== undefined ? window.scrollY : (window.pageYOffset || 0);
+        const rect = targetEl.getBoundingClientRect();
+        const sectionTop = rect.top + scrollY;
+        const sectionHeight = rect.height;
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+        const availableHeight = Math.max(0, viewportHeight - stickyOffset);
+
+        let targetTop = sectionTop - stickyOffset - extraTopGap;
+
+        if (sectionHeight > availableHeight - extraTopGap - bottomPadding) {
+            const paddingTop = parseFloat(window.getComputedStyle(targetEl).paddingTop) || 0;
+            if (paddingTop > 20) {
+                const excessHeight = sectionHeight - availableHeight + extraTopGap + bottomPadding;
+                const trimTop = Math.min(paddingTop - 16, Math.max(0, excessHeight));
+                targetTop += trimTop;
+            }
+        }
+
+        const prefersReducedMotion = typeof window.matchMedia === 'function'
+            && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        window.scrollTo({
+            top: Math.max(0, Math.round(targetTop)),
+            behavior: prefersReducedMotion ? 'instant' : 'smooth',
+        });
+    };
+
+    if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(performScroll);
+        });
+    } else {
+        performScroll();
+    }
+}
+
+/**
  * Shared delegated AJAX pagination handler for .ha-pagination containers.
  */
 export function bindAjaxPagination(paginationContainer, options = {}) {

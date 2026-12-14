@@ -326,7 +326,7 @@ function ha_ajax_check_availability_handler()
 
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 1;
     $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id) {
@@ -389,7 +389,7 @@ function ha_ajax_process_booking_handler()
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $option_id = isset($_POST['option_id']) ? intval($_POST['option_id']) : -1;
     $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 1;
     $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id || $option_id < 0 || empty($date)) {
@@ -478,7 +478,7 @@ function ha_ajax_check_car_availability_handler()
 
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 1;
     $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id) {
@@ -560,7 +560,7 @@ function ha_ajax_process_car_booking_handler()
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $option_id = isset($_POST['option_id']) ? intval($_POST['option_id']) : -1;
     $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 2;
+    $adults = isset($_POST['adults']) ? intval($_POST['adults']) : 1;
     $children = isset($_POST['children']) ? intval($_POST['children']) : 0;
 
     if (!$post_id || $option_id < 0 || empty($date)) {
@@ -719,7 +719,7 @@ function ha_ajax_submit_checkout_handler()
 
     $is_car_booking = (isset($booking_data['booking_type']) && $booking_data['booking_type'] === 'cars') || ($tour->post_type === 'cars');
 
-    $adults = isset($booking_data['adults']) ? max(1, intval($booking_data['adults'])) : 2;
+    $adults = isset($booking_data['adults']) ? max(1, intval($booking_data['adults'])) : 1;
     $children = isset($booking_data['children']) ? max(0, intval($booking_data['children'])) : 0;
     $total_pax = $adults + $children;
 

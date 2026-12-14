@@ -90,7 +90,7 @@ $from_price = $price_car ? $price_car : 35;
                 <div class="quantity-selector ha-car-qty-selector">
                     <button type="button" class="qty-btn qty-btn--minus"
                         aria-label="<?php esc_attr_e('Decrease adults', 'hoiantravel'); ?>">-</button>
-                    <input type="number" id="ha-car-adults" name="car_adults" value="2" min="1" max="16" readonly>
+                    <input type="number" id="ha-car-adults" name="car_adults" value="1" min="1" max="16" readonly>
                     <button type="button" class="qty-btn qty-btn--plus"
                         aria-label="<?php esc_attr_e('Increase adults', 'hoiantravel'); ?>">+</button>
                 </div>

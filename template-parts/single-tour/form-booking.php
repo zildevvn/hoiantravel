@@ -76,7 +76,7 @@ $is_private_only = empty($price_group) && !empty($price_private);
                 </label>
                 <div class="quantity-selector">
                     <button type="button" class="qty-btn qty-btn--minus" aria-label="<?php esc_attr_e('Decrease adults', 'ha'); ?>">-</button>
-                    <input type="number" id="ha-adults" name="adults" value="2" min="1" max="50" readonly>
+                    <input type="number" id="ha-adults" name="adults" value="1" min="1" max="50" readonly>
                     <button type="button" class="qty-btn qty-btn--plus" aria-label="<?php esc_attr_e('Increase adults', 'ha'); ?>">+</button>
                 </div>
             </div>

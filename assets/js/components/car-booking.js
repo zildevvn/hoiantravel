@@ -14,6 +14,8 @@
  * - Price is fixed per vehicle/option, NEVER multiplied by passenger count.
  */
 
+import { scrollToFullSection } from './ajax-pagination';
+
 (function ($) {
     'use strict';
 
@@ -227,12 +229,15 @@
                     $btn.removeClass('is-loading').prop('disabled', false).html(originalHtml);
 
                     if (response && response.success && response.data) {
-                        $container.html(response.data.html).slideDown(400, function () {
-                            const targetOffset = $container.offset().top - 90;
-                            $('html, body').animate({
-                                scrollTop: targetOffset > 0 ? targetOffset : 0
-                            }, 500);
-                        });
+                        const wasVisible = $container.is(':visible');
+                        $container.stop(true, true).html(response.data.html);
+                        if (wasVisible) {
+                            scrollToFullSection($container[0]);
+                        } else {
+                            $container.slideDown(400, function () {
+                                scrollToFullSection($container[0]);
+                            });
+                        }
                     } else {
                         const msg = (response && response.data && response.data.message)
                             ? response.data.message
@@ -302,7 +307,7 @@
 
             const optionId = ($thisBtn.data('option-id') !== undefined) ? $thisBtn.data('option-id') : $card.data('key');
             const postId = $thisBtn.data('car-id') || $container.data('post-id');
-            const adults = parseInt($form.find('#ha-car-adults').val(), 10) || 2;
+            const adults = parseInt($form.find('#ha-car-adults').val(), 10) || 1;
             const children = parseInt($form.find('#ha-car-children').val(), 10) || 0;
             const ajaxUrl = (window.php_data && window.php_data.ajax_url) ? window.php_data.ajax_url : '/wp-admin/admin-ajax.php';
             const nonce = (window.php_data && window.php_data.tour_options_nonce) ? window.php_data.tour_options_nonce : '';

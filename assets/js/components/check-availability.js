@@ -9,6 +9,8 @@
  * 4. Option selection and booking session redirect to checkout.
  */
 
+import { scrollToFullSection } from './ajax-pagination';
+
 (function ($) {
     'use strict';
 
@@ -151,15 +153,10 @@
                     $btn.removeClass('is-loading').prop('disabled', false).html(originalHtml);
 
                     if (response && response.success) {
-                        if (response.data && response.data.count > 0) {
-                            $container.html(response.data.html).slideDown(400, function () {
-                                const targetOffset = $container.offset().top - 90;
-                                $('html, body').animate({
-                                    scrollTop: targetOffset > 0 ? targetOffset : 0
-                                }, 500);
-                            });
-                        } else {
-                            $container.html(
+                        const wasVisible = $container.is(':visible');
+                        const htmlContent = (response.data && response.data.count > 0)
+                            ? response.data.html
+                            : (
                                 '<section class="ha-section ha-tour-options">' +
                                 '  <div class="container">' +
                                 '    <div class="ha-tour-options-empty" style="padding:48px 24px;text-align:center;background:#fff;border-radius:16px;border:1px solid #e7e5e4;box-shadow:0 4px 16px rgba(25,35,43,0.04);">' +
@@ -168,11 +165,14 @@
                                 '    </div>' +
                                 '  </div>' +
                                 '</section>'
-                            ).slideDown(400, function () {
-                                const targetOffset = $container.offset().top - 90;
-                                $('html, body').animate({
-                                    scrollTop: targetOffset > 0 ? targetOffset : 0
-                                }, 500);
+                            );
+
+                        $container.stop(true, true).html(htmlContent);
+                        if (wasVisible) {
+                            scrollToFullSection($container[0]);
+                        } else {
+                            $container.slideDown(400, function () {
+                                scrollToFullSection($container[0]);
                             });
                         }
                     } else {
@@ -241,7 +241,7 @@
 
             const optionId = ($thisBtn.data('option-id') !== undefined) ? $thisBtn.data('option-id') : $item.data('key');
             const postId = $thisBtn.data('tour-id') || $container.data('post-id');
-            const adults = parseInt($form.find('#ha-adults').val(), 10) || 2;
+            const adults = parseInt($form.find('#ha-adults').val(), 10) || 1;
             const children = parseInt($form.find('#ha-children').val(), 10) || 0;
             const ajaxUrl = (window.php_data && window.php_data.ajax_url) ? window.php_data.ajax_url : '/wp-admin/admin-ajax.php';
             const nonce = (window.php_data && window.php_data.tour_options_nonce) ? window.php_data.tour_options_nonce : '';
