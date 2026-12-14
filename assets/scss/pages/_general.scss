@@ -685,3 +685,12 @@
         }
     }
 }
+
+
+body.single-tours,
+body.single-cars {
+    #min-widget {
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+}

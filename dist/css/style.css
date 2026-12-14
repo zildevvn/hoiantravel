@@ -9595,6 +9595,9 @@ body.search-modal-open {
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     right: 20px;
   }
+  body.single-tours .ha-back-to-top, body.single-cars .ha-back-to-top {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
   .ha-back-to-top__icon svg {
     width: 18px;
     height: 18px;
@@ -11647,6 +11650,12 @@ body.mobile-menu-open {
 }
 #car-review #ha-review-form .ha-reviews__form-row.row-ratings-content > .ha-reviews__ratings-col {
   display: none !important;
+}
+
+body.single-tours #min-widget,
+body.single-cars #min-widget {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
 body.page-template-front-page .hero-section,
@@ -21373,56 +21382,108 @@ body.admin-bar .tour-section-block {
   stroke-width: 2.2;
 }
 
-.single-tour-mobile-bottom-bar {
+.single-tour-mobile-bottom-bar,
+.single-car-mobile-bottom-bar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 990;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(25, 35, 43, 0.1);
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(25, 35, 43, 0.08);
+  box-shadow: 0 -8px 28px rgba(25, 35, 43, 0.09);
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
-.single-tour-mobile-bottom-bar__inner {
+.single-tour-mobile-bottom-bar__inner,
+.single-car-mobile-bottom-bar__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  max-width: 540px;
+  gap: 0.75rem;
+  max-width: 560px;
   margin: 0 auto;
 }
-.single-tour-mobile-bottom-bar__price {
+.single-tour-mobile-bottom-bar__price,
+.single-car-mobile-bottom-bar__price {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  min-width: 0;
+  flex: 1 1 auto;
   line-height: 1.2;
 }
-.single-tour-mobile-bottom-bar__price .label {
+.single-tour-mobile-bottom-bar__price .label,
+.single-car-mobile-bottom-bar__price .label {
   font-size: 0.75rem;
+  font-weight: 500;
   color: #6b7280;
+  white-space: nowrap;
 }
-.single-tour-mobile-bottom-bar__price .value {
+.single-tour-mobile-bottom-bar__price .value,
+.single-car-mobile-bottom-bar__price .value {
   font-family: "Lexend", sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: #19232B;
+  white-space: nowrap;
 }
-.single-tour-mobile-bottom-bar__price .unit {
+.single-tour-mobile-bottom-bar__price .unit,
+.single-car-mobile-bottom-bar__price .unit {
   font-size: 0.75rem;
-  color: #9ca3af;
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
 }
-.single-tour-mobile-bottom-bar__cta {
-  padding: 0.65rem 1.35rem;
+.single-tour-mobile-bottom-bar__cta,
+.single-car-mobile-bottom-bar__cta {
+  padding: 0.6875rem 1.15rem;
   font-size: 0.875rem;
   font-weight: 700;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(25, 35, 43, 0.12);
+}
+.single-tour-mobile-bottom-bar__cta svg,
+.single-car-mobile-bottom-bar__cta svg {
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
-.single-tour-mobile-bottom-bar__cta svg {
-  width: 16px;
-  height: 16px;
+@media (max-width: 375px) {
+  .single-tour-mobile-bottom-bar,
+  .single-car-mobile-bottom-bar {
+    padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  }
+  .single-tour-mobile-bottom-bar__inner,
+  .single-car-mobile-bottom-bar__inner {
+    gap: 0.5rem;
+  }
+  .single-tour-mobile-bottom-bar__price,
+  .single-car-mobile-bottom-bar__price {
+    gap: 0.2rem 0.25rem;
+  }
+  .single-tour-mobile-bottom-bar__price .label,
+  .single-tour-mobile-bottom-bar__price .unit,
+  .single-car-mobile-bottom-bar__price .label,
+  .single-car-mobile-bottom-bar__price .unit {
+    font-size: 0.6875rem;
+  }
+  .single-tour-mobile-bottom-bar__price .value,
+  .single-car-mobile-bottom-bar__price .value {
+    font-size: 1.0625rem;
+  }
+  .single-tour-mobile-bottom-bar__cta,
+  .single-car-mobile-bottom-bar__cta {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.8125rem;
+  }
 }
 
 .related-tour-section {

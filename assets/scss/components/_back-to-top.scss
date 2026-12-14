@@ -141,6 +141,11 @@
         bottom: calc(20px + env(safe-area-inset-bottom, 0px));
         right: 20px;
 
+        body.single-tours &,
+        body.single-cars & {
+            bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        }
+
         &__icon svg {
             width: 18px;
             height: 18px;

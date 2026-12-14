@@ -8,9 +8,22 @@
  */
 
 $location = get_field('location_car');
-$time     = get_field('time_car');
-$pick_up  = get_field('pick_up_car');
-$options  = get_field('option_car');
+$time = get_field('time_car');
+$pick_up = get_field('pick_up_car');
+$options = get_field('option_car');
+$price_car = get_field('price_car');
+$currency = function_exists('ha_get_currency') ? ha_get_currency() : get_field('currency', 'option');
+
+if (empty($price_car) && !empty($options) && is_array($options)) {
+    $prices = array_filter(array_map(function ($opt) {
+        $clean = str_replace(',', '', (string) ($opt['price'] ?? ''));
+        return is_numeric($clean) ? floatval($clean) : 0;
+    }, $options));
+    if (!empty($prices)) {
+        $price_car = min($prices);
+    }
+}
+$from_price_car = $price_car ? $price_car : 35;
 
 // Highlights data
 $highlights_car = get_field('highlights_car');
@@ -47,9 +60,9 @@ $itinerary = get_field('itinerary_car');
 $has_itinerary = false;
 if (!empty($itinerary) && is_array($itinerary)) {
     $enable_para = !empty($itinerary['enable_itinerary_paragraph']);
-    $timeline    = (!empty($itinerary['itinerary_list']) && is_array($itinerary['itinerary_list'])) ? $itinerary['itinerary_list'] : [];
-    $group_para  = $itinerary['itinerary_paragraph'] ?? ($itinerary['itinerary_desc'] ?? '');
-    $img         = $itinerary['img'] ?? '';
+    $timeline = (!empty($itinerary['itinerary_list']) && is_array($itinerary['itinerary_list'])) ? $itinerary['itinerary_list'] : [];
+    $group_para = $itinerary['itinerary_paragraph'] ?? ($itinerary['itinerary_desc'] ?? '');
+    $img = $itinerary['img'] ?? '';
     if (!empty($timeline) || ($enable_para && !empty($group_para)) || !empty($img)) {
         $has_itinerary = true;
     }
@@ -69,13 +82,13 @@ if (!empty($faqs_car) && is_array($faqs_car)) {
 
 // Dynamic Navigation Items for Single Car
 $nav_items = [];
-$nav_items['car-overview']   = ['label' => __('Overview', 'hoiantravel'), 'show' => !empty(get_the_content())];
+$nav_items['car-overview'] = ['label' => __('Overview', 'hoiantravel'), 'show' => !empty(get_the_content())];
 $nav_items['car-highlights'] = ['label' => __('Highlights', 'hoiantravel'), 'show' => $has_highlights];
-$nav_items['car-fleet']      = ['label' => __('Fleet Options', 'hoiantravel'), 'show' => true];
+$nav_items['car-fleet'] = ['label' => __('Fleet Options', 'hoiantravel'), 'show' => true];
 $nav_items['car-inclusions'] = ['label' => __('Inclusions', 'hoiantravel'), 'show' => $has_inclusions];
-$nav_items['car-itinerary']  = ['label' => __('Itinerary', 'hoiantravel'), 'show' => $has_itinerary];
-$nav_items['car-review']     = ['label' => __('Reviews', 'hoiantravel'), 'show' => (comments_open() || get_comments_number() > 0)];
-$nav_items['car-faqs']       = ['label' => __('FAQs', 'hoiantravel'), 'show' => $has_faqs];
+$nav_items['car-itinerary'] = ['label' => __('Itinerary', 'hoiantravel'), 'show' => $has_itinerary];
+$nav_items['car-review'] = ['label' => __('Reviews', 'hoiantravel'), 'show' => (comments_open() || get_comments_number() > 0)];
+$nav_items['car-faqs'] = ['label' => __('FAQs', 'hoiantravel'), 'show' => $has_faqs];
 ?>
 
 <section class="ha-section single-car-content-section" id="car-details-section">
@@ -166,7 +179,8 @@ $nav_items['car-faqs']       = ['label' => __('FAQs', 'hoiantravel'), 'show' => 
                                 </p>
                                 <ul class="car-fleet-card__specs">
                                     <li><?= ha_svg_icon('users'); ?>
-                                        <?php esc_html_e('Capacity: Up to 4 passengers', 'hoiantravel'); ?></li>
+                                        <?php esc_html_e('Capacity: Up to 4 passengers', 'hoiantravel'); ?>
+                                    </li>
                                     <li><?= ha_svg_icon('car-simple'); ?>
                                         <?php esc_html_e('Luggage: 2 suitcases (24") + 2 hand bags', 'hoiantravel'); ?>
                                     </li>
@@ -189,7 +203,8 @@ $nav_items['car-faqs']       = ['label' => __('FAQs', 'hoiantravel'), 'show' => 
                                 </p>
                                 <ul class="car-fleet-card__specs">
                                     <li><?= ha_svg_icon('users'); ?>
-                                        <?php esc_html_e('Capacity: Up to 7 passengers', 'hoiantravel'); ?></li>
+                                        <?php esc_html_e('Capacity: Up to 7 passengers', 'hoiantravel'); ?>
+                                    </li>
                                     <li><?= ha_svg_icon('car-simple'); ?>
                                         <?php esc_html_e('Luggage: 4-5 suitcases (24") + daypacks', 'hoiantravel'); ?>
                                     </li>
@@ -212,11 +227,14 @@ $nav_items['car-faqs']       = ['label' => __('FAQs', 'hoiantravel'), 'show' => 
                                 </p>
                                 <ul class="car-fleet-card__specs">
                                     <li><?= ha_svg_icon('users'); ?>
-                                        <?php esc_html_e('Capacity: Up to 16 passengers', 'hoiantravel'); ?></li>
+                                        <?php esc_html_e('Capacity: Up to 16 passengers', 'hoiantravel'); ?>
+                                    </li>
                                     <li><?= ha_svg_icon('car-simple'); ?>
-                                        <?php esc_html_e('Luggage: 10-12 large suitcases', 'hoiantravel'); ?></li>
+                                        <?php esc_html_e('Luggage: 10-12 large suitcases', 'hoiantravel'); ?>
+                                    </li>
                                     <li><?= ha_svg_icon('check-simple'); ?>
-                                        <?php esc_html_e('Spacious aisle & high headroom', 'hoiantravel'); ?></li>
+                                        <?php esc_html_e('Spacious aisle & high headroom', 'hoiantravel'); ?>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -255,7 +273,8 @@ $nav_items['car-faqs']       = ['label' => __('FAQs', 'hoiantravel'), 'show' => 
                                     <ul class="tour-package-column__list">
                                         <?php foreach ($valid_included as $text): ?>
                                             <li class="tour-package-column__item">
-                                                <span class="tour-package-column__bullet" aria-hidden="true"><?= ha_svg_icon('check-simple'); ?></span>
+                                                <span class="tour-package-column__bullet"
+                                                    aria-hidden="true"><?= ha_svg_icon('check-simple'); ?></span>
                                                 <span class="tour-package-column__text"><?php echo esc_html($text); ?></span>
                                             </li>
                                         <?php endforeach; ?>
@@ -277,7 +296,8 @@ $nav_items['car-faqs']       = ['label' => __('FAQs', 'hoiantravel'), 'show' => 
                                     <ul class="tour-package-column__list">
                                         <?php foreach ($valid_excluded as $text): ?>
                                             <li class="tour-package-column__item">
-                                                <span class="tour-package-column__bullet" aria-hidden="true"><?= ha_svg_icon('menu-close-icon'); ?></span>
+                                                <span class="tour-package-column__bullet"
+                                                    aria-hidden="true"><?= ha_svg_icon('menu-close-icon'); ?></span>
                                                 <span class="tour-package-column__text"><?php echo esc_html($text); ?></span>
                                             </li>
                                         <?php endforeach; ?>
@@ -314,6 +334,26 @@ $nav_items['car-faqs']       = ['label' => __('FAQs', 'hoiantravel'), 'show' => 
                 </div>
             </aside>
 
+        </div>
+    </div>
+
+    <!-- Mobile Floating Bottom Action Bar -->
+    <div class="single-car-mobile-bottom-bar d-lg-none"
+        aria-label="<?php esc_attr_e('Quick car booking bar', 'hoiantravel'); ?>">
+        <div class="single-car-mobile-bottom-bar__inner">
+            <div class="single-car-mobile-bottom-bar__price">
+                <span class="label"><?php esc_html_e('From:', 'hoiantravel'); ?></span>
+                <span class="value">
+                    <?= esc_html(ha_format_price($from_price_car, $currency)); ?>
+                </span>
+                <span class="unit">/ <?php esc_html_e('Car', 'hoiantravel'); ?></span>
+            </div>
+
+            <a href="#form-booking-car" class="ha-button single-car-mobile-bottom-bar__cta"
+                aria-label="<?php esc_attr_e('Check Cars Options', 'hoiantravel'); ?>">
+                <?php esc_html_e('Check Cars Options', 'hoiantravel'); ?>
+                <?= ha_svg_icon('arrow-right'); ?>
+            </a>
         </div>
     </div>
 </section>

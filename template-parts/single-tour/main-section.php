@@ -223,7 +223,7 @@ $nav_items['tour-faqs'] = ['label' => __('FAQs', 'ha'), 'show' => !empty($faqs_t
 
             <a href="#form-booking-tour" class="ha-button single-tour-mobile-bottom-bar__cta"
                 aria-label="<?php esc_attr_e('Book Tour Now', 'ha'); ?>">
-                <span><?php esc_html_e('Check Dates', 'ha'); ?></span>
+                 <?php esc_html_e('Check Availability', 'ha'); ?>
                 <?= ha_svg_icon('arrow-right'); ?>
             </a>
         </div>
