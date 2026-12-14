@@ -27,6 +27,8 @@ $price_private = get_field('price_for_private_tour');
 $price_tour = get_field('price_tour');
 $currency = function_exists('ha_get_currency') ? ha_get_currency() : get_field('currency', 'option');
 $faqs_tour = get_field('faqs_list_tour');
+$tour_overview_heading = get_field('tour_overview_heading');
+$tour_highlights_heading = get_field('tour_highlights_heading');
 
 // Dynamic Navigation Items
 $nav_items = [];
@@ -74,7 +76,11 @@ $nav_items['tour-faqs'] = ['label' => __('FAQs', 'ha'), 'show' => !empty($faqs_t
                     <article id="tour-overview" class="tour-section-block tour-overview-editorial">
                         <header class="tour-section-header">
                             <h2 class="ha-heading tour-section-title h3">
-                                <?php esc_html_e('Tour Overview', 'ha'); ?>
+                                <?php if (!empty($tour_overview_heading)): ?>
+                                    <?= esc_html($tour_overview_heading); ?>
+                                <?php else: ?>
+                                    <?php esc_html_e('Tour Overview', 'ha'); ?>
+                                <?php endif; ?>
                             </h2>
                         </header>
                         <div class="tour-overview-editorial__body single-tour-prose">
@@ -92,7 +98,11 @@ $nav_items['tour-faqs'] = ['label' => __('FAQs', 'ha'), 'show' => !empty($faqs_t
                             </span>
                             <div class="tour-heritage-highlights__titles">
                                 <h2 class="ha-heading tour-section-title h3">
-                                    <?php esc_html_e('Tour Highlights', 'ha'); ?>
+                                    <?php if (!empty($tour_highlights_heading)): ?>
+                                        <?= esc_html($tour_highlights_heading); ?>
+                                    <?php else: ?>
+                                        <?php esc_html_e('Tour Highlights', 'ha'); ?>
+                                    <?php endif; ?>
                                 </h2>
                             </div>
                         </header>

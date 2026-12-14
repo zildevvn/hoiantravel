@@ -3,6 +3,27 @@
     "title": "Tour Settings",
     "fields": [
         {
+            "key": "field_6b1f6c8522ac0",
+            "label": "Tour Overview Heading",
+            "name": "tour_overview_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6a4f5235c27fe",
             "label": "Location",
             "name": "location_tour",
@@ -130,6 +151,48 @@
             ]
         },
         {
+            "key": "field_6b1f6ebb85fd0",
+            "label": "Tour Highlights Heading",
+            "name": "tour_highlights_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a5dd29bfb176",
+            "label": "Highlights",
+            "name": "highlights_tour",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 1,
+            "delay": 0
+        },
+        {
             "key": "field_6a82b74d79bc0",
             "label": "Features",
             "name": "features_tour",
@@ -139,7 +202,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
@@ -174,27 +237,6 @@
                     "parent_repeater": "field_6a82b74d79bc0"
                 }
             ]
-        },
-        {
-            "key": "field_6a5dd29bfb176",
-            "label": "Highlights",
-            "name": "highlights_tour",
-            "aria-label": "",
-            "type": "wysiwyg",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "allow_in_bindings": 0,
-            "tabs": "all",
-            "toolbar": "basic",
-            "media_upload": 1,
-            "delay": 0
         },
         {
             "key": "field_6a5743def1591",
@@ -1031,7 +1073,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "allow_ai_access": false,
+    "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1794821472
+    "modified": 1797222137
 }
