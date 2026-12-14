@@ -23,7 +23,7 @@ body.home {
 
                 @include media-breakpoint-down(md) {
                     align-items: end;
-                    // min-height: 650px;
+                    min-height: 72vh;
                     padding: 60px 0 120px;
                 }
 
@@ -43,11 +43,19 @@ body.home {
                         height: 100%;
                         position: absolute;
                         inset: 0;
+                        z-index: 1;
                         background: linear-gradient(to right,
                                 rgba(0, 0, 0, 0.8),
                                 rgba(0, 0, 0, 0.4),
                                 rgba(0, 0, 0, 0.2));
                         pointer-events: none;
+
+                        @include media-breakpoint-down(md) {
+                            background: linear-gradient(to top,
+                                    rgba(10, 15, 20, 0.88) 0%,
+                                    rgba(10, 15, 20, 0.62) 48%,
+                                    rgba(10, 15, 20, 0.22) 100%);
+                        }
                     }
 
                     img {
@@ -75,6 +83,16 @@ body.home {
 
                         @media (min-width: 1200px) {
                             font-size: 3.1rem;
+                        }
+
+                        @include media-breakpoint-down(md) {
+                            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+                        }
+                    }
+
+                    p {
+                        @include media-breakpoint-down(md) {
+                            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
                         }
                     }
 
