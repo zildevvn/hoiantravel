@@ -574,3 +574,127 @@ body.single-cars {
         }
     }
 }
+
+.ha-form-booking__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+
+    .ha-form-booking__submit {
+        width: 100%;
+        margin-top: 0;
+        padding-left: 12px;
+        padding-right: 12px;
+        font-size: 14px;
+        white-space: nowrap;
+
+        &#ha-btn-check-car-availability {
+            svg {
+                stroke: $color-heading;
+            }
+
+            &:hover {
+                svg {
+                    stroke: #fff;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 420px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ha-form-booking__submit--secondary {
+    background: transparent !important;
+    color: #19232B !important;
+    border: 1.5px solid #19232B !important;
+
+    &:hover {
+        background: #19232B !important;
+        color: #ffffff !important;
+    }
+}
+
+.ha-booking-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+
+    &[hidden] {
+        display: none !important;
+    }
+
+    &__backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(2px);
+    }
+
+    &__dialog {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 620px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+        padding: 24px;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #19232B;
+    }
+
+    &__close {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid #e5e7eb;
+        background: #f9fafb;
+        color: #19232B;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            background: #19232B;
+            color: #ffffff;
+            border-color: #19232B;
+        }
+    }
+}
+
+body.ha-booking-modal-open {
+    overflow: hidden;
+
+    #ui-datepicker-div,
+    .flatpickr-calendar {
+        z-index: 100010 !important;
+    }
+}

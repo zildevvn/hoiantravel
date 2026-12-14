@@ -344,10 +344,48 @@ import { scrollToFullSection } from './ajax-pagination';
         });
     };
 
+    /**
+     * Book Now Modal Controller (Gravity Forms ID 4)
+     */
+    const initCarBookNowModal = () => {
+        const $openBtn = $('#ha-btn-book-car-now');
+        const modal = document.getElementById('ha-car-booking-modal');
+        if (!$openBtn.length || !modal) return;
+
+        const openModal = () => {
+            modal.hidden = false;
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('ha-booking-modal-open');
+        };
+
+        const closeModal = () => {
+            modal.hidden = true;
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('ha-booking-modal-open');
+        };
+
+        $openBtn.off('click.haCarBookNowModal').on('click.haCarBookNowModal', function (e) {
+            e.preventDefault();
+            openModal();
+        });
+
+        $(modal).off('click.haCarBookNowModalClose').on('click.haCarBookNowModalClose', '[data-ha-modal-close]', function (e) {
+            e.preventDefault();
+            closeModal();
+        });
+
+        $(document).off('keydown.haCarBookNowModal').on('keydown.haCarBookNowModal', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) {
+                closeModal();
+            }
+        });
+    };
+
     // Auto-initialize on DOM ready
     $(document).ready(function () {
         initCarQuantitySelectors();
         initCheckCarAvailability();
+        initCarBookNowModal();
     });
 
 })(jQuery);

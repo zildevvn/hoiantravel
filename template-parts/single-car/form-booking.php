@@ -115,11 +115,17 @@ $from_price = $price_car ? $price_car : 35;
         <!-- Form Error Notice -->
         <div class="ha-form-error ha-car-form-error" role="alert" style="display: none;"></div>
 
-        <!-- Submit / Check Button -->
-        <button type="button" id="ha-btn-check-car-availability" class="ha-button ha-form-booking__submit">
-            <span><?php esc_html_e('Check Cars Options', 'hoiantravel'); ?></span>
-            <?= ha_svg_icon('arrow-right'); ?>
-        </button>
+        <!-- Submit / Check & Book Buttons -->
+        <div class="ha-form-booking__actions">
+            <button type="button" id="ha-btn-check-car-availability" class="ha-button ha-form-booking__submit ha-form-booking__submit--secondary">
+                <span><?php esc_html_e('Check Cars Options', 'hoiantravel'); ?></span>
+                <?= ha_svg_icon('arrow-right'); ?>
+            </button>
+            <button type="button" id="ha-btn-book-car-now" class="ha-button ha-form-booking__submit ha-form-booking__submit--primary">
+                <span><?php esc_html_e('Book Now', 'hoiantravel'); ?></span>
+                <?= ha_svg_icon('arrow-right'); ?>
+            </button>
+        </div>
     </div>
 
     <!-- Trust Features Guarantee -->
