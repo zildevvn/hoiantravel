@@ -84,6 +84,39 @@ $has_toc_shortcode = has_shortcode((string) get_post_field('post_content', $post
 
             <!-- Sticky Sidebar Column -->
             <aside class="main-section-right sidebar single-post-sidebar">
+                <!-- Support / Quote Form Widget -->
+                <?php if (!empty($form)): ?>
+                    <div class="sidebar-widget widget-form-support">
+                        <h3 class="widget-title">
+                            <?= esc_html__('Request A Free Quote', 'hoiantravel'); ?>
+                        </h3>
+                        <?= do_shortcode($form); ?>
+                    </div>
+                <?php endif; ?>
+
+                <!-- Editorial Note / About Guide Widget -->
+                <div class="sidebar-widget widget-about-guide">
+                    <div class="widget-about-guide__badge d-inline-flex align-items-center gap-1">
+                        <?= ha_svg_icon('shield-check'); ?>
+                        <span>
+                            <?= esc_html__('Authentic Experience', 'hoiantravel'); ?>
+                        </span>
+                    </div>
+                    <h3 class="widget-title">
+                        <?= esc_html__('Hoi An Travel Guide', 'hoiantravel'); ?>
+                    </h3>
+                    <p class="widget-about-guide__text">
+                        <?= esc_html__('Curated by local destination specialists. We share insider secrets, heritage walking itineraries, and authentic culinary journeys in Hoi An.', 'hoiantravel'); ?>
+                    </p>
+                    <a href="<?= esc_url(home_url('/hoi-an-tours/')); ?>"
+                        class="widget-about-guide__cta d-inline-flex align-items-center gap-2">
+                        <span>
+                            <?= esc_html__('Explore Handcrafted Tours', 'hoiantravel'); ?>
+                        </span>
+                        <?= ha_svg_icon('arrow-right'); ?>
+                    </a>
+                </div>
+
                 <!-- Search Widget -->
                 <div class="sidebar-widget widget-search">
                     <h3 class="widget-title"><?= esc_html__('Search Articles', 'hoiantravel'); ?></h3>
@@ -153,31 +186,6 @@ $has_toc_shortcode = has_shortcode((string) get_post_field('post_content', $post
                             <p class="text-muted small mb-0"><?= esc_html__('No recent posts found.', 'hoiantravel'); ?></p>
                         <?php endif; ?>
                     </div>
-                </div>
-
-                <!-- Support / Quote Form Widget -->
-                <?php if (!empty($form)): ?>
-                    <div class="sidebar-widget widget-form-support">
-                        <h3 class="widget-title"><?= esc_html__('Request A Free Quote', 'hoiantravel'); ?></h3>
-                        <?= do_shortcode($form); ?>
-                    </div>
-                <?php endif; ?>
-
-                <!-- Editorial Note / About Guide Widget -->
-                <div class="sidebar-widget widget-about-guide">
-                    <div class="widget-about-guide__badge d-inline-flex align-items-center gap-1">
-                        <?= ha_svg_icon('shield-check'); ?>
-                        <span><?= esc_html__('Authentic Experience', 'hoiantravel'); ?></span>
-                    </div>
-                    <h3 class="widget-title"><?= esc_html__('Hoi An Travel Guide', 'hoiantravel'); ?></h3>
-                    <p class="widget-about-guide__text">
-                        <?= esc_html__('Curated by local destination specialists. We share insider secrets, heritage walking itineraries, and authentic culinary journeys in Hoi An.', 'hoiantravel'); ?>
-                    </p>
-                    <a href="<?= esc_url(home_url('/hoi-an-tours/')); ?>"
-                        class="widget-about-guide__cta d-inline-flex align-items-center gap-2">
-                        <span><?= esc_html__('Explore Handcrafted Tours', 'hoiantravel'); ?></span>
-                        <?= ha_svg_icon('arrow-right'); ?>
-                    </a>
                 </div>
             </aside>
         </div>
