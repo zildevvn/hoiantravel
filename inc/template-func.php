@@ -518,3 +518,52 @@ function ha_cta_box_shortcode($atts, $content = null)
     return trim((string) ob_get_clean());
 }
 add_shortcode('ha_cta_box', 'ha_cta_box_shortcode');
+
+/**
+ * Render valid FAQPage JSON-LD schema from an ACF FAQ repeater array.
+ *
+ * @param array  $faqs         Array of FAQ items with 'question' and 'answer' keys.
+ * @param string $question_key Key name for question text.
+ * @param string $answer_key   Key name for answer HTML/text.
+ * @return void
+ */
+function ha_render_faq_schema($faqs, $question_key = 'question', $answer_key = 'answer')
+{
+    if (empty($faqs) || !is_array($faqs)) {
+        return;
+    }
+
+    $entities = [];
+    foreach ($faqs as $item) {
+        if (!is_array($item)) {
+            continue;
+        }
+        $q = isset($item[$question_key]) ? trim(wp_strip_all_tags((string) $item[$question_key])) : '';
+        $a = isset($item[$answer_key]) ? trim(wp_kses_post((string) $item[$answer_key])) : '';
+
+        if ($q === '' || trim(wp_strip_all_tags($a)) === '') {
+            continue;
+        }
+
+        $entities[] = [
+            '@type'          => 'Question',
+            'name'           => $q,
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text'  => $a,
+            ],
+        ];
+    }
+
+    if (empty($entities)) {
+        return;
+    }
+
+    $schema = [
+        '@context'   => 'https://schema.org',
+        '@type'      => 'FAQPage',
+        'mainEntity' => $entities,
+    ];
+
+    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+}
