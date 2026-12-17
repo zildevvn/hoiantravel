@@ -55,3 +55,9 @@ if (empty($faqs) || !is_array($faqs)) {
         <?php endforeach; ?>
     </div>
 </div>
+
+<?php
+if (function_exists('ha_render_faq_schema')) {
+    ha_render_faq_schema($faqs);
+}
+?>

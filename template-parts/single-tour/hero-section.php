@@ -53,7 +53,8 @@ $tour_types = get_the_terms(get_the_ID(), 'tour_cats');
 $tour_type_name = ($tour_types && !is_wp_error($tour_types)) ? $tour_types[0]->name : '';
 ?>
 
-<section class="ha-section hero-section-shared hero-section-shared--single-tour<?= $has_image ? ' hero-section-shared--has-image' : ' hero-section-shared--no-image'; ?>">
+<section
+    class="ha-section hero-section-shared hero-section-shared--single-tour<?= $has_image ? ' hero-section-shared--has-image' : ' hero-section-shared--no-image'; ?>">
     <!-- Background Image & Atmospheric Indochine Layers -->
     <div class="ha-section__bg hero-section-shared__bg">
         <?php if ($has_image): ?>
@@ -115,7 +116,8 @@ $tour_type_name = ($tour_types && !is_wp_error($tour_types)) ? $tour_types[0]->n
                             <span class="hero-tour-meta__icon" aria-hidden="true">
                                 <?= ha_svg_icon('users'); ?>
                             </span>
-                            <span class="hero-tour-meta__label"><?= esc_html($min_pax); ?> - <?= esc_html($max_pax); ?> <?= esc_html__('guests', 'ha'); ?></span>
+                            <span class="hero-tour-meta__label"><?= esc_html($min_pax); ?> - <?= esc_html($max_pax); ?>
+                                <?= esc_html__('guests', 'ha'); ?></span>
                         </div>
                     <?php endif; ?>
 
@@ -131,7 +133,8 @@ $tour_type_name = ($tour_types && !is_wp_error($tour_types)) ? $tour_types[0]->n
                     <?php if ($price_tour): ?>
                         <div class="hero-tour-meta__item hero-tour-meta__item--price" role="listitem">
                             <span class="hero-tour-meta__price-sub"><?= esc_html__('From', 'ha'); ?></span>
-                            <span class="hero-tour-meta__price-val"><?= esc_html(ha_format_price($price_tour, $currency)); ?></span>
+                            <span
+                                class="hero-tour-meta__price-val"><?= esc_html(ha_format_price($price_tour, $currency)); ?></span>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -159,7 +162,12 @@ $tour_type_name = ($tour_types && !is_wp_error($tour_types)) ? $tour_types[0]->n
                     <?= kk_star_ratings(); ?>
                 </div>
             <?php endif; ?>
-
+            <div class="ha-section__footer mt-3">
+                <a href="#form-booking-tour" class="ha-button ha-button--primary">
+                    <?php esc_html_e('Book This Tour', 'hoiantravel'); ?>
+                    <span aria-hidden="true"><?php echo ha_svg_icon('arrow_next'); ?></span>
+                </a>
+            </div>
         </div>
     </div>
 
