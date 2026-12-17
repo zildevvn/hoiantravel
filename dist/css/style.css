@@ -12277,6 +12277,13 @@ body.home .trust-proof-section .h2 {
   max-width: 680px;
   margin: 16px auto 24px auto;
 }
+body.page-template-front-page .trust-proof-section .desc,
+body.home .trust-proof-section .desc {
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
 body.page-template-front-page .trust-proof-section__reviews-trip,
 body.home .trust-proof-section__reviews-trip {
   margin-top: 24px;

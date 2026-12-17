@@ -19,7 +19,7 @@ $cards = get_field('list_cards_trust_proof');
         <?php endif; ?>
 
         <?php if (!empty($desc)): ?>
-            <p class="mb-0">
+            <p class="mb-0 desc">
                 <?= $desc ?>
             </p>
         <?php endif; ?>
