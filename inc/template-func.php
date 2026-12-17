@@ -588,3 +588,75 @@ function ha_render_faq_schema($faqs, $question_key = 'question', $answer_key = '
 
     echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 }
+
+/**
+ * Register a Gravity Forms booking modal to be rendered once in wp_footer.
+ *
+ * @param string $modal_id Unique HTML ID for the modal.
+ * @param string $title    Modal header title.
+ * @param int    $gf_id    Gravity Forms ID.
+ * @return array
+ */
+function ha_booking_modal_registry($register = null)
+{
+    static $modals = [];
+    if (is_array($register) && !empty($register['id']) && !empty($register['gf_id'])) {
+        $modals[$register['id']] = $register;
+    }
+    return $modals;
+}
+
+/**
+ * Helper to register a shared booking modal from any template part.
+ *
+ * @param string $modal_id Unique modal DOM ID.
+ * @param string $title    Modal heading text.
+ * @param int    $gf_id    Gravity Forms ID.
+ * @return void
+ */
+function ha_register_booking_modal($modal_id, $title, $gf_id)
+{
+    ha_booking_modal_registry([
+        'id'    => sanitize_key($modal_id),
+        'title' => (string) $title,
+        'gf_id' => absint($gf_id),
+    ]);
+}
+
+/**
+ * Render all registered booking modals once at the end of <body>.
+ *
+ * @return void
+ */
+function ha_render_registered_booking_modals()
+{
+    $modals = ha_booking_modal_registry();
+    if (empty($modals)) {
+        return;
+    }
+
+    foreach ($modals as $modal) {
+        $modal_id = $modal['id'];
+        $title    = $modal['title'];
+        $gf_id    = $modal['gf_id'];
+        ?>
+        <div id="<?= esc_attr($modal_id); ?>" class="ha-booking-modal" role="dialog" aria-modal="true"
+            aria-labelledby="<?= esc_attr($modal_id); ?>-title" aria-hidden="true" hidden>
+            <div class="ha-booking-modal__backdrop" data-ha-modal-close></div>
+            <div class="ha-booking-modal__dialog">
+                <div class="ha-booking-modal__header">
+                    <h3 id="<?= esc_attr($modal_id); ?>-title" class="ha-booking-modal__title">
+                        <?= esc_html($title); ?>
+                    </h3>
+                    <button type="button" id="<?= esc_attr($modal_id); ?>-close" class="ha-booking-modal__close"
+                        aria-label="<?php esc_attr_e('Close modal', 'hoiantravel'); ?>" data-ha-modal-close>&times;</button>
+                </div>
+                <div class="ha-booking-modal__body">
+                    <?= do_shortcode(sprintf('[gravityform id="%d" title="false" description="false" ajax="true"]', $gf_id)); ?>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+}
+add_action('wp_footer', 'ha_render_registered_booking_modals', 20);

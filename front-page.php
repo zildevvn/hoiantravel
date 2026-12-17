@@ -15,6 +15,7 @@ get_header();
     <?php get_template_part('template-parts/home/destination-section'); ?>
     <?php get_template_part('template-parts/home/banner-section'); ?>
     <?php get_template_part('template-parts/home/posts-section'); ?>
+    <?php get_template_part('template-parts/home/faqs-section'); ?>
 </main>
 <?php
 get_footer();

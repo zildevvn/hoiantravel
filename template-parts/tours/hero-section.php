@@ -9,21 +9,8 @@ $cta = [
     'modal_id' => 'ha-tours-booking-modal',
 ];
 ha_hero_section_shared($title, $image, $desc, $alt, $cta);
-?>
 
-<div id="ha-tours-booking-modal" class="ha-booking-modal" role="dialog" aria-modal="true"
-    aria-labelledby="ha-tours-booking-modal-title" aria-hidden="true" hidden>
-    <div class="ha-booking-modal__backdrop" data-ha-modal-close></div>
-    <div class="ha-booking-modal__dialog">
-        <div class="ha-booking-modal__header">
-            <h3 id="ha-tours-booking-modal-title" class="ha-booking-modal__title">
-                <?php esc_html_e('Book Tour Now', 'hoiantravel'); ?>
-            </h3>
-            <button type="button" id="ha-tours-booking-modal-close" class="ha-booking-modal__close"
-                aria-label="<?php esc_attr_e('Close modal', 'hoiantravel'); ?>" data-ha-modal-close>&times;</button>
-        </div>
-        <div class="ha-booking-modal__body">
-            <?php echo do_shortcode('[gravityform id="3" title="false" description="false" ajax="true"]'); ?>
-        </div>
-    </div>
-</div>
+if (function_exists('ha_register_booking_modal')) {
+    ha_register_booking_modal('ha-tours-booking-modal', __('Book Tour Now', 'hoiantravel'), 3);
+}
+?>

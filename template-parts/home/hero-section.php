@@ -19,19 +19,25 @@ $sliders = get_field('sliders_hero_home');
                                 <h1><?= $slider['heading'] ?></h1>
                                 <p><?= $slider['desc'] ?></p>
                                 <div class="hero-slider-item__action d-flex align-items-center gap-3 flex-wrap">
-                                    <?php if (!empty($slider['button'])): ?>
-                                        <a href="<?= $slider['button']['url'] ?>" target="<?= $slider['button']['target'] ?>"
-                                            class="ha-button">
-                                            <?= $slider['button']['title'] ?>
-                                            <?php echo ha_svg_icon('arrow_next'); ?>
+                                    <button type="button"
+                                        class="ha-button"
+                                        data-ha-modal-open="ha-tours-booking-modal"
+                                        aria-haspopup="dialog">
+                                        <?php esc_html_e('Book Now', 'hoiantravel'); ?>
+                                        <span aria-hidden="true"><?php echo ha_svg_icon('arrow_next'); ?></span>
+                                    </button>
+
+                                    <?php if (!empty($slider['button']['url']) && !empty($slider['button']['title'])):
+                                        $btn_target = !empty($slider['button']['target']) ? $slider['button']['target'] : '_self';
+                                        $btn_rel    = ($btn_target === '_blank') ? ' rel="noopener noreferrer"' : '';
+                                    ?>
+                                        <a href="<?php echo esc_url($slider['button']['url']); ?>"
+                                        target="<?php echo esc_attr($btn_target); ?>"<?php echo $btn_rel; ?>
+                                        class="ha-button ha-button--outline">
+                                            <?php echo esc_html($slider['button']['title']); ?>
+                                            <span aria-hidden="true"><?php echo ha_svg_icon('arrow_next'); ?></span>
                                         </a>
                                     <?php endif; ?>
-
-                                    <a href="<?php echo home_url('/hoi-an-holiday-packages/') ?>"
-                                        class="ha-button ha-button--outline">
-                                        Plan Custom Trip
-                                        <?php echo ha_svg_icon('arrow_next'); ?>
-                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -79,4 +85,9 @@ $sliders = get_field('sliders_hero_home');
             <?php endif; ?>
         </div>
     </section>
+    <?php
+    if (function_exists('ha_register_booking_modal')) {
+        ha_register_booking_modal('ha-tours-booking-modal', __('Book Tour Now', 'hoiantravel'), 1);
+    }
+    ?>
 <?php endif; ?>
