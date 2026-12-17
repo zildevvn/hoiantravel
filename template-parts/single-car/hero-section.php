@@ -162,6 +162,14 @@ $car_highlights = [
                 </div>
             <?php endif; ?>
 
+            <div class="ha-section__footer mt-3">
+                <button type="button" class="ha-button ha-button--primary"
+                    data-ha-modal-open="ha-car-booking-modal"
+                    aria-label="<?php esc_attr_e('Book a car in Hoi An', 'hoiantravel'); ?>">
+                    <?php esc_html_e('Book Car', 'hoiantravel'); ?>
+                    <?php echo ha_svg_icon('arrow_next'); ?>
+                </button>
+            </div>
         </div>
     </div>
 

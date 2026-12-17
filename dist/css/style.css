@@ -11885,6 +11885,10 @@ body.single-cars #min-widget {
   visibility: hidden !important;
 }
 
+.ha-booking-modal__body .gform_wrapper form .gform_body .gform_fields textarea {
+  max-height: 100px;
+}
+
 body.page-template-front-page .hero-section,
 body.home .hero-section {
   padding: 0;

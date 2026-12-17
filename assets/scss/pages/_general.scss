@@ -694,3 +694,7 @@ body.single-cars {
         visibility: hidden !important;
     }
 }
+
+.ha-booking-modal__body .gform_wrapper form .gform_body .gform_fields textarea {
+    max-height: 100px;
+}

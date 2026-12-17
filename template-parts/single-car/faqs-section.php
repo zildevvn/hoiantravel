@@ -36,7 +36,7 @@ if (empty($valid_faqs)) {
         $faq_index = 0;
         foreach ($valid_faqs as $item):
             $question = $item['question'] ?? '';
-            $answer   = $item['answer'] ?? '';
+            $answer = $item['answer'] ?? '';
             if (empty($question)) {
                 continue;
             }
@@ -70,4 +70,9 @@ if (empty($valid_faqs)) {
         ?>
     </div>
 </section>
+
+<?php
+if (function_exists('ha_render_faq_schema')) {
+    ha_render_faq_schema($faqs);
+}
 
