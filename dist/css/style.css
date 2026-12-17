@@ -11961,21 +11961,24 @@ body.home .hero-section__sliders .hero-slider-item__content {
   max-width: 700px;
   color: #fff;
 }
-body.page-template-front-page .hero-section__sliders .hero-slider-item__content h1, body.page-template-front-page .hero-section__sliders .hero-slider-item__content .h1,
+body.page-template-front-page .hero-section__sliders .hero-slider-item__content h1,
+body.page-template-front-page .hero-section__sliders .hero-slider-item__content .h1,
 body.home .hero-section__sliders .hero-slider-item__content h1,
 body.home .hero-section__sliders .hero-slider-item__content .h1 {
   color: #fff;
   margin: 0;
 }
 @media (min-width: 1200px) {
-  body.page-template-front-page .hero-section__sliders .hero-slider-item__content h1, body.page-template-front-page .hero-section__sliders .hero-slider-item__content .h1,
+  body.page-template-front-page .hero-section__sliders .hero-slider-item__content h1,
+  body.page-template-front-page .hero-section__sliders .hero-slider-item__content .h1,
   body.home .hero-section__sliders .hero-slider-item__content h1,
   body.home .hero-section__sliders .hero-slider-item__content .h1 {
     font-size: 3.1rem;
   }
 }
 @media (max-width: 767.98px) {
-  body.page-template-front-page .hero-section__sliders .hero-slider-item__content h1, body.page-template-front-page .hero-section__sliders .hero-slider-item__content .h1,
+  body.page-template-front-page .hero-section__sliders .hero-slider-item__content h1,
+  body.page-template-front-page .hero-section__sliders .hero-slider-item__content .h1,
   body.home .hero-section__sliders .hero-slider-item__content h1,
   body.home .hero-section__sliders .hero-slider-item__content .h1 {
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);

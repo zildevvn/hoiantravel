@@ -6,17 +6,19 @@ $sliders = get_field('sliders_hero_home');
     <?php
     $slider_count = count($sliders);
     ?>
+    
     <section class="ha-section hero-section">
         <div class="hero-section__sliders swiper">
             <div class="swiper-wrapper">
-                <?php foreach ($sliders as $slider): ?>
+                <?php foreach ($sliders as $index => $slider): ?>
+                    <?php $heading_tag = ($index === 0) ? 'h1' : 'h2'; ?>
                     <div class="swiper-slide hero-slider-item" data-title="<?= esc_attr($slider['title'] ?? '') ?>">
                         <div class="hero-slider-item__bg">
                             <img src="<?= $slider['image']['url'] ?>" alt="<?= $slider['image']['alt'] ?>" fetchpriority="high" loading="eager" decoding="async" />
                         </div>
                         <div class="container">
                             <div class="hero-slider-item__content">
-                                <h1><?= $slider['heading'] ?></h1>
+                                <<?= $heading_tag ?> class="h1"><?= $slider['heading'] ?></<?= $heading_tag ?>>
                                 <p><?= $slider['desc'] ?></p>
                                 <div class="hero-slider-item__action d-flex align-items-center gap-3 flex-wrap">
                                     <button type="button"
