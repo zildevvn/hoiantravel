@@ -954,4 +954,43 @@ body.page-template-tours-template {
             transform: rotate(360deg);
         }
     }
+
+    .ha-booking-modal {
+
+
+        &__body {
+            .gform_wrapper {
+                form {
+                    .gform_body {
+                        .gform_fields {
+                            fieldset {
+                                .ginput_container {
+                                    .gfield_checkbox {
+                                        gap: 4px;
+                                        justify-content: space-between;
+                                        flex-direction: row;
+                                        flex-wrap: wrap;
+
+                                        >div {
+                                            width: calc(50% - 2px);
+                                        }
+                                    }
+                                }
+                            }
+
+                            textarea {
+                                max-height: 100px;
+                            }
+
+                            span.address_country {
+                                >label {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

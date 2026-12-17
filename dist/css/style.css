@@ -17886,6 +17886,21 @@ body.page-template-tours-template body.tours-filter-open {
     transform: rotate(360deg);
   }
 }
+body.page-template-tours-template .ha-booking-modal__body .gform_wrapper form .gform_body .gform_fields fieldset .ginput_container .gfield_checkbox {
+  gap: 4px;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+body.page-template-tours-template .ha-booking-modal__body .gform_wrapper form .gform_body .gform_fields fieldset .ginput_container .gfield_checkbox > div {
+  width: calc(50% - 2px);
+}
+body.page-template-tours-template .ha-booking-modal__body .gform_wrapper form .gform_body .gform_fields textarea {
+  max-height: 100px;
+}
+body.page-template-tours-template .ha-booking-modal__body .gform_wrapper form .gform_body .gform_fields span.address_country > label {
+  display: none;
+}
 
 body.page-template-blog-template .posts-list-section {
   padding-top: 40px;
