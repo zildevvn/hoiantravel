@@ -38,7 +38,7 @@ function ha_breadcrumbs($title)
     </nav>
 <?php }
 
-function ha_hero_section_shared($title = '', $image = '', $desc = '', $alt = '')
+function ha_hero_section_shared($title = '', $image = '', $desc = '', $alt = '', $cta = [])
 {
     $has_image = !empty($image);
     ?>
@@ -76,6 +76,27 @@ function ha_hero_section_shared($title = '', $image = '', $desc = '', $alt = '')
                     <div class="hero-section-shared__ratings">
                         <?php if (function_exists('kk_star_ratings')): ?>
                             <?= kk_star_ratings(); ?>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (!empty($cta) && is_array($cta) && !empty($cta['text'])): ?>
+                    <div class="hero-section-shared__actions">
+                        <?php if (!empty($cta['modal_id'])): ?>
+                        <button type="button"
+                                class="ha-button hero-section-shared__cta"
+                                data-ha-modal-open="<?= esc_attr($cta['modal_id']); ?>"
+                                aria-haspopup="dialog">
+                            <?= esc_html($cta['text']); ?>
+                            <span aria-hidden="true"><?= ha_svg_icon('arrow-right'); ?></span>
+                        </button>
+                        <?php elseif (!empty($cta['url'])): ?>
+                            <a href="<?= esc_url($cta['url']); ?>"
+                               class="ha-button hero-section-shared__cta"
+                               <?php if (!empty($cta['target'])): ?>target="<?= esc_attr($cta['target']); ?>"<?php endif; ?>>
+                                <?= esc_html($cta['text']); ?>
+                                <?= ha_svg_icon('arrow-right'); ?>
+                            </a>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>

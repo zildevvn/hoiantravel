@@ -65,4 +65,10 @@ $faqs = get_field('faqs_list_tpl_t');
             </div>
         </div>
     </section>
+
+    <?php
+    if (function_exists('ha_render_faq_schema')) {
+        ha_render_faq_schema($faqs);
+    }
+?>
 <?php endif; ?>

@@ -367,3 +367,14 @@
         animation: none !important;
     }
 }
+
+.hero-section-shared__actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-section-shared__cta {
+    box-shadow: 0 10px 20px -4px rgba(194, 74, 45, 0.35);
+}

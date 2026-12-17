@@ -1291,6 +1291,44 @@ import { CountUp } from 'countup.js';
         }
     };
 
+    const initBookingModals = () => {
+        const $triggers = $('[data-ha-modal-open]');
+        if (!$triggers.length) return;
+
+        const closeModal = ($modal) => {
+            if (!$modal || !$modal.length) return;
+            $modal.prop('hidden', true).attr('aria-hidden', 'true');
+            if (!$('.ha-booking-modal:not([hidden])').length) {
+                $('body').removeClass('ha-booking-modal-open');
+            }
+        };
+
+        $triggers.off('click.haBookingModal').on('click.haBookingModal', function (e) {
+            e.preventDefault();
+            const targetId = $(this).data('ha-modal-open');
+            if (!targetId) return;
+            const $modal = $('#' + targetId);
+            if (!$modal.length) return;
+
+            $modal.prop('hidden', false).attr('aria-hidden', 'false');
+            $('body').addClass('ha-booking-modal-open');
+        });
+
+        $(document).off('click.haBookingModalClose').on('click.haBookingModalClose', '.ha-booking-modal [data-ha-modal-close]', function (e) {
+            e.preventDefault();
+            closeModal($(this).closest('.ha-booking-modal'));
+        });
+
+        $(document).off('keydown.haBookingModalEsc').on('keydown.haBookingModalEsc', function (e) {
+            if (e.key === 'Escape') {
+                const $openModal = $('.ha-booking-modal:not([hidden])').last();
+                if ($openModal.length) {
+                    closeModal($openModal);
+                }
+            }
+        });
+    };
+
     $(document).ready(function () {
         modalSearch();
         heroSlider();
@@ -1304,5 +1342,6 @@ import { CountUp } from 'countup.js';
         vmTableOfContent();
         initLicenseModal();
         initCounters();
+        initBookingModals();
     });
 })(jQuery);

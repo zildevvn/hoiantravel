@@ -72,13 +72,12 @@ body.page-template-tours-template {
         .tours-cat-pill {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1.1rem;
+            gap: 0.3rem;
+            padding: 0.5rem;
             border-radius: 0.75rem;
             background-color: #fff;
             border: 1px solid rgba(25, 35, 43, 0.08);
             color: $color-body;
-            font-family: $font-second;
             font-size: 0.875rem;
             font-weight: 600;
             white-space: nowrap;

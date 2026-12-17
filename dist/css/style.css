@@ -8824,6 +8824,17 @@ body.search-modal-open {
     animation: none !important;
   }
 }
+.hero-section-shared__actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-section-shared__cta {
+  box-shadow: 0 10px 20px -4px rgba(194, 74, 45, 0.35);
+}
+
 .faqs-list {
   display: flex;
   flex-direction: column;
@@ -17099,13 +17110,12 @@ body.page-template-tours-template .tours-list-section .tours-category-nav::-webk
 body.page-template-tours-template .tours-list-section .tours-cat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.1rem;
+  gap: 0.3rem;
+  padding: 0.5rem;
   border-radius: 0.75rem;
   background-color: #fff;
   border: 1px solid rgba(25, 35, 43, 0.08);
   color: #241C1A;
-  font-family: "IBM Plex Sans", sans-serif;
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
