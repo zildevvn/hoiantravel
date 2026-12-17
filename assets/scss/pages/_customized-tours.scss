@@ -350,6 +350,7 @@
     // ----------------------------------------------------------------------
     #form-customize-tour {
         width: 100%;
+        scroll-margin-top: 110px;
 
 
         .gform_footer {
@@ -440,6 +441,37 @@
         .form-section__trust-card {
             transition: none !important;
             transform: none !important;
+        }
+    }
+}
+
+
+body.page-template-customized-tours-template {
+    .steps-booking-section {
+        &__actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        &__cta {
+            svg {
+                width: 18px;
+                height: 18px;
+                display: block;
+                animation: haStepsArrowBounce 1.6s ease-in-out infinite;
+                will-change: transform;
+            }
+
+            &:hover {
+                svg {
+                    animation-play-state: paused;
+
+                    @media (prefers-reduced-motion: reduce) {
+                        animation: none;
+                    }
+                }
+            }
         }
     }
 }

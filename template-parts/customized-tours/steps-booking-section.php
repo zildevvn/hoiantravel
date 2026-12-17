@@ -8,10 +8,10 @@
  * @package hoiantravel
  */
 
-$heading     = get_field('heading_steps_bk_ctt');
+$heading = get_field('heading_steps_bk_ctt');
 $sub_heading = get_field('sub_heading_steps_bk_ctt');
-$steps       = get_field('steps_list_ctt');
-$step_count  = (!empty($steps) && is_array($steps)) ? count($steps) : 0;
+$steps = get_field('steps_list_ctt');
+$step_count = (!empty($steps) && is_array($steps)) ? count($steps) : 0;
 
 // Fallback curated SVG icons for standard 3 or 4-step travel booking flow
 $default_step_icons = [
@@ -59,9 +59,9 @@ if (!empty($steps) && is_array($steps)):
                 style="--step-count: <?= esc_attr($step_count); ?>;">
                 <?php foreach ($steps as $key => $step): ?>
                     <?php
-                    $step_number   = sprintf('%02d', $key + 1);
-                    $step_heading  = $step['heading'] ?? '';
-                    $step_desc     = $step['description'] ?? '';
+                    $step_number = sprintf('%02d', $key + 1);
+                    $step_heading = $step['heading'] ?? '';
+                    $step_desc = $step['description'] ?? '';
                     $step_icon_url = $step['icon'] ?? '';
                     $fallback_icon = $default_step_icons[$key % count($default_step_icons)] ?? 'check';
                     ?>
@@ -103,6 +103,14 @@ if (!empty($steps) && is_array($steps)):
                         </div>
                     </div>
                 <?php endforeach; ?>
+            </div>
+
+            <div class="steps-booking-section__actions text-center">
+                <a href="#form-customize-tour" class="ha-button ha-button--primary steps-booking-section__cta"
+                    aria-label="<?php esc_attr_e('Scroll to Custom Tour Form', 'hoiantravel'); ?>">
+                    <?php esc_html_e('Custom Tour Now', 'hoiantravel'); ?>
+                    <?= ha_svg_icon('arrow-down'); ?>
+                </a>
             </div>
         </div>
     </section>

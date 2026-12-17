@@ -6721,6 +6721,14 @@ button.swiper-pagination-bullet {
     transform: translateY(-16px) rotate(-1.5deg);
   }
 }
+@keyframes haStepsArrowBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -25324,6 +25332,7 @@ body.ha-booking-modal-open .flatpickr-calendar {
 }
 .form-section #form-customize-tour {
   width: 100%;
+  scroll-margin-top: 110px;
 }
 .form-section #form-customize-tour .gform_footer {
   margin-bottom: 0;
@@ -25385,5 +25394,26 @@ body.ha-booking-modal-open .flatpickr-calendar {
   .form-section .form-section__trust-card {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+body.page-template-customized-tours-template .steps-booking-section__actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+body.page-template-customized-tours-template .steps-booking-section__cta svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  animation: haStepsArrowBounce 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+body.page-template-customized-tours-template .steps-booking-section__cta:hover svg {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-template-customized-tours-template .steps-booking-section__cta:hover svg {
+    animation: none;
   }
 }

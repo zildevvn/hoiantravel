@@ -32,3 +32,15 @@
         transform: translateY(-16px) rotate(-1.5deg);
     }
 }
+
+@keyframes haStepsArrowBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
