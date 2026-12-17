@@ -228,3 +228,54 @@ add_filter('template_include', function ($template) {
 	}
 	return $template;
 });
+
+/**
+ * Override avatar for admin and VM Team (vmtravelhoian@gmail.com) using local theme asset.
+ */
+add_filter('pre_get_avatar_data', function ($args, $id_or_email) {
+	$avatar_rel = '/assets/images/avatar-hoiantravel.jpg';
+	if (!file_exists(get_template_directory() . $avatar_rel)) {
+		return $args;
+	}
+
+	$user = null;
+	$email = '';
+
+	if ($id_or_email instanceof WP_User) {
+		$user = $id_or_email;
+	} elseif ($id_or_email instanceof WP_Post) {
+		$user = get_userdata((int) $id_or_email->post_author);
+	} elseif ($id_or_email instanceof WP_Comment) {
+		if (!empty($id_or_email->user_id)) {
+			$user = get_userdata((int) $id_or_email->user_id);
+		}
+		if (!$user && !empty($id_or_email->comment_author_email)) {
+			$email = (string) $id_or_email->comment_author_email;
+			$user = get_user_by('email', $email);
+		}
+	} elseif (is_numeric($id_or_email)) {
+		$user = get_userdata((int) $id_or_email);
+	} elseif (is_string($id_or_email) && $id_or_email !== '') {
+		$email = $id_or_email;
+		$user = get_user_by('email', $email);
+	}
+
+	$matched = false;
+	if ($email !== '' && strtolower(trim($email)) === 'vmtravelhoian@gmail.com') {
+		$matched = true;
+	} elseif ($user instanceof WP_User) {
+		$user_login   = strtolower(trim((string) $user->user_login));
+		$user_email   = strtolower(trim((string) $user->user_email));
+		$display_name = strtolower(trim((string) $user->display_name));
+		if ($user_login === 'admin' || $user_email === 'vmtravelhoian@gmail.com' || $display_name === 'vm team') {
+			$matched = true;
+		}
+	}
+
+	if ($matched) {
+		$args['url']          = get_template_directory_uri() . $avatar_rel;
+		$args['found_avatar'] = true;
+	}
+
+	return $args;
+}, 10, 2);
