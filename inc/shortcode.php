@@ -209,16 +209,38 @@ function ha_recommended_shortcode()
         $rec_query = new WP_Query($query_args);
         if ($rec_query->have_posts()) {
             $currency = function_exists('ha_get_currency') ? ha_get_currency() : (function_exists('get_field') ? get_field('currency', 'option') : 'USD');
+
+            $resolve_tax_labels = static function ($pid, $taxonomy, $selected_ids) {
+                $terms = get_the_terms($pid, $taxonomy);
+                if (empty($terms) || is_wp_error($terms)) {
+                    return [];
+                }
+                $selected_ids = array_filter(array_map('intval', (array) $selected_ids));
+                if (!empty($selected_ids)) {
+                    $matched = [];
+                    foreach ($terms as $t) {
+                        if (in_array((int) $t->term_id, $selected_ids, true)) {
+                            $matched[] = $t->name;
+                        }
+                    }
+                    if (!empty($matched)) {
+                        return $matched;
+                    }
+                }
+                return [$terms[0]->name];
+            };
+
             while ($rec_query->have_posts()) {
                 $rec_query->the_post();
                 $pid        = get_the_ID();
                 $meta_parts = [];
 
                 if ($wp_post_type === 'tours') {
-                    $terms = get_the_terms($pid, 'tour_cats');
-                    if (!empty($terms) && !is_wp_error($terms)) {
-                        $meta_parts[] = $terms[0]->name;
-                    }
+                    $meta_parts = array_merge(
+                        $meta_parts,
+                        $resolve_tax_labels($pid, 'tour_cats', $cate_tour),
+                        $resolve_tax_labels($pid, 'tour_locations', $locations_tour)
+                    );
                     $time_val = function_exists('get_field') ? trim((string) get_field('time_tour', $pid)) : '';
                     if ($time_val !== '') {
                         $meta_parts[] = $time_val;
@@ -228,10 +250,10 @@ function ha_recommended_shortcode()
                         $meta_parts[] = __('From', 'hoiantravel') . ' ' . ha_format_price($price_val, $currency);
                     }
                 } elseif ($wp_post_type === 'cars') {
-                    $terms = get_the_terms($pid, 'car_category');
-                    if (!empty($terms) && !is_wp_error($terms)) {
-                        $meta_parts[] = $terms[0]->name;
-                    }
+                    $meta_parts = array_merge(
+                        $meta_parts,
+                        $resolve_tax_labels($pid, 'car_category', $cate_car)
+                    );
                     $time_val = function_exists('get_field') ? trim((string) get_field('time_car', $pid)) : '';
                     if ($time_val !== '') {
                         $meta_parts[] = $time_val;
@@ -241,11 +263,13 @@ function ha_recommended_shortcode()
                         $meta_parts[] = __('From', 'hoiantravel') . ' ' . ha_format_price($price_val, $currency);
                     }
                 } else {
-                    $terms = get_the_terms($pid, 'category');
-                    if (!empty($terms) && !is_wp_error($terms)) {
-                        $meta_parts[] = $terms[0]->name;
-                    }
+                    $meta_parts = array_merge(
+                        $meta_parts,
+                        $resolve_tax_labels($pid, 'category', $cate_post)
+                    );
                 }
+
+                $meta_parts = array_values(array_unique(array_filter($meta_parts)));
 
                 if (empty($meta_parts)) {
                     $excerpt = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($pid)), 14, '...');
@@ -257,7 +281,7 @@ function ha_recommended_shortcode()
                 $recommended_items[] = [
                     'title' => get_the_title($pid),
                     'url'   => get_permalink($pid),
-                    'meta'  => implode(' • ', array_filter($meta_parts)),
+                    'meta'  => implode(' • ', $meta_parts),
                 ];
             }
             wp_reset_postdata();
