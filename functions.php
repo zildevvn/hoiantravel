@@ -25,3 +25,4 @@ require get_template_directory() . '/inc/menus.php';
 require get_template_directory() . '/inc/admin.php';
 require get_template_directory() . '/inc/ajax.php';
 require get_template_directory() . '/inc/search-logic.php';
+require get_template_directory() . '/inc/shortcode.php';
