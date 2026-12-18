@@ -12897,6 +12897,13 @@ body.page-template-port-template .destination-section__invitation-action {
   flex-shrink: 0;
   width: 100%;
 }
+@media (max-width: 575.98px) {
+  body.page-template-front-page .destination-section__invitation-action,
+  body.home .destination-section__invitation-action,
+  body.page-template-port-template .destination-section__invitation-action {
+    text-align: center;
+  }
+}
 @media (min-width: 768px) {
   body.page-template-front-page .destination-section__invitation-action,
   body.home .destination-section__invitation-action,
@@ -13455,7 +13462,7 @@ body.page-template-front-page .banner-section__content,
 body.home .banner-section__content {
   position: relative;
   z-index: 10;
-  padding: 2rem;
+  padding: 2rem 1rem;
   max-width: 42rem;
   text-align: left;
 }

@@ -884,62 +884,14 @@ body.page-template-port-template {
                 flex-shrink: 0;
                 width: 100%;
 
+                @include media-breakpoint-down(sm) {
+                    text-align: center;
+                }
+
                 @include media-breakpoint-up(md) {
                     width: auto;
                 }
             }
-
-            // &-btn,
-            // .ha-button {
-            //     display: inline-flex;
-            //     align-items: center;
-            //     justify-content: center;
-            //     background-color: $color-primary;
-            //     color: $color-heading;
-            //     font-weight: 700;
-
-            //     font-size: 0.875rem;
-            //     text-transform: uppercase;
-            //     letter-spacing: 0.05em;
-            //     border-radius: 9999px;
-            //     padding: 0.875rem 1.75rem;
-            //     white-space: nowrap;
-            //     text-decoration: none;
-            //     border: none;
-            //     cursor: pointer;
-            //     gap: 0.5rem;
-            //     width: 100%;
-            //     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            //     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-
-            //     @include media-breakpoint-up(sm) {
-            //         width: auto;
-            //     }
-
-            //     svg {
-            //         width: 1.125rem;
-            //         height: 1.125rem;
-            //         stroke: currentColor;
-            //         fill: none;
-            //         transition: transform 0.25s ease;
-            //     }
-
-            //     &:hover {
-            //         background-color: lighten($color-primary, 5%);
-            //         color: $color-heading;
-            //         transform: translateY(-2px);
-            //         box-shadow: 0 8px 24px rgba($color-primary, 0.4);
-
-            //         svg {
-            //             transform: translateX(4px);
-            //         }
-            //     }
-
-            //     &:active {
-            //         transform: translateY(0);
-            //         box-shadow: 0 4px 10px rgba($color-primary, 0.25);
-            //     }
-            // }
         }
     }
 }
@@ -1502,16 +1454,16 @@ body.home {
         &__content {
             position: relative;
             z-index: 10;
-            padding: 2rem; // p-8 (32px)
+            padding: 2rem 1rem; // p-8 (32px)
             max-width: 42rem; // max-w-2xl (672px)
             text-align: left;
 
             @include media-breakpoint-up(sm) {
-                padding: 2.5rem; // sm:p-10 (40px)
+                padding: 2.5rem;
             }
 
             @include media-breakpoint-up(lg) {
-                padding: 3.5rem; // lg:p-14 (56px)
+                padding: 3.5rem;
             }
         }
 
