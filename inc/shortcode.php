@@ -142,6 +142,9 @@ function ha_recommended_shortcode()
     $cate_tour = get_field('cate_tour_recommended_ss');
     $locations_tour = get_field('locations_tour_recommended_ss');
     $cate_car = get_field('cate_car_recommended_ss');
+    $post_custom = get_field('custom_posts_recommended_ss');
+    $cars_custom = get_field('custom_cars_recommended_ss');
+    $tours_custom = get_field('custom_tours_recommended_ss');
 
     $img_url = is_array($img) ? (string) ($img['url'] ?? '') : (string) $img;
     $img_alt = is_array($img) && !empty($img['alt']) ? (string) $img['alt'] : (string) ($heading ?: 'Recommended Tour');
@@ -152,58 +155,81 @@ function ha_recommended_shortcode()
     if ($raw_pt === 'posts') {
         $raw_pt = 'post';
     }
-    $allowed_pts  = ['post', 'tours', 'cars'];
+    $allowed_pts = ['post', 'tours', 'cars'];
     $wp_post_type = in_array($raw_pt, $allowed_pts, true) ? $raw_pt : '';
 
     $recommended_items = [];
     if ($wp_post_type !== '') {
-        $limit = is_numeric($posts_per_page) ? (int) $posts_per_page : 1;
-        if ($limit === 0) {
-            $limit = 1;
+        $custom_raw = [];
+        if ($wp_post_type === 'post') {
+            $custom_raw = $post_custom;
+        } elseif ($wp_post_type === 'cars') {
+            $custom_raw = $cars_custom;
+        } elseif ($wp_post_type === 'tours') {
+            $custom_raw = $tours_custom;
         }
 
-        $tax_query = [];
-        if ($wp_post_type === 'post' && !empty($cate_post)) {
-            $tax_query[] = [
-                'taxonomy' => 'category',
-                'field'    => 'term_id',
-                'terms'    => array_filter(array_map('intval', (array) $cate_post)),
-            ];
-        } elseif ($wp_post_type === 'tours') {
-            if (!empty($cate_tour)) {
-                $tax_query[] = [
-                    'taxonomy' => 'tour_cats',
-                    'field'    => 'term_id',
-                    'terms'    => array_filter(array_map('intval', (array) $cate_tour)),
-                ];
-            }
-            if (!empty($locations_tour)) {
-                $tax_query[] = [
-                    'taxonomy' => 'tour_locations',
-                    'field'    => 'term_id',
-                    'terms'    => array_filter(array_map('intval', (array) $locations_tour)),
-                ];
-            }
-        } elseif ($wp_post_type === 'cars' && !empty($cate_car)) {
-            $tax_query[] = [
-                'taxonomy' => 'car_category',
-                'field'    => 'term_id',
-                'terms'    => array_filter(array_map('intval', (array) $cate_car)),
-            ];
+        $custom_ids = [];
+        if (!empty($custom_raw) && is_array($custom_raw)) {
+            $custom_ids = array_values(array_unique(array_filter(array_map(static function ($item) {
+                return is_object($item) && isset($item->ID) ? (int) $item->ID : (int) $item;
+            }, $custom_raw))));
         }
 
         $query_args = [
             'post_type'           => $wp_post_type,
             'post_status'         => 'publish',
-            'posts_per_page'      => $limit,
             'ignore_sticky_posts' => true,
             'no_found_rows'       => true,
         ];
-        if (!empty($tax_query)) {
-            if (count($tax_query) > 1) {
-                $tax_query['relation'] = 'AND';
+
+        if (!empty($custom_ids)) {
+            $query_args['post__in']       = $custom_ids;
+            $query_args['orderby']        = 'post__in';
+            $query_args['posts_per_page'] = count($custom_ids);
+        } else {
+            $limit = is_numeric($posts_per_page) ? (int) $posts_per_page : 1;
+            if ($limit === 0) {
+                $limit = 1;
             }
-            $query_args['tax_query'] = $tax_query;
+            $query_args['posts_per_page'] = $limit;
+
+            $tax_query = [];
+            if ($wp_post_type === 'post' && !empty($cate_post)) {
+                $tax_query[] = [
+                    'taxonomy' => 'category',
+                    'field'    => 'term_id',
+                    'terms'    => array_filter(array_map('intval', (array) $cate_post)),
+                ];
+            } elseif ($wp_post_type === 'tours') {
+                if (!empty($cate_tour)) {
+                    $tax_query[] = [
+                        'taxonomy' => 'tour_cats',
+                        'field'    => 'term_id',
+                        'terms'    => array_filter(array_map('intval', (array) $cate_tour)),
+                    ];
+                }
+                if (!empty($locations_tour)) {
+                    $tax_query[] = [
+                        'taxonomy' => 'tour_locations',
+                        'field'    => 'term_id',
+                        'terms'    => array_filter(array_map('intval', (array) $locations_tour)),
+                    ];
+                }
+            } elseif ($wp_post_type === 'cars' && !empty($cate_car)) {
+                $tax_query[] = [
+                    'taxonomy' => 'car_category',
+                    'field'    => 'term_id',
+                    'terms'    => array_filter(array_map('intval', (array) $cate_car)),
+                ];
+            }
+
+            if (!empty($tax_query)) {
+                if (count($tax_query) > 1) {
+                    $tax_query['relation'] = 'AND';
+                }
+                $query_args['tax_query'] = $tax_query;
+            }
         }
 
         $rec_query = new WP_Query($query_args);
@@ -232,7 +258,7 @@ function ha_recommended_shortcode()
 
             while ($rec_query->have_posts()) {
                 $rec_query->the_post();
-                $pid        = get_the_ID();
+                $pid = get_the_ID();
                 $meta_parts = [];
 
                 if ($wp_post_type === 'tours') {
@@ -280,8 +306,8 @@ function ha_recommended_shortcode()
 
                 $recommended_items[] = [
                     'title' => get_the_title($pid),
-                    'url'   => get_permalink($pid),
-                    'meta'  => implode(' • ', $meta_parts),
+                    'url' => get_permalink($pid),
+                    'meta' => implode(' • ', $meta_parts),
                 ];
             }
             wp_reset_postdata();
@@ -290,12 +316,11 @@ function ha_recommended_shortcode()
 
     ob_start();
     ?>
-    <aside class="ha-recommended-ss<?php echo $has_img ? '' : ' ha-recommended-ss--no-media'; ?>" aria-label="<?php echo esc_attr($heading ?: 'Recommended Tour'); ?>">
+    <aside class="ha-recommended-ss<?php echo $has_img ? '' : ' ha-recommended-ss--no-media'; ?>"
+        aria-label="<?php echo esc_attr($heading ?: 'Recommended Tour'); ?>">
         <?php if ($has_img): ?>
             <div class="ha-recommended-ss__media">
-                <img src="<?php echo esc_url($img_url); ?>"
-                     alt="<?php echo esc_attr($img_alt); ?>"
-                     loading="lazy" />
+                <img src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr($img_alt); ?>" loading="lazy" />
                 <span class="ha-recommended-ss__top-badge">
                     <span aria-hidden="true">
                         <?php echo function_exists('ha_svg_icon') ? ha_svg_icon('award') : ''; ?>
@@ -351,16 +376,16 @@ function ha_recommended_shortcode()
             <?php endif; ?>
 
             <div class="ha-recommended-ss__actions">
-                <button type="button"
-                        class="ha-button ha-recommended-ss__btn ha-recommended-ss__btn--primary"
-                        data-ha-modal-open="ha-recommended-booking-modal">
+                <button type="button" class="ha-button ha-recommended-ss__btn ha-recommended-ss__btn--primary"
+                    data-ha-modal-open="ha-recommended-booking-modal">
                     <span class="ha-recommended-ss__btn-icon" aria-hidden="true">
                         <?php echo function_exists('ha_svg_icon') ? ha_svg_icon('calendar') : ''; ?>
                     </span>
                     <span><?php esc_html_e('Book Now', 'hoiantravel'); ?></span>
                 </button>
 
-                <a href="https://wa.me/84901971515" class="ha-button ha-cta-box__btn--whatsapp ha-recommended-ss__btn" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/84901971515" class="ha-button ha-cta-box__btn--whatsapp ha-recommended-ss__btn"
+                    target="_blank" rel="noopener noreferrer">
                     <span class="ha-recommended-ss__btn-icon" aria-hidden="true">
                         <?php echo function_exists('ha_svg_icon') ? ha_svg_icon('whatsapp', 'stroke="#fff"') : ''; ?>
                     </span>
