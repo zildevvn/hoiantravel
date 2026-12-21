@@ -172,7 +172,8 @@ $nav_items['car-faqs'] = ['label' => __('FAQs', 'hoiantravel'), 'show' => $has_f
                                 <?= ha_svg_icon('car-4-seat'); ?>
                             </div>
                             <div class="car-fleet-card__content">
-                                <h3 class="h5 mb-1"><?php esc_html_e('Standard Sedan (4-Seater)', 'hoiantravel'); ?>
+                                <h3 class="h5 mb-1">
+                                    <?php esc_html_e('Standard Sedan: Up to 3 passengers', 'hoiantravel'); ?>
                                 </h3>
                                 <p class="text-muted small mb-2">
                                     <?php esc_html_e('Toyota Vios, Honda City, Hyundai Accent or equivalent', 'hoiantravel'); ?>
@@ -197,7 +198,9 @@ $nav_items['car-faqs'] = ['label' => __('FAQs', 'hoiantravel'), 'show' => $has_f
                                 <?= ha_svg_icon('car-7-seat'); ?>
                             </div>
                             <div class="car-fleet-card__content">
-                                <h3 class="h5 mb-1"><?php esc_html_e('Spacious SUV (7-Seater)', 'hoiantravel'); ?></h3>
+                                <h3 class="h5 mb-1">
+                                    <?php esc_html_e('Spacious SUV: Up to 5 passengers', 'hoiantravel'); ?>
+                                </h3>
                                 <p class="text-muted small mb-2">
                                     <?php esc_html_e('Toyota Innova, Toyota Fortuner, Mitsubishi Xpander or equivalent', 'hoiantravel'); ?>
                                 </p>
@@ -221,7 +224,8 @@ $nav_items['car-faqs'] = ['label' => __('FAQs', 'hoiantravel'), 'show' => $has_f
                                 <?= ha_svg_icon('car-16-seat'); ?>
                             </div>
                             <div class="car-fleet-card__content">
-                                <h3 class="h5 mb-1"><?php esc_html_e('Minivan (16-Seater)', 'hoiantravel'); ?></h3>
+                                <h3 class="h5 mb-1"><?php esc_html_e('Minivan: Up to 12 passengers', 'hoiantravel'); ?>
+                                </h3>
                                 <p class="text-muted small mb-2">
                                     <?php esc_html_e('Ford Transit, Hyundai Solati or equivalent', 'hoiantravel'); ?>
                                 </p>
