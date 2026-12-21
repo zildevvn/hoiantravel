@@ -177,15 +177,15 @@ function ha_recommended_shortcode()
         }
 
         $query_args = [
-            'post_type'           => $wp_post_type,
-            'post_status'         => 'publish',
+            'post_type' => $wp_post_type,
+            'post_status' => 'publish',
             'ignore_sticky_posts' => true,
-            'no_found_rows'       => true,
+            'no_found_rows' => true,
         ];
 
         if (!empty($custom_ids)) {
-            $query_args['post__in']       = $custom_ids;
-            $query_args['orderby']        = 'post__in';
+            $query_args['post__in'] = $custom_ids;
+            $query_args['orderby'] = 'post__in';
             $query_args['posts_per_page'] = count($custom_ids);
         } else {
             $limit = is_numeric($posts_per_page) ? (int) $posts_per_page : 1;
@@ -198,29 +198,29 @@ function ha_recommended_shortcode()
             if ($wp_post_type === 'post' && !empty($cate_post)) {
                 $tax_query[] = [
                     'taxonomy' => 'category',
-                    'field'    => 'term_id',
-                    'terms'    => array_filter(array_map('intval', (array) $cate_post)),
+                    'field' => 'term_id',
+                    'terms' => array_filter(array_map('intval', (array) $cate_post)),
                 ];
             } elseif ($wp_post_type === 'tours') {
                 if (!empty($cate_tour)) {
                     $tax_query[] = [
                         'taxonomy' => 'tour_cats',
-                        'field'    => 'term_id',
-                        'terms'    => array_filter(array_map('intval', (array) $cate_tour)),
+                        'field' => 'term_id',
+                        'terms' => array_filter(array_map('intval', (array) $cate_tour)),
                     ];
                 }
                 if (!empty($locations_tour)) {
                     $tax_query[] = [
                         'taxonomy' => 'tour_locations',
-                        'field'    => 'term_id',
-                        'terms'    => array_filter(array_map('intval', (array) $locations_tour)),
+                        'field' => 'term_id',
+                        'terms' => array_filter(array_map('intval', (array) $locations_tour)),
                     ];
                 }
             } elseif ($wp_post_type === 'cars' && !empty($cate_car)) {
                 $tax_query[] = [
                     'taxonomy' => 'car_category',
-                    'field'    => 'term_id',
-                    'terms'    => array_filter(array_map('intval', (array) $cate_car)),
+                    'field' => 'term_id',
+                    'terms' => array_filter(array_map('intval', (array) $cate_car)),
                 ];
             }
 
@@ -342,7 +342,7 @@ function ha_recommended_shortcode()
             </div>
 
             <?php if (!empty($heading)): ?>
-                <h3 class="ha-recommended-ss__title">
+                <h3 class="ha-recommended-ss__title h4">
                     <?php echo esc_html($heading); ?>
                 </h3>
             <?php endif; ?>

@@ -1061,7 +1061,12 @@ import { CountUp } from 'countup.js';
             return;
         }
 
-        const headings = contentContainer.querySelectorAll('h2, h3, h4');
+        const headings = Array.from(contentContainer.querySelectorAll('h2, h3, h4')).filter((heading) => {
+            if (heading.classList.contains('ha-recommended-ss__title')) return false;
+            if (heading.closest('.ha-recommended-ss, .ha-cta-box')) return false;
+            if (heading.hasAttribute('data-no-toc')) return false;
+            return true;
+        });
         if (headings.length === 0) {
             tocContainer.style.display = 'none';
             return;

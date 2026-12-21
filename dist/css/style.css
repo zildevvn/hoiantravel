@@ -10268,18 +10268,22 @@ body.search-modal-open {
   box-shadow: 0 4px 12px rgba(25, 35, 43, 0.22);
 }
 .ha-recommended-ss__body {
-  padding: 1rem 1.75rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.875rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 .ha-recommended-ss__meta {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 0.5rem 0.875rem;
+}
+@media (max-width: 767.98px) {
+  .ha-recommended-ss__meta {
+    flex-wrap: wrap;
+  }
 }
 .ha-recommended-ss__tag {
   display: inline-flex;
