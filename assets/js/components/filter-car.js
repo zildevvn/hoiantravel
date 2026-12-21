@@ -4,6 +4,8 @@
  * Handles all car filtering, drawer toggles, sliders, and AJAX updates.
  */
 
+import { bindAjaxPagination, scrollToSectionTop } from './ajax-pagination';
+
 (function ($) {
     "use strict";
 
@@ -26,6 +28,7 @@
         // Core elements
         const resultsContainer = section.querySelector('#ha-cars-results');
         const paginationContainer = section.querySelector('#ha-cars-pagination');
+        let currentPage = parseInt(resultsContainer?.getAttribute('data-currentpage') || '1', 10) || 1;
         const countDisplay = section.querySelector('#ha-cars-count');
         const emptyState = section.querySelector('#ha-cars-empty');
         const loadingOverlay = section.querySelector('.ha-loading-overlay');
@@ -419,9 +422,11 @@
                     if (res && res.success && res.data) {
                         const data = res.data;
 
+                        currentPage = Number(data.current_page || page) || 1;
+
                         if (resultsContainer) {
                             resultsContainer.innerHTML = data.html || '';
-                            resultsContainer.setAttribute('data-currentpage', page);
+                            resultsContainer.setAttribute('data-currentpage', currentPage);
                         }
 
                         if (countDisplay) {
@@ -430,7 +435,6 @@
 
                         if (paginationContainer) {
                             paginationContainer.innerHTML = data.pagination || '';
-                            bindPagination();
                         }
 
                         if (emptyState) {
@@ -440,8 +444,7 @@
                         updateActiveChips();
 
                         if (shouldScroll) {
-                            const offset = section.getBoundingClientRect().top + window.pageYOffset - 80;
-                            window.scrollTo({ top: offset, behavior: 'smooth' });
+                            scrollToSectionTop(section);
                         }
                     }
                 },
@@ -454,39 +457,12 @@
         };
 
         // ----------------------------------------------------
-        // 9. Pagination Clicks (Delegated)
+        // 9. Pagination Clicks (Delegated on #ha-cars-pagination)
         // ----------------------------------------------------
-        const bindPagination = () => {
-            if (!paginationContainer) return;
-            const links = paginationContainer.querySelectorAll('.page-numbers:not(.current):not(.dots)');
-            links.forEach((link) => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    let targetPage = 1;
-                    const href = this.getAttribute('href');
-
-                    if (this.classList.contains('prev')) {
-                        const cur = parseInt(resultsContainer?.getAttribute('data-currentpage') || '1', 10);
-                        targetPage = Math.max(1, cur - 1);
-                    } else if (this.classList.contains('next')) {
-                        const cur = parseInt(resultsContainer?.getAttribute('data-currentpage') || '1', 10);
-                        targetPage = cur + 1;
-                    } else {
-                        const pageNum = parseInt(this.textContent.trim(), 10);
-                        if (!isNaN(pageNum)) {
-                            targetPage = pageNum;
-                        } else if (href) {
-                            const match = href.match(/paged=(\d+)/) || href.match(/page\/(\d+)/);
-                            if (match) targetPage = parseInt(match[1], 10);
-                        }
-                    }
-
-                    fetchCars(targetPage, true);
-                });
-            });
-        };
-
-        bindPagination();
+        bindAjaxPagination(paginationContainer, {
+            getCurrentPage: () => currentPage,
+            onPageSelect: (targetPage) => fetchCars(targetPage, true),
+        });
     };
 
     // DOM Ready

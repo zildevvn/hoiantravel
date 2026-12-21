@@ -4,9 +4,9 @@ $desc = get_field('desc_list_tours_cars') ?: (get_field('desc_list_cars_cars') ?
 $badge = get_field('badge_list_tours_cars') ?: (get_field('badge_list_cars_cars') ?: '');
 $currency = function_exists('ha_get_currency') ? ha_get_currency() : get_field('currency', 'option');
 $args = array(
-    'post_type'      => 'cars',
+    'post_type' => 'cars',
     'posts_per_page' => 9,
-    'post_status'    => 'publish',
+    'post_status' => 'publish',
 );
 
 $query = new WP_Query($args);
@@ -64,7 +64,8 @@ $paged = get_query_var('paged') ? get_query_var('paged') : 1;
                             <?= ha_svg_icon('filter-icon'); ?>
                             <h3 class="cars-filter-drawer__title">Filter Options</h3>
                         </div>
-                        <button type="button" class="btn-close-filter" id="ha-cars-close-filter-btn" aria-label="Close filters">
+                        <button type="button" class="btn-close-filter" id="ha-cars-close-filter-btn"
+                            aria-label="Close filters">
                             <?= ha_svg_icon('menu-close-icon'); ?>
                         </button>
                     </div>
@@ -173,7 +174,8 @@ $paged = get_query_var('paged') ? get_query_var('paged') : 1;
                 <!-- Active Filter Chips Bar -->
                 <div class="cars-active-chips" id="ha-cars-active-chips" style="display: none;">
                     <div class="cars-active-chips__list" id="ha-cars-active-chips-list"></div>
-                    <button type="button" class="cars-active-chips__clear-all" id="ha-cars-chips-clear-all">Clear all</button>
+                    <button type="button" class="cars-active-chips__clear-all" id="ha-cars-chips-clear-all">Clear
+                        all</button>
                 </div>
 
                 <!-- Clear All Filters Button -->
