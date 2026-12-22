@@ -238,7 +238,7 @@
                 "id": ""
             },
             "post_type": [
-                "tours"
+                "cars"
             ],
             "post_status": [
                 "publish"
@@ -410,5 +410,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1797579473
+    "modified": 1797909012
 }
