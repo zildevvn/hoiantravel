@@ -79,15 +79,15 @@ body.single-post {
         }
 
         // Editorial Drop Cap for First Paragraph
-        >p:first-of-type::first-letter {
-            font-family: $font-heading;
-            font-size: 3.25rem;
-            float: left;
-            line-height: 0.85;
-            margin: 0.15rem 0.65rem 0 0;
-            font-weight: 700;
-            color: $color-primary;
-        }
+        // >p:first-of-type::first-letter {
+        //     font-family: $font-heading;
+        //     font-size: 3.25rem;
+        //     float: left;
+        //     line-height: 0.85;
+        //     margin: 0.15rem 0.65rem 0 0;
+        //     font-weight: 700;
+        //     color: $color-primary;
+        // }
 
         p {
             // margin-bottom: 1.65rem;
@@ -102,9 +102,7 @@ body.single-post {
         h4,
         h5,
         h6 {
-            font-family: $font-heading;
             color: $color-heading;
-            font-weight: 700;
             line-height: 1.3;
             letter-spacing: -0.01em;
         }
