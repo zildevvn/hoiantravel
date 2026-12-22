@@ -13,4 +13,5 @@ ha_hero_section_shared($title, $image, $desc, $alt, $cta);
 if (function_exists('ha_register_booking_modal')) {
     ha_register_booking_modal('ha-tours-booking-modal', __('Book Tour Now', 'hoiantravel'), 3);
 }
+
 ?>
