@@ -1,0 +1,150 @@
+body.page-template-booking-successfull {
+    .hero-section-shared {
+        min-height: 42vh;
+        padding: 20vh 0 0 0;
+
+        @include media-breakpoint-down(lg) {
+            min-height: 32px;
+        }
+
+        @include media-breakpoint-down(md) {
+            min-height: 24vh;
+            padding-top: 10vh;
+        }
+
+        &__box {
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            left: -100%;
+            top: -100%;
+            z-index: -999;
+        }
+    }
+
+    .main-section {
+        background: $color-bg;
+
+        .container {
+            max-width: 750px;
+            text-align: center;
+
+            h2 {
+                margin-bottom: 24px;
+            }
+        }
+
+        &__actions {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+
+            .ha-button,
+            .ha-button span {
+                color: $color-white !important;
+            }
+
+            @include media-breakpoint-down(sm) {
+                flex-direction: column;
+                align-items: stretch;
+
+                .ha-button {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    .booking-successfull-tours {
+        background: $color-white;
+        border-top: 1px solid rgba(25, 35, 43, 0.08);
+        overflow: hidden;
+
+        &__header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+
+            @include media-breakpoint-down(md) {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        &__header-content {
+            max-width: 810px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        &__title {
+            color: $color-heading;
+        }
+
+        &__subtitle {
+            margin: 0;
+            color: rgba($color-body, 0.78);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        &__nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        &__nav-counter {
+            font-family: $font-heading;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba($color-heading, 0.7);
+            white-space: nowrap;
+        }
+
+        &__nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+
+            button {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                border: 1px solid rgba(25, 35, 43, 0.16);
+                background: $color-white;
+                color: $color-heading;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.25s ease;
+
+                &:hover:not(:disabled) {
+                    background: $color-accent;
+                    border-color: $color-accent;
+                    color: $color-white;
+                }
+
+                &:disabled {
+                    opacity: 0.45;
+                    cursor: not-allowed;
+                }
+            }
+        }
+
+        &__action {
+            margin-top: 2.25rem;
+            display: flex;
+            justify-content: center;
+        }
+    }
+}
