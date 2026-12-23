@@ -12138,6 +12138,10 @@ body.single-cars #min-widget {
   max-height: 100px;
 }
 
+.ha-booking-modal__body .gform_wrapper .gfield.gfield--type-captcha .gfield_label {
+  display: none;
+}
+
 body.page-template-front-page .hero-section,
 body.home .hero-section {
   padding: 0;

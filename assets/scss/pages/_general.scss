@@ -698,3 +698,7 @@ body.single-cars {
 .ha-booking-modal__body .gform_wrapper form .gform_body .gform_fields textarea {
     max-height: 100px;
 }
+
+.ha-booking-modal__body .gform_wrapper .gfield.gfield--type-captcha .gfield_label {
+    display: none;
+}
