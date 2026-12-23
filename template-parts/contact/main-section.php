@@ -208,7 +208,7 @@ if (empty($form_contact)) {
                         </h3>
                     </div>
 
-                    <div class="contact-form-wrapper">
+                    <div class="contact-form-wrapper" id="contact-form-wrapper">
                         <?= do_shortcode($form_contact); ?>
                     </div>
 
