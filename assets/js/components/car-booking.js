@@ -14,7 +14,7 @@
  * - Price is fixed per vehicle/option, NEVER multiplied by passenger count.
  */
 
-import { scrollToFullSection } from './ajax-pagination';
+import { scrollToFullSection, haPostWithNonceRetry } from './ajax-pagination';
 
 (function ($) {
     'use strict';
@@ -213,7 +213,7 @@ import { scrollToFullSection } from './ajax-pagination';
             const ajaxUrl = (window.php_data && window.php_data.ajax_url) ? window.php_data.ajax_url : '/wp-admin/admin-ajax.php';
             const nonce = (window.php_data && window.php_data.tour_options_nonce) ? window.php_data.tour_options_nonce : '';
 
-            $.ajax({
+            haPostWithNonceRetry($, {
                 url: ajaxUrl,
                 type: 'POST',
                 dataType: 'json',
@@ -312,7 +312,7 @@ import { scrollToFullSection } from './ajax-pagination';
             const ajaxUrl = (window.php_data && window.php_data.ajax_url) ? window.php_data.ajax_url : '/wp-admin/admin-ajax.php';
             const nonce = (window.php_data && window.php_data.tour_options_nonce) ? window.php_data.tour_options_nonce : '';
 
-            $.ajax({
+            haPostWithNonceRetry($, {
                 url: ajaxUrl,
                 type: 'POST',
                 dataType: 'json',

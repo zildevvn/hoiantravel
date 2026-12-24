@@ -7,6 +7,8 @@
  * 3. Success confirmation screen transition & error handling.
  */
 
+import { haPostWithNonceRetry } from './ajax-pagination';
+
 (function ($) {
     'use strict';
 
@@ -136,7 +138,7 @@
                 payment_method: $form.find('input[name="payment_method"]:checked').val() || 'pay_on_arrival'
             };
 
-            $.ajax({
+            haPostWithNonceRetry($, {
                 url: ajaxUrl,
                 type: 'POST',
                 dataType: 'json',

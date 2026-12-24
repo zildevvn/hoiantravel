@@ -105,6 +105,64 @@ export function scrollToFullSection(containerElement) {
 }
 
 /**
+ * Execute a jQuery $.ajax POST with automatic 1-time nonce refresh & retry
+ * if HTML page cache (LiteSpeed/CDN) served an expired nonce.
+ */
+export function haPostWithNonceRetry($, ajaxConfig) {
+    const config = Object.assign({}, ajaxConfig);
+    const originalSuccess = config.success;
+    const originalError = config.error;
+    let retried = false;
+
+    const sendRequest = (reqData) => {
+        return $.ajax(Object.assign({}, config, {
+            data: reqData,
+            success: function (response) {
+                if (!retried && response && !response.success && response.data && response.data.code === 'nonce_expired') {
+                    retried = true;
+                    const freshNonce = response.data.fresh_nonce || '';
+                    if (freshNonce) {
+                        window.php_data = window.php_data || {};
+                        window.php_data.tour_options_nonce = freshNonce;
+                        sendRequest(Object.assign({}, reqData, { nonce: freshNonce }));
+                        return;
+                    }
+
+                    $.ajax({
+                        url: config.url,
+                        type: 'POST',
+                        dataType: 'json',
+                        data: { action: 'ha_ajax_get_nonce' },
+                        success: function (nonceRes) {
+                            const nextNonce = (nonceRes && nonceRes.success && nonceRes.data && nonceRes.data.nonce) ? nonceRes.data.nonce : '';
+                            if (nextNonce) {
+                                window.php_data = window.php_data || {};
+                                window.php_data.tour_options_nonce = nextNonce;
+                                sendRequest(Object.assign({}, reqData, { nonce: nextNonce }));
+                            } else if (typeof originalSuccess === 'function') {
+                                originalSuccess.apply(this, arguments);
+                            }
+                        },
+                        error: function () {
+                            if (typeof originalError === 'function') {
+                                originalError.apply(this, arguments);
+                            }
+                        },
+                    });
+                    return;
+                }
+
+                if (typeof originalSuccess === 'function') {
+                    originalSuccess.apply(this, arguments);
+                }
+            },
+        }));
+    };
+
+    return sendRequest(Object.assign({}, config.data));
+}
+
+/**
  * Shared delegated AJAX pagination handler for .ha-pagination containers.
  */
 export function bindAjaxPagination(paginationContainer, options = {}) {

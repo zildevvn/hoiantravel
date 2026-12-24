@@ -56,13 +56,9 @@ $is_private_only = empty($price_group) && !empty($price_private);
                 <?php esc_html_e('Date of Tour', 'ha'); ?>
             </label>
             <div class="ha-form-booking__input-wrap">
-                <input type="date"
-                    id="ha-date-visit"
-                    name="date_visit"
-                    class="form-control ha-form-booking__input"
+                <input type="date" id="ha-date-visit" name="date_visit" class="form-control ha-form-booking__input"
                     value="<?php echo esc_attr(current_time('Y-m-d')); ?>"
-                    min="<?php echo esc_attr(current_time('Y-m-d')); ?>"
-                    required>
+                    min="<?php echo esc_attr(current_time('Y-m-d')); ?>" required>
             </div>
         </div>
 
@@ -75,9 +71,11 @@ $is_private_only = empty($price_group) && !empty($price_private);
                     <?php esc_html_e('Adults', 'ha'); ?>
                 </label>
                 <div class="quantity-selector">
-                    <button type="button" class="qty-btn qty-btn--minus" aria-label="<?php esc_attr_e('Decrease adults', 'ha'); ?>">-</button>
+                    <button type="button" class="qty-btn qty-btn--minus"
+                        aria-label="<?php esc_attr_e('Decrease adults', 'ha'); ?>">-</button>
                     <input type="number" id="ha-adults" name="adults" value="1" min="1" max="50" readonly>
-                    <button type="button" class="qty-btn qty-btn--plus" aria-label="<?php esc_attr_e('Increase adults', 'ha'); ?>">+</button>
+                    <button type="button" class="qty-btn qty-btn--plus"
+                        aria-label="<?php esc_attr_e('Increase adults', 'ha'); ?>">+</button>
                 </div>
             </div>
 
@@ -89,9 +87,11 @@ $is_private_only = empty($price_group) && !empty($price_private);
                     <small class="text-muted">(4-11y)</small>
                 </label>
                 <div class="quantity-selector">
-                    <button type="button" class="qty-btn qty-btn--minus" aria-label="<?php esc_attr_e('Decrease children', 'ha'); ?>">-</button>
+                    <button type="button" class="qty-btn qty-btn--minus"
+                        aria-label="<?php esc_attr_e('Decrease children', 'ha'); ?>">-</button>
                     <input type="number" id="ha-children" name="children" value="0" min="0" max="30" readonly>
-                    <button type="button" class="qty-btn qty-btn--plus" aria-label="<?php esc_attr_e('Increase children', 'ha'); ?>">+</button>
+                    <button type="button" class="qty-btn qty-btn--plus"
+                        aria-label="<?php esc_attr_e('Increase children', 'ha'); ?>">+</button>
                 </div>
             </div>
         </div>
@@ -105,6 +105,7 @@ $is_private_only = empty($price_group) && !empty($price_private);
             <?= ha_svg_icon('arrow-right'); ?>
         </button>
     </div>
+
 
     <!-- Trust Features Guarantee -->
     <div class="ha-form-booking__footer">

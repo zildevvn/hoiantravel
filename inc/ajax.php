@@ -316,13 +316,56 @@ function ha_ajax_filter_posts_handler()
 /**
  * AJAX: Check Tour Options Availability
  */
+/**
+ * AJAX: Return a fresh non-cached tour_options_nonce for cached pages.
+ */
+add_action('wp_ajax_ha_ajax_get_nonce', 'ha_ajax_get_nonce_handler');
+add_action('wp_ajax_nopriv_ha_ajax_get_nonce', 'ha_ajax_get_nonce_handler');
+function ha_ajax_get_nonce_handler()
+{
+    nocache_headers();
+    wp_send_json_success(array(
+        'nonce' => wp_create_nonce('tour_options_nonce'),
+    ));
+}
+
+/**
+ * Verify tour_options_nonce with optional same-origin fallback for read-only lookups
+ * and fresh_nonce payload for transparent client retry when HTML page cache holds stale nonces.
+ *
+ * @param bool $allow_same_origin_readonly Allow same-origin POST for read-only availability checks.
+ * @return void
+ */
+function ha_verify_tour_options_nonce($allow_same_origin_readonly = false)
+{
+    $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+    if ($nonce !== '' && wp_verify_nonce($nonce, 'tour_options_nonce')) {
+        return;
+    }
+
+    if ($allow_same_origin_readonly && isset($_SERVER['REQUEST_METHOD']) && strtoupper((string) $_SERVER['REQUEST_METHOD']) === 'POST') {
+        $site_host = strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST));
+        $origin_host = !empty($_SERVER['HTTP_ORIGIN']) ? strtolower((string) wp_parse_url(sanitize_text_field(wp_unslash($_SERVER['HTTP_ORIGIN'])), PHP_URL_HOST)) : '';
+        $referer_host = !empty($_SERVER['HTTP_REFERER']) ? strtolower((string) wp_parse_url(sanitize_text_field(wp_unslash($_SERVER['HTTP_REFERER'])), PHP_URL_HOST)) : '';
+
+        if ($site_host !== '' && ($origin_host === $site_host || $referer_host === $site_host)) {
+            return;
+        }
+    }
+
+    nocache_headers();
+    wp_send_json_error(array(
+        'code'        => 'nonce_expired',
+        'fresh_nonce' => wp_create_nonce('tour_options_nonce'),
+        'message'     => __('Security check failed. Please refresh the page and try again.', 'ha'),
+    ));
+}
+
 add_action('wp_ajax_ha_ajax_check_availability', 'ha_ajax_check_availability_handler');
 add_action('wp_ajax_nopriv_ha_ajax_check_availability', 'ha_ajax_check_availability_handler');
 function ha_ajax_check_availability_handler()
 {
-    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'tour_options_nonce')) {
-        wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
-    }
+    ha_verify_tour_options_nonce(true);
 
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
@@ -382,9 +425,7 @@ add_action('wp_ajax_ha_ajax_process_booking', 'ha_ajax_process_booking_handler')
 add_action('wp_ajax_nopriv_ha_ajax_process_booking', 'ha_ajax_process_booking_handler');
 function ha_ajax_process_booking_handler()
 {
-    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'tour_options_nonce')) {
-        wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
-    }
+    ha_verify_tour_options_nonce(false);
 
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $option_id = isset($_POST['option_id']) ? intval($_POST['option_id']) : -1;
@@ -472,9 +513,7 @@ add_action('wp_ajax_ha_ajax_check_car_availability', 'ha_ajax_check_car_availabi
 add_action('wp_ajax_nopriv_ha_ajax_check_car_availability', 'ha_ajax_check_car_availability_handler');
 function ha_ajax_check_car_availability_handler()
 {
-    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'tour_options_nonce')) {
-        wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
-    }
+    ha_verify_tour_options_nonce(true);
 
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
@@ -553,9 +592,7 @@ add_action('wp_ajax_ha_ajax_process_car_booking', 'ha_ajax_process_car_booking_h
 add_action('wp_ajax_nopriv_ha_ajax_process_car_booking', 'ha_ajax_process_car_booking_handler');
 function ha_ajax_process_car_booking_handler()
 {
-    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'tour_options_nonce')) {
-        wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
-    }
+    ha_verify_tour_options_nonce(false);
 
     $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     $option_id = isset($_POST['option_id']) ? intval($_POST['option_id']) : -1;
@@ -672,9 +709,7 @@ add_action('wp_ajax_ha_ajax_submit_checkout', 'ha_ajax_submit_checkout_handler')
 add_action('wp_ajax_nopriv_ha_ajax_submit_checkout', 'ha_ajax_submit_checkout_handler');
 function ha_ajax_submit_checkout_handler()
 {
-    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'tour_options_nonce')) {
-        wp_send_json_error(array('message' => __('Security check failed. Please refresh the page and try again.', 'ha')));
-    }
+    ha_verify_tour_options_nonce(false);
 
     $token = isset($_POST['booking_token']) ? sanitize_text_field(wp_unslash($_POST['booking_token'])) : '';
     if (empty($token) && isset($_COOKIE['ha_booking_token'])) {
