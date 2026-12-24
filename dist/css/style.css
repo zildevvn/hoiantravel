@@ -11647,6 +11647,18 @@ body.mobile-menu-open {
   min-height: 2.7em;
   transition: color 0.2s ease;
 }
+.tour-card__excerpt {
+  margin: 0.5rem 0 0;
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: rgba(36, 28, 26, 0.72);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  min-height: 4.5em;
+}
 .tour-card__highlights {
   display: flex;
   align-items: center;
@@ -24182,6 +24194,62 @@ body.ha-booking-modal-open .flatpickr-calendar {
     transform: none !important;
   }
 }
+.port-tours-section {
+  background-color: #fff;
+  border-top: 1px solid rgba(25, 35, 43, 0.06);
+}
+.port-tours-section__header {
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+.port-tours-section__badge-wrap {
+  margin-bottom: 0.75rem;
+}
+.port-tours-section__title {
+  color: #19232B;
+  margin-bottom: 0.875rem;
+}
+.port-tours-section__divider {
+  width: 56px;
+  height: 3px;
+  margin: 0 auto 1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #DFA128, #C24A2D);
+}
+.port-tours-section__subtitle {
+  margin: 0;
+  color: rgba(36, 28, 26, 0.78);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.port-tours-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .port-tours-section__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .port-tours-section__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+.port-tours-section__col {
+  display: flex;
+}
+.port-tours-section__col > * {
+  width: 100%;
+}
+.port-tours-section__action {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
 .category-tours-best-time {
   background-color: #FFFFFF;
   border-top: 1px solid rgba(223, 161, 40, 0.22);

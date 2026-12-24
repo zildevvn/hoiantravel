@@ -209,6 +209,16 @@ function ha_item_tour()
                 <h3 class="tour-card__title h5">
                     <?php the_title() ?>
                 </h3>
+                <?php
+                $raw_excerpt = has_excerpt($post_id)
+                    ? (string) get_the_excerpt($post_id)
+                    : (string) get_post_field('post_content', $post_id);
+                $clean_excerpt = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags(strip_shortcodes($raw_excerpt))));
+                $card_excerpt  = $clean_excerpt !== '' ? wp_trim_words($clean_excerpt, 35, '...') : '';
+                if ($card_excerpt !== ''):
+                    ?>
+                    <p class="tour-card__excerpt"><?= esc_html($card_excerpt); ?></p>
+                <?php endif; ?>
                 <div class="tour-card__highlights">
                     <span class="tour-card__highlight-item">
                         <?php echo ha_svg_icon('guide'); ?>

@@ -149,6 +149,20 @@
         // }
     }
 
+    // ---- Excerpt (max 3 lines) ----
+    &__excerpt {
+        margin: 0.5rem 0 0;
+        font-size: 0.84375rem;
+        line-height: 1.5;
+        color: rgba($color-body, 0.72);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+        min-height: calc(3 * 1.5em);
+    }
+
     // ---- Specs & amenities micro-pills ----
     &__highlights {
         display: flex;
