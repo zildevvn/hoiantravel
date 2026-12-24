@@ -8,22 +8,22 @@
  */
 
 $heading = function_exists('get_field') ? get_field('hd_tours_port_tpl') : '';
-$sub_hd  = function_exists('get_field') ? get_field('sub_hd_tours_port_tpl') : '';
+$sub_hd = function_exists('get_field') ? get_field('sub_hd_tours_port_tpl') : '';
 
 $display_heading = !empty($heading) ? $heading : __('Port Tours & Shore Excursions', 'hoiantravel');
-$display_sub_hd  = !empty($sub_hd) ? $sub_hd : __('Handpicked private & small-group shore excursions departing directly from Central Vietnam ports with guaranteed on-time ship return.', 'hoiantravel');
+$display_sub_hd = !empty($sub_hd) ? $sub_hd : __('Handpicked private & small-group shore excursions departing directly from Central Vietnam ports with guaranteed on-time ship return.', 'hoiantravel');
 
 $tours_query = new WP_Query([
-    'post_type'           => 'tours',
-    'post_status'         => 'publish',
-    'posts_per_page'      => 6,
+    'post_type' => 'tours',
+    'post_status' => 'publish',
+    'posts_per_page' => 3,
     'ignore_sticky_posts' => true,
-    'no_found_rows'       => true,
-    'tax_query'           => [
+    'no_found_rows' => true,
+    'tax_query' => [
         [
             'taxonomy' => 'tour_cats',
-            'field'    => 'slug',
-            'terms'    => 'port-tours',
+            'field' => 'slug',
+            'terms' => 'port-tours',
         ],
     ],
 ]);
@@ -67,7 +67,7 @@ if ($tours_query->have_posts()):
                     <div class="port-tours-section__col">
                         <?php ha_item_tour(); ?>
                     </div>
-                <?php
+                    <?php
                 endwhile;
                 wp_reset_postdata();
                 ?>
@@ -75,7 +75,7 @@ if ($tours_query->have_posts()):
 
             <div class="port-tours-section__action">
                 <a href="<?= esc_url($view_all_url); ?>" class="ha-button">
-                    <span><?php esc_html_e('View All Port Tours', 'hoiantravel'); ?></span>
+                    <?php esc_html_e('View All Port Tours', 'hoiantravel'); ?>
                     <?= ha_svg_icon('arrow_next'); ?>
                 </a>
             </div>
