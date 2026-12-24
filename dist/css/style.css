@@ -23914,15 +23914,7 @@ body.ha-booking-modal-open .flatpickr-calendar {
   letter-spacing: -0.02em;
   margin-bottom: 14px;
 }
-.book-cars-section__divider {
-  width: 44px;
-  height: 3px;
-  background: #C24A2D;
-  border-radius: 2px;
-  margin: 0 auto 16px;
-}
 .book-cars-section__subtitle {
-  font-family: "IBM Plex Sans", sans-serif, var(--font-body, sans-serif);
   font-size: 1.025rem;
   line-height: 1.65;
   color: rgba(36, 28, 26, 0.75);
@@ -23975,31 +23967,6 @@ body.ha-booking-modal-open .flatpickr-calendar {
 }
 .book-cars-section__visual-frame:hover img {
   transform: scale(1.02);
-}
-.book-cars-section__visual-caption {
-  position: absolute;
-  bottom: 0;
-  inset-inline: 0;
-  padding: 12px 16px;
-  background: linear-gradient(180deg, transparent 0%, rgba(25, 35, 43, 0.85) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.book-cars-section__visual-caption .caption-tag {
-  font-family: "Lexend", sans-serif, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #DFA128;
-}
-.book-cars-section__visual-caption .caption-text {
-  font-family: "IBM Plex Sans", sans-serif, sans-serif;
-  font-size: 0.8125rem;
-  color: #FFFFFF;
-  font-weight: 500;
 }
 .book-cars-section__highlights-card {
   background: #ffffff;
@@ -24161,30 +24128,8 @@ body.ha-booking-modal-open .flatpickr-calendar {
 .book-cars-section__form-container .gform_wrapper {
   margin: 0;
 }
-.book-cars-section__form-container .gform_wrapper .gform_heading {
-  display: none;
-}
-.book-cars-section__form-container .gform_wrapper .gform_fields {
-  gap: 1.125rem !important;
-}
-@media (max-width: 575.98px) {
-  .book-cars-section__form-container .gform_wrapper .gform_fields {
-    gap: 0.875rem !important;
-  }
-}
-.book-cars-section__form-container .gform_wrapper input[type=text],
-.book-cars-section__form-container .gform_wrapper input[type=email],
-.book-cars-section__form-container .gform_wrapper input[type=tel],
-.book-cars-section__form-container .gform_wrapper select {
-  min-height: 44px !important;
-}
 .book-cars-section__form-container .gform_wrapper textarea {
-  min-height: 110px !important;
-}
-.book-cars-section__form-container .gform_wrapper .gform_footer {
-  margin-top: 1.5rem;
-  margin-bottom: 0;
-  padding-bottom: 0;
+  height: 110px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24197,6 +24142,7 @@ body.ha-booking-modal-open .flatpickr-calendar {
 .port-tours-section {
   background-color: #fff;
   border-top: 1px solid rgba(25, 35, 43, 0.06);
+  scroll-margin-top: 90px;
 }
 .port-tours-section__header {
   max-width: 720px;
@@ -24208,13 +24154,6 @@ body.ha-booking-modal-open .flatpickr-calendar {
 .port-tours-section__title {
   color: #19232B;
   margin-bottom: 0.875rem;
-}
-.port-tours-section__divider {
-  width: 56px;
-  height: 3px;
-  margin: 0 auto 1rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #DFA128, #C24A2D);
 }
 .port-tours-section__subtitle {
   margin: 0;

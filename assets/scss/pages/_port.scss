@@ -76,16 +76,7 @@
         margin-bottom: 14px;
     }
 
-    &__divider {
-        width: 44px;
-        height: 3px;
-        background: $color-accent;
-        border-radius: 2px;
-        margin: 0 auto 16px;
-    }
-
     &__subtitle {
-        font-family: $font-body, var(--font-body, sans-serif);
         font-size: 1.025rem;
         line-height: 1.65;
         color: rgba($color-body, 0.75);
@@ -150,33 +141,33 @@
         }
     }
 
-    &__visual-caption {
-        position: absolute;
-        bottom: 0;
-        inset-inline: 0;
-        padding: 12px 16px;
-        background: linear-gradient(180deg, transparent 0%, rgba(25, 35, 43, 0.85) 100%);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
+    // &__visual-caption {
+    //     position: absolute;
+    //     bottom: 0;
+    //     inset-inline: 0;
+    //     padding: 12px 16px;
+    //     background: linear-gradient(180deg, transparent 0%, rgba(25, 35, 43, 0.85) 100%);
+    //     display: flex;
+    //     align-items: center;
+    //     justify-content: space-between;
+    //     gap: 8px;
 
-        .caption-tag {
-            font-family: $font-heading, sans-serif;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: $color-primary;
-        }
+    //     .caption-tag {
+    //         font-family: $font-heading, sans-serif;
+    //         font-size: 0.75rem;
+    //         font-weight: 700;
+    //         text-transform: uppercase;
+    //         letter-spacing: 0.05em;
+    //         color: $color-primary;
+    //     }
 
-        .caption-text {
-            font-family: $font-body, sans-serif;
-            font-size: 0.8125rem;
-            color: $color-white;
-            font-weight: 500;
-        }
-    }
+    //     .caption-text {
+    //         font-family: $font-body, sans-serif;
+    //         font-size: 0.8125rem;
+    //         color: $color-white;
+    //         font-weight: 500;
+    //     }
+    // }
 
     &__highlights-card {
         background: #ffffff;
@@ -362,34 +353,34 @@
         .gform_wrapper {
             margin: 0;
 
-            .gform_heading {
-                display: none; // Handled by card header
-            }
+            // .gform_heading {
+            //     display: none; // Handled by card header
+            // }
 
-            .gform_fields {
-                gap: 1.125rem !important;
+            // .gform_fields {
+            //     gap: 1.125rem !important;
 
-                @include media-breakpoint-down(sm) {
-                    gap: 0.875rem !important;
-                }
-            }
+            //     @include media-breakpoint-down(sm) {
+            //         gap: 0.875rem !important;
+            //     }
+            // }
 
-            input[type="text"],
-            input[type="email"],
-            input[type="tel"],
-            select {
-                min-height: 44px !important;
-            }
+            // input[type="text"],
+            // input[type="email"],
+            // input[type="tel"],
+            // select {
+            //     min-height: 44px !important;
+            // }
 
             textarea {
-                min-height: 110px !important;
+                height: 110px !important;
             }
 
-            .gform_footer {
-                margin-top: 1.5rem;
-                margin-bottom: 0;
-                padding-bottom: 0;
-            }
+            // .gform_footer {
+            //     margin-top: 1.5rem;
+            //     margin-bottom: 0;
+            //     padding-bottom: 0;
+            // }
         }
     }
 }
@@ -412,6 +403,7 @@
 .port-tours-section {
     background-color: #fff;
     border-top: 1px solid rgba(25, 35, 43, 0.06);
+    scroll-margin-top: 90px;
 
     &__header {
         max-width: 720px;
@@ -425,14 +417,6 @@
     &__title {
         color: $color-heading;
         margin-bottom: 0.875rem;
-    }
-
-    &__divider {
-        width: 56px;
-        height: 3px;
-        margin: 0 auto 1rem;
-        border-radius: 999px;
-        background: linear-gradient(90deg, $color-primary, $color-accent);
     }
 
     &__subtitle {

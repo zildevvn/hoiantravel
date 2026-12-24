@@ -9,37 +9,29 @@
  */
 
 $heading = get_field('hd_car_port_tpl');
-$sub_hd  = get_field('sub_hd_car_port_tpl');
-$form    = get_field('form_car_port_tpl');
+$sub_hd = get_field('sub_hd_car_port_tpl');
+$form = get_field('form_car_port_tpl');
+$fleet_img = get_field('img_car_port_tpl');
 
 // Fallback text if admin fields are empty
 $display_heading = !empty($heading) ? $heading : __('Private Car Rental & Port Transfers', 'hoiantravel');
-$display_sub_hd  = !empty($sub_hd) ? $sub_hd : __('Comfortable, door-to-door private transfers between Central Vietnam seaports and Hoi An, Da Nang, Hue.', 'hoiantravel');
+$display_sub_hd = !empty($sub_hd) ? $sub_hd : __('Comfortable, door-to-door private transfers between Central Vietnam seaports and Hoi An, Da Nang, Hue.', 'hoiantravel');
 
 // Global Options
 $phone = get_field('phone', 'option');
 $email = get_field('email', 'option');
 
-// Phone link sanitize
-$tel_digits = !empty($phone) ? preg_replace('/[^\d+]/', '', $phone) : '';
-
-// Fleet image verification via wp_upload_dir()
-$upload_info = wp_upload_dir();
-$upload_basedir = $upload_info['basedir'] ?? '';
-$upload_baseurl = $upload_info['baseurl'] ?? '';
-
-$fleet_img_url = '';
-$fleet_opt_rel = '/2026/11/image-hoi-an-car-rental_-1024x683.webp';
-$fleet_full_rel = '/2026/11/image-hoi-an-car-rental_.webp';
-
-if (!empty($upload_basedir) && file_exists($upload_basedir . $fleet_opt_rel)) {
-    $fleet_img_url = $upload_baseurl . $fleet_opt_rel;
-} elseif (!empty($upload_basedir) && file_exists($upload_basedir . $fleet_full_rel)) {
-    $fleet_img_url = $upload_baseurl . $fleet_full_rel;
+// Phone link sanitize -> WhatsApp URL
+$clean_digits = !empty($phone) ? preg_replace('/\D/', '', (string) $phone) : '';
+if ($clean_digits !== '' && strpos($clean_digits, '0') === 0) {
+    $clean_digits = '84' . substr($clean_digits, 1);
 }
+$whatsapp_url = !empty($clean_digits) ? 'https://wa.me/' . $clean_digits : '';
+
 ?>
 
-<section id="book-car-section" class="ha-section book-cars-section" aria-label="<?php esc_attr_e('Private Port Transfer Booking', 'hoiantravel'); ?>">
+<section id="book-car-section" class="ha-section book-cars-section"
+    aria-label="<?php esc_attr_e('Private Port Transfer Booking', 'hoiantravel'); ?>">
     <div class="container">
         <!-- Section Header -->
         <div class="book-cars-section__header text-center mx-auto">
@@ -54,7 +46,6 @@ if (!empty($upload_basedir) && file_exists($upload_basedir . $fleet_opt_rel)) {
                 <?= esc_html($display_heading); ?>
             </h2>
 
-            <div class="book-cars-section__divider" aria-hidden="true"></div>
 
             <?php if (!empty($display_sub_hd)): ?>
                 <p class="book-cars-section__subtitle">
@@ -68,16 +59,11 @@ if (!empty($upload_basedir) && file_exists($upload_basedir . $fleet_opt_rel)) {
             <!-- Left Column: Fleet Visual & Service Information (42%) -->
             <div class="book-cars-section__left">
                 <!-- Fleet Visual Card -->
-                <?php if (!empty($fleet_img_url)): ?>
+                <?php if (!empty($fleet_img)): ?>
                     <div class="book-cars-section__visual-card">
                         <div class="book-cars-section__visual-frame">
-                            <img src="<?= esc_url($fleet_img_url); ?>"
-                                alt="<?php esc_attr_e('Hoi An Travel Private Fleet', 'hoiantravel'); ?>"
+                            <img src="<?= esc_url($fleet_img['url']); ?>" alt="<?= esc_url($fleet_img['alt']) ?>"
                                 loading="lazy" />
-                            <div class="book-cars-section__visual-caption">
-                                <span class="caption-tag"><?php esc_html_e('Private Fleet', 'hoiantravel'); ?></span>
-                                <span class="caption-text"><?php esc_html_e('Sedan, SUV & Minivan Options', 'hoiantravel'); ?></span>
-                            </div>
                         </div>
                     </div>
                 <?php endif; ?>
@@ -119,15 +105,18 @@ if (!empty($upload_basedir) && file_exists($upload_basedir . $fleet_opt_rel)) {
                             <?php esc_html_e('Need Direct Assistance?', 'hoiantravel'); ?>
                         </h4>
                         <div class="contact-links">
-                            <?php if (!empty($phone) && !empty($tel_digits)): ?>
-                                <a href="tel:<?= esc_attr($tel_digits); ?>" class="contact-link" aria-label="<?php esc_attr_e('Call hotline', 'hoiantravel'); ?>">
-                                    <span class="contact-link__icon" aria-hidden="true"><?= ha_svg_icon('phone'); ?></span>
-                                    <span class="contact-link__text"><?= esc_html($phone); ?></span>
+                            <?php if (!empty($whatsapp_url)): ?>
+                                <a href="<?= esc_url($whatsapp_url); ?>" class="contact-link" target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="<?php esc_attr_e('Chat on WhatsApp', 'hoiantravel'); ?>">
+                                    <span class="contact-link__icon" aria-hidden="true"><?= ha_svg_icon('whatsapp'); ?></span>
+                                    <span class="contact-link__text"><?php esc_html_e('Chat on WhatsApp', 'hoiantravel'); ?></span>
                                 </a>
                             <?php endif; ?>
 
                             <?php if (!empty($email)): ?>
-                                <a href="mailto:<?= esc_attr($email); ?>" class="contact-link" aria-label="<?php esc_attr_e('Send an email', 'hoiantravel'); ?>">
+                                <a href="mailto:<?= esc_attr($email); ?>" class="contact-link"
+                                    aria-label="<?php esc_attr_e('Send an email', 'hoiantravel'); ?>">
                                     <span class="contact-link__icon" aria-hidden="true"><?= ha_svg_icon('mail-check'); ?></span>
                                     <span class="contact-link__text"><?= esc_html($email); ?></span>
                                 </a>

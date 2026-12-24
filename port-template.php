@@ -10,5 +10,6 @@ get_header();
     <?php get_template_part('template-parts/port/tours-section'); ?>
     <?php get_template_part('template-parts/port/destination-section'); ?>
     <?php get_template_part('template-parts/port/book-cars-section'); ?>
+    <?php get_template_part('template-parts/port/faqs-section'); ?>
 </main>
 <?php get_footer(); ?>
