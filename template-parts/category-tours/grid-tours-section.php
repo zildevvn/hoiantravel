@@ -10,11 +10,11 @@
  * @package hoiantravel
  */
 
-$heading     = function_exists('get_field') ? get_field('hd_list_tour_cate_tpl') : '';
+$heading = function_exists('get_field') ? get_field('hd_list_tour_cate_tpl') : '';
 $sub_heading = function_exists('get_field') ? get_field('sub_hd_list_tour_cate_tpl') : '';
-$category    = function_exists('get_field') ? get_field('select_category_tour_tpl') : null;
-$location    = function_exists('get_field') ? get_field('select_location_tour_tpl') : null;
-$terms       = function_exists('get_field') ? get_field('select_term_tour_cate_tpl') : '';
+$category = function_exists('get_field') ? get_field('select_category_tour_tpl') : null;
+$location = function_exists('get_field') ? get_field('select_location_tour_tpl') : null;
+$terms = function_exists('get_field') ? get_field('select_term_tour_cate_tpl') : '';
 
 $term = ($terms === 'category')
     ? 'tour_cats'
@@ -31,32 +31,33 @@ $paged = get_query_var('paged')
 $paged = max(1, $paged);
 
 $args = [
-    'post_type'      => 'tours',
+    'post_type' => 'tours',
     'posts_per_page' => 12,
-    'post_status'    => 'publish',
-    'paged'          => $paged,
+    'post_status' => 'publish',
+    'paged' => $paged,
 ];
 
 if ($term && $selected_term instanceof WP_Term) {
     $args['tax_query'] = [
         [
             'taxonomy' => $term,
-            'field'    => 'slug',
-            'terms'    => $selected_term->slug,
+            'field' => 'slug',
+            'terms' => $selected_term->slug,
         ],
     ];
 }
 
-$query       = new WP_Query($args);
-$post_count  = isset($query->post_count) ? (int) $query->post_count : 0;
-$max_pages   = isset($query->max_num_pages) ? (int) $query->max_num_pages : 1;
+$query = new WP_Query($args);
+$post_count = isset($query->post_count) ? (int) $query->post_count : 0;
+$max_pages = isset($query->max_num_pages) ? (int) $query->max_num_pages : 1;
 $badge_label = ($selected_term instanceof WP_Term && !empty($selected_term->name))
     ? sprintf(__('Explore %s', 'hoiantravel'), $selected_term->name)
     : __('Curated Itineraries', 'hoiantravel');
 ?>
 
 <?php if ($selected_term instanceof WP_Term && $query->have_posts()): ?>
-    <section class="ha-section grid-tour-section" aria-label="<?= esc_attr(!empty($heading) ? $heading : $badge_label); ?>">
+    <section id="grid-tour-section" class="ha-section grid-tour-section"
+        aria-label="<?= esc_attr(!empty($heading) ? $heading : $badge_label); ?>">
         <div class="container">
             <div class="grid-tour-section__header">
                 <div class="grid-tour-section__header-content">
@@ -72,16 +73,20 @@ $badge_label = ($selected_term instanceof WP_Term && !empty($selected_term->name
                             <?= esc_html($heading); ?>
                         </h2>
                     <?php endif; ?>
+                </div>
 
-                    <?php if (!empty($sub_heading)): ?>
-                        <p class="grid-tour-section__subtitle ha-sub-heading">
-                            <?= esc_html($sub_heading); ?>
-                        </p>
-                    <?php endif; ?>
+                <div class="grid-tour-section__rating" aria-label="<?php esc_attr_e('Rated 4.9 out of 5 based on over 2,700 TripAdvisor Reviews', 'hoiantravel'); ?>">
+                    <span class="grid-tour-section__rating-icon" aria-hidden="true">
+                        <?php echo function_exists('ha_svg_icon') ? ha_svg_icon('star') : ''; ?>
+                    </span>
+                    <span class="grid-tour-section__rating-text">
+                        <?php esc_html_e('4.9/5 (over 2,700 TripAdvisor Reviews)', 'hoiantravel'); ?>
+                    </span>
                 </div>
             </div>
 
-            <div class="grid-tour-section__grid grid-tour-section__grid--count-<?= esc_attr($post_count); ?>" id="ha-grid-tours-results">
+            <div class="grid-tour-section__grid grid-tour-section__grid--count-<?= esc_attr($post_count); ?>"
+                id="ha-grid-tours-results">
                 <?php
                 while ($query->have_posts()):
                     $query->the_post();

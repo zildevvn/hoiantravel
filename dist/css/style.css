@@ -24194,6 +24194,49 @@ body.ha-booking-modal-open .flatpickr-calendar {
   border-top: 1px solid rgba(223, 161, 40, 0.22);
 }
 
+#grid-tour-section {
+  scroll-margin-top: 90px;
+}
+
+.grid-tour-section__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(223, 161, 40, 0.35);
+  box-shadow: 0 4px 14px rgba(25, 35, 43, 0.05);
+  color: rgb(65.4028737001%, 46.5425101215%, 9.7343812019%);
+  font-family: "Lexend", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  flex-shrink: 0;
+  margin-bottom: 12px;
+}
+.grid-tour-section__rating-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #DFA128;
+}
+.grid-tour-section__rating-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+@media (max-width: 1023.98px) {
+  .grid-tour-section__rating {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 575.98px) {
+  .grid-tour-section__rating {
+    font-size: 0.8125rem;
+    padding: 8px 14px;
+  }
+}
+
 .ha-anchor-nav--location {
   margin-bottom: 0;
 }

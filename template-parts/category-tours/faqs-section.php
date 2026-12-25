@@ -99,4 +99,10 @@ if (is_array($img) && !empty($img['url'])) {
             </div>
         </div>
     </section>
+
+    <?php
+    if (function_exists('ha_render_faq_schema')) {
+        ha_render_faq_schema($faqs);
+    }
+?>
 <?php endif; ?>
