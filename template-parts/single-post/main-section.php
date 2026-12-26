@@ -7,6 +7,8 @@
 
 $post_id = get_the_ID();
 $form = get_field('form_support_blog', 'option');
+$heading_form = get_field('heading_form_post');
+$post_form = get_field('shortcode_form_post');
 
 // Author details
 $author_id = get_post_field('post_author', $post_id);
@@ -85,12 +87,16 @@ $has_toc_shortcode = has_shortcode((string) get_post_field('post_content', $post
             <!-- Sticky Sidebar Column -->
             <aside class="main-section-right sidebar single-post-sidebar">
                 <!-- Support / Quote Form Widget -->
-                <?php if (!empty($form)): ?>
+                <?php
+                $active_form         = !empty($post_form) ? $post_form : $form;
+                $active_form_heading = !empty($heading_form) ? $heading_form : __('Request A Free Quote', 'hoiantravel');
+                ?>
+                <?php if (!empty($active_form)): ?>
                     <div class="sidebar-widget widget-form-support">
                         <h3 class="widget-title">
-                            <?= esc_html__('Request A Free Quote', 'hoiantravel'); ?>
+                            <?= esc_html($active_form_heading); ?>
                         </h3>
-                        <?= do_shortcode($form); ?>
+                        <?= do_shortcode($active_form); ?>
                     </div>
                 <?php endif; ?>
 
