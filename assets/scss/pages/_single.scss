@@ -1166,6 +1166,18 @@ body.single-post {
             .nf-form-cont .nf-response-msg>p {
                 font-size: 0.875rem;
             }
+
+            .gform_wrapper.gravity-theme .gform_footer {
+                padding: 0px 0;
+
+                input[type=submit] {
+                    margin-bottom: 0;
+                }
+            }
+
+            .gform_wrapper textarea {
+                height: 100px !important;
+            }
         }
     }
 

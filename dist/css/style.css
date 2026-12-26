@@ -20025,6 +20025,15 @@ body.single-post .main-section-right.single-post-sidebar .widget-form-support .n
 body.single-post .main-section-right.single-post-sidebar .widget-form-support .nf-form-cont .nf-response-msg > p {
   font-size: 0.875rem;
 }
+body.single-post .main-section-right.single-post-sidebar .widget-form-support .gform_wrapper.gravity-theme .gform_footer {
+  padding: 0px 0;
+}
+body.single-post .main-section-right.single-post-sidebar .widget-form-support .gform_wrapper.gravity-theme .gform_footer input[type=submit] {
+  margin-bottom: 0;
+}
+body.single-post .main-section-right.single-post-sidebar .widget-form-support .gform_wrapper textarea {
+  height: 100px !important;
+}
 body.single-post .related-post-section {
   background-color: #FAF8F5;
   border-top: 1px solid rgba(0, 0, 0, 0.05);
