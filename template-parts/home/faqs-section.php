@@ -31,7 +31,7 @@ $faqs = get_field('faqs_list_home');
                         <div class="faqs-section__media">
                             <img src="<?= esc_url($img['url']); ?>"
                                 alt="<?= esc_attr(!empty($img['alt']) ? $img['alt'] : (!empty($heading) ? $heading : 'Hoi An Travel FAQs')); ?>"
-                                loading="lazy" />
+                                loading="lazy" width="480" height="360" />
                         </div>
                     <?php endif; ?>
                 </div>

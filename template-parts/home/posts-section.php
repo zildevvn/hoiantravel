@@ -73,7 +73,7 @@ $query = new WP_Query($args);
                     <article class="featured-post-card">
                         <div class="featured-post-card__media">
                             <img alt="<?php the_title_attribute(); ?>" class="featured-post-card__img"
-                                src="<?= esc_url($thumbnail_url); ?>">
+                                src="<?= esc_url($thumbnail_url); ?>" width="680" height="320">
                             <div class="featured-post-card__overlay"></div>
                             <?php if (!empty($category_name)): ?>
                                 <span class="featured-post-card__badge">
@@ -128,7 +128,7 @@ $query = new WP_Query($args);
                             <a href="<?php the_permalink(); ?>" class="compact-post-card ">
                                 <div class="compact-post-card__media">
                                     <img alt="<?php the_title_attribute(); ?>" class="compact-post-card__img"
-                                        src="<?= esc_url($thumbnail_url); ?>">
+                                        src="<?= esc_url($thumbnail_url); ?>" width="110" height="110">
                                 </div>
                                 <div class="compact-post-card__content">
                                     <span class="compact-post-card__tag compact-post-card__tag--<?= esc_attr($tag_modifier); ?>">

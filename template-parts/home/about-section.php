@@ -25,7 +25,7 @@ $hd_img = get_field('hd_image_ab_home');
                         <!-- Main Image -->
                         <div class="about-section__image-box">
                             <img alt="<?= $image['alt'] ?>" class="about-section__image"
-                                src="<?= $image['sizes']['large'] ?>" />
+                                src="<?= $image['sizes']['large'] ?>" width="600" height="450" />
                         </div>
                     <?php endif; ?>
                     <!-- Floating Inset Badge / Stamp Card overlapping bottom-right corner -->

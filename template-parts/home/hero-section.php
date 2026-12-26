@@ -14,7 +14,9 @@ $sliders = get_field('sliders_hero_home');
                     <?php $heading_tag = ($index === 0) ? 'h1' : 'h2'; ?>
                     <div class="swiper-slide hero-slider-item" data-title="<?= esc_attr($slider['title'] ?? '') ?>">
                         <div class="hero-slider-item__bg">
-                            <img src="<?= $slider['image']['url'] ?>" alt="<?= $slider['image']['alt'] ?>" fetchpriority="high" loading="eager" decoding="async" />
+                            <img src="<?= $slider['image']['url'] ?>" alt="<?= $slider['image']['alt'] ?>" fetchpriority="high" loading="eager" decoding="async" 
+                                width="1920" height="1200"
+                            />
                         </div>
                         <div class="container">
                             <div class="hero-slider-item__content">
