@@ -866,11 +866,13 @@ function ha_ajax_submit_checkout_handler()
     $h3_style = 'color: #19232B; font-family: Arial, sans-serif; font-size: 18px; margin-top: 30px; margin-bottom: 15px;';
 
     // 1. Admin Email
+    $tour_title_plain = !empty($tour->post_title) ? wp_strip_all_tags($tour->post_title) : '';
+    $tour_title_html  = !empty($tour->post_title) ? esc_html($tour->post_title) : '';
     $admin_email = get_field('booking_notification_email', 'option') ?: get_option('admin_email');
-    $subject_admin = ($is_car_booking ? 'New Car Booking: ' : 'New Tour Booking: ') . $booking_ref;
+    $subject_admin = ($is_car_booking ? 'New Car Booking: ' : 'New Tour Booking: ') . ($tour_title_plain ? "{$tour_title_plain} - " : '') . $booking_ref;
 
     $message_admin = "<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;'>";
-    $message_admin .= "<h2 style='{$h2_style}'>" . ($is_car_booking ? 'New Car Booking Request' : 'New Tour Booking Request') . ": {$booking_ref}</h2>";
+    $message_admin .= "<h2 style='{$h2_style}'>" . ($is_car_booking ? 'New Car Booking Request' : 'New Tour Booking Request') . ($tour_title_html ? ": {$tour_title_html} ({$booking_ref})" : ": {$booking_ref}") . "</h2>";
     $message_admin .= "<h3 style='{$h3_style}'>Customer Information</h3>";
     $message_admin .= "<table style='{$table_style}'>";
     $message_admin .= "<tr><th style='{$th_style}'>Name</th><td style='{$td_style}'>" . esc_html($customer_name) . "</td></tr>";
@@ -905,10 +907,10 @@ function ha_ajax_submit_checkout_handler()
 
     // 2. Customer Confirmation Email
     if (is_email($customer_email)) {
-        $subject_customer = ($is_car_booking ? 'Car Booking Confirmation: ' : 'Booking Confirmation: ') . $booking_ref . ' - Hoi An Travel';
+        $subject_customer = ($is_car_booking ? 'Car Booking Confirmation: ' : 'Booking Confirmation: ') . ($tour_title_plain ? "{$tour_title_plain} - " : '') . $booking_ref . ' - Hoi An Travel';
 
         $message_customer = "<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;'>";
-        $message_customer .= "<h2 style='{$h2_style}'>" . ($is_car_booking ? 'Car Booking Confirmation' : 'Booking Confirmation') . ": {$booking_ref}</h2>";
+        $message_customer .= "<h2 style='{$h2_style}'>" . ($is_car_booking ? 'Car Booking Confirmation' : 'Booking Confirmation') . ($tour_title_html ? ": {$tour_title_html} ({$booking_ref})" : ": {$booking_ref}") . "</h2>";
         $message_customer .= "<p style='font-size: 15px; line-height: 1.6; color: #555;'>Dear <strong>" . esc_html($customer_name) . "</strong>,</p>";
         $message_customer .= "<p style='font-size: 15px; line-height: 1.6; color: #555;'>Thank you for choosing Hoi An Travel! We have received your booking details and our team will contact you shortly to confirm your reservation.</p>";
 
