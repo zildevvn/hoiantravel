@@ -191,6 +191,7 @@ $desc = get_field('desc_blog_tpl') ?: get_field('desc_cars_home');
                         while ($query->have_posts()):
                             $query->the_post();
                             ha_item_post();
+
                         endwhile;
                         wp_reset_postdata();
                     endif; ?>

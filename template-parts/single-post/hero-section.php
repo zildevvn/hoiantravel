@@ -26,7 +26,6 @@ $category   = (!empty($categories) && !is_wp_error($categories)) ? $categories[0
 // Author
 $author_id   = get_post_field('post_author', $post_id);
 $author_name = get_the_author_meta('display_name', $author_id) ?: __('Hoi An Insider', 'hoiantravel');
-$author_link = get_author_posts_url($author_id);
 
 // Date
 $date_formatted = get_the_date('M j, Y', $post_id);
@@ -89,9 +88,7 @@ $reading_time = max(1, (int) ceil($word_count / 200));
                         <?= ha_svg_icon('user'); ?>
                     </span>
                     <span class="hero-tour-meta__label">
-                        <a href="<?= esc_url($author_link); ?>" class="hero-post-meta__link">
-                            <?= esc_html($author_name); ?>
-                        </a>
+                        <?= esc_html($author_name); ?>
                     </span>
                 </div>
 

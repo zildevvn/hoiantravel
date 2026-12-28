@@ -14,7 +14,6 @@ $post_form = get_field('shortcode_form_post');
 $author_id = get_post_field('post_author', $post_id);
 $author_name = get_the_author_meta('display_name', $author_id) ?: __('Hoi An Insider', 'hoiantravel');
 $author_desc = get_the_author_meta('description', $author_id);
-$author_link = get_author_posts_url($author_id);
 $author_avatar = get_avatar($author_id, 72, '', esc_attr($author_name), ['class' => 'author-box__avatar-img']);
 
 // Post tags
@@ -64,7 +63,7 @@ $has_toc_shortcode = has_shortcode((string) get_post_field('post_content', $post
                     <div class="author-box__content">
                         <div class="author-box__eyebrow"><?= esc_html__('Article Contributor', 'hoiantravel'); ?></div>
                         <h4 class="author-box__name">
-                            <a href="<?= esc_url($author_link); ?>"><?= esc_html($author_name); ?></a>
+                            <?= esc_html($author_name); ?>
                         </h4>
                         <p class="author-box__bio mb-0">
                             <?php

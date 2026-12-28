@@ -354,7 +354,6 @@ function ha_item_post($post_id = null)
 
     $author_id = get_post_field('post_author', $post_id);
     $author_name = get_the_author_meta('display_name', $author_id) ?: __('Hoi An Insider', 'hoiantravel');
-    $author_link = get_author_posts_url($author_id);
     ?>
     <article <?php post_class('ha-post-card', $post_id); ?>>
         <div class="ha-post-card__media-wrap">
@@ -378,6 +377,17 @@ function ha_item_post($post_id = null)
                 </a>
             </h3>
 
+            <?php
+            $raw_excerpt = has_excerpt($post_id)
+                ? (string) get_the_excerpt($post_id)
+                : (string) get_post_field('post_content', $post_id);
+            $clean_excerpt = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags(strip_shortcodes($raw_excerpt))));
+            $card_excerpt  = $clean_excerpt !== '' ? wp_trim_words($clean_excerpt, 35, '...') : '';
+            if ($card_excerpt !== ''):
+                ?>
+                <p class="ha-post-card__excerpt"><?= esc_html($card_excerpt); ?></p>
+            <?php endif; ?>
+
             <div class="ha-post-card__divider" aria-hidden="true"></div>
 
             <div class="ha-post-card__meta">
@@ -396,9 +406,9 @@ function ha_item_post($post_id = null)
                     <span class="ha-post-card__meta-icon" aria-hidden="true">
                         <?= ha_svg_icon('user'); ?>
                     </span>
-                    <a href="<?= esc_url($author_link); ?>" class="ha-post-card__meta-text">
+                    <span class="ha-post-card__meta-text">
                         <?= esc_html($author_name); ?>
-                    </a>
+                    </span>
                 </div>
             </div>
 

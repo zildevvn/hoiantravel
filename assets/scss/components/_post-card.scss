@@ -125,7 +125,7 @@
         // font-size: 1.125rem;
         // font-weight: 700;
         // line-height: 1.4;
-        margin: 0 0 1rem;
+        margin: 0 0 0.625rem;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -143,7 +143,21 @@
         }
     }
 
-    // Divider Line: Horizontal separation line between title and meta row
+    // Excerpt: max 3 lines with uniform 3-line min-height
+    &__excerpt {
+        margin: 0 0 0.875rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: rgba($color-body, 0.78);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+        min-height: calc(3 * 1.5em);
+    }
+
+    // Divider Line: Horizontal separation line between excerpt and meta row
     &__divider {
         width: 100%;
         height: 1px;
