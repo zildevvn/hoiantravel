@@ -980,11 +980,6 @@ import { CountUp } from 'countup.js';
                         behavior: 'smooth',
                     });
 
-                    // Update URL hash cleanly without sudden page jump
-                    if (window.history && window.history.pushState) {
-                        window.history.pushState(null, null, href);
-                    }
-
                     clearTimeout(clickTimer);
                     clickTimer = setTimeout(() => {
                         isClickScrolling = false;
@@ -1334,6 +1329,54 @@ import { CountUp } from 'countup.js';
         });
     };
 
+    /**
+     * Global smooth scroll for internal anchor links (<a href="#id">) without mutating the URL hash
+     */
+    const initGlobalAnchorSmoothScroll = () => {
+        $(document).off('click.haSmoothAnchor').on('click.haSmoothAnchor', 'a[href^="#"]', function (e) {
+            if (e.isDefaultPrevented()) return;
+
+            const $link = $(this);
+            if (
+                $link.is('[data-bs-toggle], [data-toggle], [data-ha-modal-open], .option-item__read-more') ||
+                $link.closest('#vm-table-of-content').length
+            ) {
+                return;
+            }
+
+            const href = (this.getAttribute('href') || '').trim();
+            if (!href || href === '#' || href === '#0') return;
+
+            let targetId = href.slice(1);
+            try {
+                targetId = decodeURIComponent(targetId);
+            } catch (err) {
+                // Keep raw targetId if URI decoding fails
+            }
+
+            const target = document.getElementById(targetId) ||
+                (window.CSS && CSS.escape ? document.querySelector(`[name="${CSS.escape(targetId)}"]`) : null);
+            if (!target) return;
+
+            e.preventDefault();
+
+            const adminBar = document.getElementById('wpadminbar');
+            const adminBarHeight = adminBar ? adminBar.offsetHeight : 0;
+            const siteHeader = document.querySelector('header.site-header, header#masthead, .site-header, header');
+            const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+            const totalOffset = adminBarHeight + headerHeight + 16;
+
+            const elementTop = target.getBoundingClientRect().top + window.pageYOffset;
+            const targetScrollTop = Math.max(0, elementTop - totalOffset);
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            window.scrollTo({
+                top: targetScrollTop,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            });
+        });
+    };
+
     $(document).ready(function () {
         modalSearch();
         heroSlider();
@@ -1348,5 +1391,6 @@ import { CountUp } from 'countup.js';
         initLicenseModal();
         initCounters();
         initBookingModals();
+        initGlobalAnchorSmoothScroll();
     });
 })(jQuery);
