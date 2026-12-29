@@ -556,10 +556,11 @@ function ha_ajax_check_car_availability_handler()
         ));
     }
 
-    // Count suitable options where total_passengers <= type
+    // Count suitable options where total_passengers <= max passenger capacity
     $suitable_count = 0;
     foreach ($car_options as $option) {
-        $capacity = isset($option['type']) ? intval($option['type']) : 0;
+        $vehicle_type = isset($option['type']) ? intval($option['type']) : 0;
+        $capacity = function_exists('ha_get_car_max_passengers') ? ha_get_car_max_passengers($vehicle_type) : $vehicle_type;
         if ($total_passengers <= $capacity) {
             $suitable_count++;
         }
@@ -632,14 +633,15 @@ function ha_ajax_process_car_booking_handler()
     }
 
     $selected_option = $car_options[$option_id];
-    $capacity = isset($selected_option['type']) ? intval($selected_option['type']) : 0;
+    $vehicle_type = isset($selected_option['type']) ? intval($selected_option['type']) : 0;
+    $capacity = function_exists('ha_get_car_max_passengers') ? ha_get_car_max_passengers($vehicle_type) : $vehicle_type;
 
-    // Strict Capacity Validation: total passengers must not exceed vehicle type capacity
+    // Strict Capacity Validation: total passengers must not exceed vehicle passenger capacity
     if ($total_passengers > $capacity) {
         wp_send_json_error(array(
             'message' => sprintf(
                 __('This vehicle (%s) can accommodate at most %d passengers. You have %d passengers. Please choose a larger vehicle.', 'ha'),
-                ha_get_car_type_label($capacity),
+                ha_get_car_type_label($vehicle_type),
                 $capacity,
                 $total_passengers
             )
@@ -656,8 +658,8 @@ function ha_ajax_process_car_booking_handler()
         'tour_id' => $post_id,
         'car_id' => $post_id,
         'option_id' => $option_id,
-        'option_name' => !empty($selected_option['name']) ? $selected_option['name'] : ha_get_car_type_label($capacity),
-        'vehicle_type' => $capacity,
+        'option_name' => !empty($selected_option['name']) ? $selected_option['name'] : ha_get_car_type_label($vehicle_type),
+        'vehicle_type' => $vehicle_type,
         'date' => $date,
         'date_visit' => $date,
         'adults' => $adults,

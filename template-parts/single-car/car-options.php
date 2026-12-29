@@ -5,7 +5,7 @@
  * Renders available vehicle options for the selected passenger size.
  *
  * Business Rules:
- * 1. Capacity condition: $total_passengers <= intval($option['type']).
+ * 1. Capacity condition: $total_passengers <= ha_get_car_max_passengers($option['type']) (4 => 3, 7 => 5, 16 => 12).
  * 2. If passenger count exceeds capacity, the option is displayed as disabled/unfit.
  * 3. Price is charged strictly per vehicle, never per passenger.
  * 4. Only suitable options allow the customer to continue to checkout.
@@ -52,7 +52,8 @@ $car_metadata = [
 // Check if any option is suitable
 $suitable_count = 0;
 foreach ($car_options as $option) {
-    $capacity = isset($option['type']) ? intval($option['type']) : 0;
+    $vehicle_type = isset($option['type']) ? intval($option['type']) : 0;
+    $capacity = function_exists('ha_get_car_max_passengers') ? ha_get_car_max_passengers($vehicle_type) : $vehicle_type;
     if ($total_passengers <= $capacity) {
         $suitable_count++;
     }
@@ -112,7 +113,7 @@ foreach ($car_options as $option) {
                 <?= sprintf(esc_html__('Group Size (%d Passengers) Exceeds Single Vehicle Capacity', 'hoiantravel'), $total_passengers); ?>
             </h3>
             <p style="color: #555; max-width: 620px; margin: 0 auto 20px; line-height: 1.6;">
-                <?= esc_html__('Our largest single vehicle accommodates up to 16 passengers. For larger groups, our concierge team can seamlessly arrange multiple coordinated private vehicles with a customized group discount.', 'hoiantravel'); ?>
+                <?= esc_html__('Our largest single vehicle accommodates up to 12 passengers. For larger groups, our concierge team can seamlessly arrange multiple coordinated private vehicles with a customized group discount.', 'hoiantravel'); ?>
             </p>
             <div class="d-flex justify-content-center gap-3">
                 <?php $phone = get_field('phone', 'option'); ?>
@@ -132,12 +133,13 @@ foreach ($car_options as $option) {
             <?php
             $first_suitable_selected = false;
             foreach ($car_options as $key => $option):
-                $capacity = isset($option['type']) ? intval($option['type']) : 0;
+                $vehicle_type = isset($option['type']) ? intval($option['type']) : 0;
+                $capacity = function_exists('ha_get_car_max_passengers') ? ha_get_car_max_passengers($vehicle_type) : $vehicle_type;
                 $is_fit = ($total_passengers > 0 && $capacity > 0 && $total_passengers <= $capacity);
                 $price_raw = !empty($option['price']) ? floatval(str_replace(',', '', (string) $option['price'])) : 0;
 
-                $meta = isset($car_metadata[$capacity]) ? $car_metadata[$capacity] : [
-                    'name' => !empty($option['name']) ? $option['name'] : sprintf(__('Vehicle %d Seats', 'hoiantravel'), $capacity),
+                $meta = isset($car_metadata[$vehicle_type]) ? $car_metadata[$vehicle_type] : [
+                    'name' => !empty($option['name']) ? $option['name'] : sprintf(__('Vehicle %d Seats', 'hoiantravel'), $vehicle_type),
                     'desc' => '',
                     'icon' => 'car',
                     'luggage' => 'Standard luggage',

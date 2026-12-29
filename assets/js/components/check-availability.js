@@ -18,7 +18,7 @@ import { scrollToFullSection, haPostWithNonceRetry } from './ajax-pagination';
      * Quantity selector counter for adults & children
      */
     const initQuantitySelectors = () => {
-        const $selectors = $('.quantity-selector');
+        const $selectors = $('.quantity-selector:not(.ha-car-qty-selector)');
         if (!$selectors.length) return;
 
         // Prevent duplicate listener binding

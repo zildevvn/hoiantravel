@@ -253,11 +253,30 @@ if (!function_exists('ha_get_car_type_label')) {
 	{
 		$type_val = intval($type);
 		$labels = [
-			4  => __('Sedan (Up to 4 passengers)', 'hoiantravel'),
-			7  => __('SUV (Up to 7 passengers)', 'hoiantravel'),
-			16 => __('Van (Up to 16 passengers)', 'hoiantravel'),
+			4  => __('Sedan (Up to 3 passengers)', 'hoiantravel'),
+			7  => __('SUV (Up to 5 passengers)', 'hoiantravel'),
+			16 => __('Van (Up to 12 passengers)', 'hoiantravel'),
 		];
 		return isset($labels[$type_val]) ? $labels[$type_val] : sprintf(__('Vehicle (%d passengers)', 'hoiantravel'), $type_val);
+	}
+}
+
+if (!function_exists('ha_get_car_max_passengers')) {
+	/**
+	 * Get maximum passenger capacity for a vehicle type.
+	 *
+	 * @param string|int $type Vehicle type (4, 7, 16).
+	 * @return int
+	 */
+	function ha_get_car_max_passengers($type)
+	{
+		$type_val = intval($type);
+		$map = [
+			4  => 3,
+			7  => 5,
+			16 => 12,
+		];
+		return isset($map[$type_val]) ? $map[$type_val] : $type_val;
 	}
 }
 
