@@ -17,7 +17,14 @@ import { CountUp } from 'countup.js';
         const btnClose = modal.querySelector('.search-modal__close');
         const overlay = modal.querySelector('.search-modal__overlay');
         const input = modal.querySelector('.search-modal__input');
+        const clearBtn = modal.querySelector('.search-modal__clear');
+        const chips = modal.querySelectorAll('.search-modal__chip');
         const form = modal.querySelector('.search-modal__form');
+
+        const syncClearButton = () => {
+            if (!clearBtn || !input) return;
+            clearBtn.hidden = input.value.trim().length === 0;
+        };
 
         let isOpen = false;
         let lastFocusedElement = null;
@@ -36,6 +43,7 @@ import { CountUp } from 'countup.js';
             modal.setAttribute('aria-hidden', 'false');
             btnSearch.setAttribute('aria-expanded', 'true');
             document.body.classList.add('search-modal-open');
+            syncClearButton();
 
             // Shift focus to search input after modal is visible
             setTimeout(() => {
@@ -80,6 +88,36 @@ import { CountUp } from 'countup.js';
             btnClose.addEventListener('click', (e) => {
                 e.preventDefault();
                 closeModal();
+            });
+        }
+
+        // Input clear button & popular search chips
+        if (input) {
+            input.addEventListener('input', syncClearButton);
+        }
+
+        if (clearBtn && input) {
+            clearBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                input.value = '';
+                syncClearButton();
+                input.focus();
+            });
+        }
+
+        if (chips.length && input && form) {
+            chips.forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    const term = (chip.getAttribute('data-search-term') || '').trim();
+                    if (!term) return;
+                    input.value = term;
+                    syncClearButton();
+                    if (typeof form.requestSubmit === 'function') {
+                        form.requestSubmit();
+                    } else {
+                        form.submit();
+                    }
+                });
             });
         }
 
@@ -1377,6 +1415,157 @@ import { CountUp } from 'countup.js';
         });
     };
 
+    /**
+     * AJAX Search Type Filter Tabs & Pagination on Search Results Page
+     */
+    const initSearchPageTabs = () => {
+        const $section = $('#search-results');
+        if (!$section.length) return;
+
+        const searchQuery = ($section.attr('data-search-query') || '').trim();
+        if (!searchQuery) return;
+
+        const $tabs = $section.find('.ha-search-tabs__item');
+        if (!$tabs.length) return;
+
+        let activeRequest = null;
+
+        const getPagedFromUrl = (urlStr) => {
+            try {
+                const urlObj = new URL(urlStr, window.location.origin);
+                const pagedParam = parseInt(urlObj.searchParams.get('paged') || '', 10);
+                if (!isNaN(pagedParam) && pagedParam > 0) {
+                    return pagedParam;
+                }
+                const match = urlObj.pathname.match(/\/page\/(\d+)\/?/);
+                if (match && match[1]) {
+                    return parseInt(match[1], 10) || 1;
+                }
+            } catch (err) {
+                // Fallback to page 1
+            }
+            return 1;
+        };
+
+        const setActiveTabUI = (type) => {
+            $tabs.removeClass('is-active').removeAttr('aria-current');
+            $tabs.filter(`[data-search-type="${type}"]`).addClass('is-active').attr('aria-current', 'page');
+            $section.attr('data-current-type', type);
+        };
+
+        const fetchSearchResults = (type, paged, targetUrl, shouldPushState) => {
+            const ajaxUrl = window.php_data && window.php_data.ajax_url
+                ? window.php_data.ajax_url
+                : '/wp-admin/admin-ajax.php';
+
+            if (activeRequest && typeof activeRequest.abort === 'function') {
+                activeRequest.abort();
+            }
+
+            $section.addClass('is-loading');
+
+            activeRequest = $.ajax({
+                url: ajaxUrl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'ha_ajax_filter_search',
+                    s: searchQuery,
+                    type: type,
+                    paged: paged,
+                },
+                success: (response) => {
+                    if (!response || !response.success || !response.data) {
+                        if (targetUrl) {
+                            window.location.href = targetUrl;
+                        }
+                        return;
+                    }
+
+                    const data = response.data;
+                    const resolvedType = data.type || type;
+
+                    setActiveTabUI(resolvedType);
+
+                    const $list = $section.find('.ha-results-search-section__list');
+                    const $total = $section.find('.ha-results-search-section__total');
+                    const $pagination = $section.find('.ha-results-search-section__pagination');
+                    let $emptySlot = $section.find('.ha-search-empty-ajax');
+
+                    if (!$emptySlot.length && $pagination.length) {
+                        $emptySlot = $('<div class="ha-search-empty-ajax" hidden></div>').insertAfter($pagination);
+                    }
+
+                    if ($total.length && typeof data.summary_html === 'string') {
+                        $total.html(data.summary_html);
+                    }
+
+                    if (Number(data.count) === 0 && typeof data.empty_html === 'string' && data.empty_html) {
+                        if ($list.length) $list.empty().hide();
+                        if ($pagination.length) $pagination.empty().hide();
+                        if ($emptySlot.length) $emptySlot.html(data.empty_html).prop('hidden', false);
+                    } else {
+                        if ($emptySlot.length) $emptySlot.prop('hidden', true).empty();
+                        if ($list.length && typeof data.html === 'string') {
+                            $list.html(data.html).show();
+                        }
+                        if ($pagination.length && typeof data.pagination === 'string') {
+                            $pagination.html(data.pagination).show();
+                        }
+                    }
+
+                    if (shouldPushState && targetUrl && window.history && window.history.pushState) {
+                        window.history.pushState(
+                            { haSearch: true, s: searchQuery, type: resolvedType, paged: paged },
+                            '',
+                            targetUrl
+                        );
+                    }
+                },
+                error: (xhr, status) => {
+                    if (status !== 'abort' && targetUrl) {
+                        window.location.href = targetUrl;
+                    }
+                },
+                complete: () => {
+                    $section.removeClass('is-loading');
+                    activeRequest = null;
+                },
+            });
+        };
+
+        $section.off('click.haSearchTab').on('click.haSearchTab', '.ha-search-tabs__item, .ha-search-empty-view-all', function (e) {
+            e.preventDefault();
+            const $tab = $(this);
+            const type = $tab.attr('data-search-type') || 'all';
+            const currentType = $section.attr('data-current-type') || 'all';
+            if (type === currentType && getPagedFromUrl(window.location.href) === 1) {
+                return;
+            }
+            fetchSearchResults(type, 1, $tab.attr('href'), true);
+        });
+
+        $section.off('click.haSearchPagination').on('click.haSearchPagination', '.ha-results-search-section__pagination a', function (e) {
+            e.preventDefault();
+            const href = $(this).attr('href');
+            if (!href) return;
+            const currentType = $section.attr('data-current-type') || 'all';
+            const paged = getPagedFromUrl(href);
+            fetchSearchResults(currentType, paged, href, true);
+        });
+
+        $(window).off('popstate.haSearchTabs').on('popstate.haSearchTabs', function () {
+            try {
+                const urlObj = new URL(window.location.href);
+                const type = urlObj.searchParams.get('type') || 'all';
+                const paged = getPagedFromUrl(window.location.href);
+                fetchSearchResults(type, paged, window.location.href, false);
+            } catch (err) {
+                // Ignore malformed URL
+            }
+        });
+    };
+
     $(document).ready(function () {
         modalSearch();
         heroSlider();
@@ -1392,5 +1581,6 @@ import { CountUp } from 'countup.js';
         initCounters();
         initBookingModals();
         initGlobalAnchorSmoothScroll();
+        initSearchPageTabs();
     });
 })(jQuery);

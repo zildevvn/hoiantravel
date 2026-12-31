@@ -14,6 +14,14 @@ get_header();
 global $wp_query;
 $search_query  = trim(get_search_query());
 $total_results = isset($wp_query->found_posts) ? (int) $wp_query->found_posts : 0;
+$allowed_types = ['all', 'tours', 'cars', 'post'];
+$current_type  = isset($_GET['type']) ? sanitize_key(wp_unslash($_GET['type'])) : 'all';
+if (!in_array($current_type, $allowed_types, true)) {
+	$current_type = 'all';
+}
+$type_counts = (!empty($search_query) && function_exists('ha_get_search_type_counts'))
+	? ha_get_search_type_counts($search_query)
+	: ['all' => $total_results, 'tours' => 0, 'cars' => 0, 'post' => 0];
 $bg_banner     = function_exists('get_field') ? get_field('bg_banner', 'option') : '';
 $has_image     = !empty($bg_banner);
 
@@ -121,8 +129,43 @@ $breadcrumb_label = !empty($search_query)
 	</section>
 
 	<!-- 2. SEARCH RESULTS & EMPTY STATE -->
-	<section class="search-results ha-results-search-section" id="search-results" aria-label="<?php esc_attr_e('Search Results', 'hoiantravel'); ?>">
+	<section class="search-results ha-results-search-section" id="search-results"
+		data-search-query="<?php echo esc_attr($search_query); ?>"
+		data-current-type="<?php echo esc_attr($current_type); ?>"
+		aria-label="<?php esc_attr_e('Search Results', 'hoiantravel'); ?>">
 		<div class="container">
+			<?php if (!empty($search_query) && $type_counts['all'] > 0): ?>
+				<?php
+				$search_tabs = [
+					'all'   => __('All', 'hoiantravel'),
+					'tours' => __('Tours', 'hoiantravel'),
+					'cars'  => __('Private Cars', 'hoiantravel'),
+					'post'  => __('Articles', 'hoiantravel'),
+				];
+				?>
+				<nav class="ha-search-tabs" aria-label="<?php esc_attr_e('Filter search results by type', 'hoiantravel'); ?>">
+					<?php foreach ($search_tabs as $tab_key => $tab_label): ?>
+						<?php
+						$tab_count = isset($type_counts[$tab_key]) ? (int) $type_counts[$tab_key] : 0;
+						if ($tab_key !== 'all' && $tab_count === 0 && $current_type !== $tab_key) {
+							continue;
+						}
+						$is_active = ($current_type === $tab_key);
+						$tab_url = ($tab_key === 'all')
+							? add_query_arg(['s' => $search_query], home_url('/'))
+							: add_query_arg(['s' => $search_query, 'type' => $tab_key], home_url('/'));
+						?>
+						<a href="<?php echo esc_url($tab_url); ?>"
+							data-search-type="<?php echo esc_attr($tab_key); ?>"
+							class="ha-search-tabs__item<?= $is_active ? ' is-active' : ''; ?>"
+							<?= $is_active ? 'aria-current="page"' : ''; ?>>
+							<span class="ha-search-tabs__label"><?php echo esc_html($tab_label); ?></span>
+							<span class="ha-search-tabs__count"><?php echo esc_html(number_format_i18n($tab_count)); ?></span>
+						</a>
+					<?php endforeach; ?>
+				</nav>
+			<?php endif; ?>
+
 			<?php if (have_posts() && !empty($search_query)): ?>
 				<?php
 				$paged    = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
@@ -188,8 +231,6 @@ $breadcrumb_label = !empty($search_query)
 							ha_item_tour();
 						} elseif ($post_type === 'cars' && function_exists('ha_item_car')) {
 							ha_item_car();
-						} elseif ($post_type === 'cars' && function_exists('ha_car_tour_item')) {
-							ha_car_tour_item();
 						} else {
 							if (function_exists('ha_post_item')) {
 								ha_post_item();
@@ -209,130 +250,18 @@ $breadcrumb_label = !empty($search_query)
 					?>
 				</div>
 
+				<div class="ha-search-empty-ajax" hidden></div>
+
 			<?php else: ?>
 
 				<!-- Empty Search Results State -->
-				<div class="search-empty-state">
-					<div class="search-empty-state__card">
-						<div class="search-empty-state__content">
-							<div class="search-empty-state__icon" aria-hidden="true">
-								<?= ha_svg_icon('search-empty'); ?>
-							</div>
-
-							<?php if (!empty($search_query)): ?>
-								<h2 class="ha-heading search-empty-state__title">
-									<?php esc_html_e('No Matching Results Found', 'hoiantravel'); ?>
-								</h2>
-								<p class="search-empty-state__desc">
-									<?php esc_html_e("We couldn't find any tours, transfers, or articles matching", 'hoiantravel'); ?>
-									<span class="search-empty-state__keyword">&ldquo;<?php echo esc_html($search_query); ?>&rdquo;</span>.
-								</p>
-								<p class="search-empty-state__subdesc">
-									<?php esc_html_e('Please check your spelling, try a broader destination keyword, or search again below.', 'hoiantravel'); ?>
-								</p>
-							<?php else: ?>
-								<h2 class="ha-heading search-empty-state__title">
-									<?php esc_html_e('Discover Hoi An & Central Vietnam', 'hoiantravel'); ?>
-								</h2>
-								<p class="search-empty-state__desc">
-									<?php esc_html_e('Enter a keyword to search across our handcrafted tours, private car transfers, and local travel guides.', 'hoiantravel'); ?>
-								</p>
-							<?php endif; ?>
-
-							<!-- Inline Retry Search Form inside Empty State -->
-							<div class="search-empty-state__retry-form">
-								<form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="modern-search-form modern-search-form--light">
-									<div class="input-group">
-										<label for="ha-empty-search-input" class="visually-hidden">
-											<?php esc_html_e('Try another search keyword', 'hoiantravel'); ?>
-										</label>
-										<span class="search-icon" aria-hidden="true">
-											<?= ha_svg_icon('search-icon'); ?>
-										</span>
-										<input
-											type="search"
-											id="ha-empty-search-input"
-											name="s"
-											placeholder="<?php esc_attr_e('Try "Hoi An", "Hue", "My Son", "Coconut Boat"...', 'hoiantravel'); ?>"
-											value=""
-											autocomplete="off"
-											required
-										/>
-										<button type="submit" class="ha-button ha-button--primary search-submit">
-											<span><?php esc_html_e('Search Again', 'hoiantravel'); ?></span>
-											<?= ha_svg_icon('arrow-right'); ?>
-										</button>
-									</div>
-								</form>
-							</div>
-
-							<div class="search-empty-state__tips" aria-label="<?php esc_attr_e('Search suggestions', 'hoiantravel'); ?>">
-								<div class="search-empty-state__tip-card">
-									<?= ha_svg_icon('check-simple'); ?>
-									<span><?php esc_html_e('Check your spelling', 'hoiantravel'); ?></span>
-								</div>
-								<div class="search-empty-state__tip-card">
-									<?= ha_svg_icon('check-simple'); ?>
-									<span><?php esc_html_e('Use shorter keywords', 'hoiantravel'); ?></span>
-								</div>
-								<div class="search-empty-state__tip-card">
-									<?= ha_svg_icon('check-simple'); ?>
-									<span><?php esc_html_e('Search by destination', 'hoiantravel'); ?></span>
-								</div>
-								<div class="search-empty-state__tip-card">
-									<?= ha_svg_icon('check-simple'); ?>
-									<span><?php esc_html_e('Browse popular tours', 'hoiantravel'); ?></span>
-								</div>
-							</div>
-
-							<div class="search-empty-state__actions">
-								<a href="<?php echo esc_url(home_url('/hoi-an-tours/')); ?>" class="ha-button">
-									<?= ha_svg_icon('feature-compass'); ?>
-									<span><?php esc_html_e('Explore All Tours', 'hoiantravel'); ?></span>
-								</a>
-								<a href="<?php echo esc_url(home_url('/')); ?>" class="ha-button search-empty-state__btn-secondary">
-									<?= ha_svg_icon('arrow-left'); ?>
-									<span><?php esc_html_e('Back to Home', 'hoiantravel'); ?></span>
-								</a>
-							</div>
-						</div>
-					</div>
-
-					<?php
-					$popular_tours = new WP_Query([
-						'post_type'      => 'tours',
-						'posts_per_page' => 3,
-						'post_status'    => 'publish',
-						'orderby'        => 'date',
-						'order'          => 'DESC',
-					]);
-					if ($popular_tours->have_posts()):
-						?>
-						<div class="search-recommendations">
-							<header class="search-recommendations__header">
-								<span class="ha-badge">
-									<span class="ha-badge__icon" aria-hidden="true"><?= ha_svg_icon('feature-lantern'); ?></span>
-									<span class="ha-badge__text"><?php esc_html_e('Curated Experiences', 'hoiantravel'); ?></span>
-								</span>
-								<h3 class="ha-heading search-recommendations__title">
-									<?php esc_html_e('You Might Also Like', 'hoiantravel'); ?>
-								</h3>
-							</header>
-
-							<div class="ha-results-search-section__list">
-								<?php
-								while ($popular_tours->have_posts()):
-									$popular_tours->the_post();
-									if (function_exists('ha_item_tour')) {
-										ha_item_tour();
-									}
-								endwhile;
-								wp_reset_postdata();
-								?>
-							</div>
-						</div>
-					<?php endif; ?>
-				</div>
+				<?php
+				get_template_part('template-parts/search-empty-state', null, [
+					'search_query' => $search_query,
+					'current_type' => $current_type,
+					'all_count'    => isset($type_counts['all']) ? (int) $type_counts['all'] : 0,
+				]);
+				?>
 
 			<?php endif; ?>
 		</div>

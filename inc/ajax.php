@@ -314,6 +314,117 @@ function ha_ajax_filter_posts_handler()
 }
 
 /**
+ * AJAX: Filter Search Results by Post Type & Pagination
+ */
+add_action('wp_ajax_ha_ajax_filter_search', 'ha_ajax_filter_search_handler');
+add_action('wp_ajax_nopriv_ha_ajax_filter_search', 'ha_ajax_filter_search_handler');
+function ha_ajax_filter_search_handler()
+{
+    $search_query = isset($_POST['s']) ? trim(sanitize_text_field(wp_unslash($_POST['s']))) : '';
+    $type = isset($_POST['type']) ? sanitize_key(wp_unslash($_POST['type'])) : 'all';
+    $paged = isset($_POST['paged']) ? max(1, intval($_POST['paged'])) : 1;
+
+    $allowed_types = array('tours', 'cars', 'post');
+    $post_type = in_array($type, $allowed_types, true) ? array($type) : $allowed_types;
+    $normalized_type = in_array($type, $allowed_types, true) ? $type : 'all';
+
+    if ($search_query === '') {
+        wp_send_json_error(array('message' => __('Missing search keyword.', 'hoiantravel')));
+    }
+
+    $per_page = (int) get_option('posts_per_page', 10);
+    if ($per_page <= 0) {
+        $per_page = 10;
+    }
+
+    $query = new WP_Query(array(
+        'post_type'          => $post_type,
+        'post_status'        => 'publish',
+        'posts_per_page'     => $per_page,
+        'paged'              => $paged,
+        's'                  => $search_query,
+        'ha_advanced_search' => true,
+    ));
+
+    ob_start();
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $item_type = get_post_type();
+
+            if ($item_type === 'tours' && function_exists('ha_item_tour')) {
+                ha_item_tour();
+            } elseif ($item_type === 'cars' && function_exists('ha_item_car')) {
+                ha_item_car();
+            } elseif (function_exists('ha_post_item')) {
+                ha_post_item();
+            }
+        }
+        wp_reset_postdata();
+    }
+    $html = ob_get_clean();
+
+    $total_results = (int) $query->found_posts;
+    $start = ($paged - 1) * $per_page + 1;
+    $end = min($paged * $per_page, $total_results);
+
+    ob_start();
+    if ($total_results > $per_page) {
+        printf(
+            esc_html__('Showing %1$s–%2$s of %3$s results for', 'hoiantravel'),
+            '<strong>' . esc_html(number_format_i18n($start)) . '</strong>',
+            '<strong>' . esc_html(number_format_i18n($end)) . '</strong>',
+            '<strong>' . esc_html(number_format_i18n($total_results)) . '</strong>'
+        );
+    } else {
+        printf(
+            _n(
+                'Showing %s result for',
+                'Showing %s results for',
+                $total_results,
+                'hoiantravel'
+            ),
+            '<strong>' . esc_html(number_format_i18n($total_results)) . '</strong>'
+        );
+    }
+    echo ' <span class="ha-results-search-section__query">&ldquo;' . esc_html($search_query) . '&rdquo;</span>';
+    $summary_html = ob_get_clean();
+
+    ob_start();
+    $pagination_args = array('s' => $search_query);
+    if ($normalized_type !== 'all') {
+        $pagination_args['type'] = $normalized_type;
+    }
+    if (function_exists('ha_pagination')) {
+        ha_pagination($paged, $query->max_num_pages, $pagination_args);
+    }
+    $pagination = ob_get_clean();
+
+    $empty_html = '';
+    if ($total_results === 0) {
+        $type_counts = function_exists('ha_get_search_type_counts') ? ha_get_search_type_counts($search_query) : array('all' => 0);
+        ob_start();
+        get_template_part('template-parts/search-empty-state', null, array(
+            'search_query' => $search_query,
+            'current_type' => $normalized_type,
+            'all_count'    => isset($type_counts['all']) ? (int) $type_counts['all'] : 0,
+        ));
+        $empty_html = ob_get_clean();
+    }
+
+    wp_send_json_success(array(
+        'html'         => $html,
+        'pagination'   => $pagination,
+        'summary_html' => $summary_html,
+        'empty_html'   => $empty_html,
+        'count'        => $total_results,
+        'current_page' => $paged,
+        'max_pages'    => (int) $query->max_num_pages,
+        'type'         => $normalized_type,
+    ));
+}
+
+/**
  * AJAX: Check Tour Options Availability
  */
 /**

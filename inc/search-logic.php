@@ -3,27 +3,50 @@
  * Advanced Search Logic
  */
 
-add_filter('posts_search', 'vm_advanced_search_where', 20, 2);
-function vm_advanced_search_where($search, $wp_query)
+/**
+ * Restrict main search query to public content types (tours, cars, post)
+ * and optionally filter by ?type=tours|cars|post.
+ */
+add_action('pre_get_posts', 'ha_search_filter_query');
+function ha_search_filter_query($query)
+{
+    if (!is_admin() && $query->is_main_query() && $query->is_search()) {
+        $allowed_types = ['tours', 'cars', 'post'];
+        $requested_type = isset($_GET['type']) ? sanitize_key(wp_unslash($_GET['type'])) : 'all';
+
+        if (in_array($requested_type, $allowed_types, true)) {
+            $query->set('post_type', [$requested_type]);
+        } else {
+            $query->set('post_type', $allowed_types);
+        }
+    }
+}
+
+/**
+ * Build reusable WHERE SQL fragment for advanced search matching.
+ */
+function ha_build_advanced_search_where_sql($search_query)
 {
     global $wpdb;
 
-    if (!is_admin() && $wp_query->is_main_query() && $wp_query->is_search()) {
-        $search_query = $wp_query->get('s');
-        if (empty($search_query))
-            return $search;
+    $search_query = trim((string) $search_query);
+    if ($search_query === '') {
+        return '';
+    }
 
-        $words = vm_get_search_tokens($search_query);
-        if (empty($words))
-            return $search;
+    $words = vm_get_search_tokens($search_query);
 
-        $exact_like = '%' . $wpdb->esc_like($search_query) . '%';
-        $stripped_like = '%' . $wpdb->esc_like(str_replace(' ', '', $search_query)) . '%';
+    $exact_like = '%' . $wpdb->esc_like($search_query) . '%';
+    $stripped_query = str_replace(' ', '', $search_query);
+    $stripped_like = '%' . $wpdb->esc_like($stripped_query) . '%';
 
-        $conditions = [];
-        $conditions[] = $wpdb->prepare("({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_content LIKE %s)", $exact_like, $exact_like);
+    $conditions = [];
+    $conditions[] = $wpdb->prepare("({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_content LIKE %s)", $exact_like, $exact_like);
+    if ($stripped_query !== '') {
         $conditions[] = $wpdb->prepare("(REPLACE({$wpdb->posts}.post_title, ' ', '') LIKE %s)", $stripped_like);
+    }
 
+    if (!empty($words)) {
         foreach ($words as $word) {
             $word_like = '%' . $wpdb->esc_like($word) . '%';
             $conditions[] = $wpdb->prepare("({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_content LIKE %s)", $word_like, $word_like);
@@ -33,8 +56,62 @@ function vm_advanced_search_where($search, $wp_query)
                 $conditions[] = $wpdb->prepare("({$wpdb->posts}.post_title LIKE %s)", $trunc_like);
             }
         }
+    }
 
-        return " AND (" . implode(' OR ', $conditions) . ")";
+    return " AND (" . implode(' OR ', $conditions) . ")";
+}
+
+/**
+ * Get result counts grouped by post type for the current search query.
+ *
+ * @param string $search_query
+ * @return array{all:int, tours:int, cars:int, post:int}
+ */
+function ha_get_search_type_counts($search_query)
+{
+    global $wpdb;
+
+    $counts = [
+        'all'   => 0,
+        'tours' => 0,
+        'cars'  => 0,
+        'post'  => 0,
+    ];
+
+    $where_sql = ha_build_advanced_search_where_sql($search_query);
+    if ($where_sql === '') {
+        return $counts;
+    }
+
+    $sql = "SELECT {$wpdb->posts}.post_type, COUNT(DISTINCT {$wpdb->posts}.ID) AS total
+            FROM {$wpdb->posts}
+            WHERE {$wpdb->posts}.post_status = 'publish'
+              AND {$wpdb->posts}.post_type IN ('tours', 'cars', 'post')
+              {$where_sql}
+            GROUP BY {$wpdb->posts}.post_type";
+
+    $rows = $wpdb->get_results($sql);
+    if (!empty($rows)) {
+        foreach ($rows as $row) {
+            if (isset($counts[$row->post_type])) {
+                $counts[$row->post_type] = (int) $row->total;
+                $counts['all'] += (int) $row->total;
+            }
+        }
+    }
+
+    return $counts;
+}
+
+add_filter('posts_search', 'vm_advanced_search_where', 20, 2);
+function vm_advanced_search_where($search, $wp_query)
+{
+    if (!is_admin() && ($wp_query->is_main_query() || $wp_query->get('ha_advanced_search')) && $wp_query->is_search()) {
+        $search_query = $wp_query->get('s');
+        $where_sql = ha_build_advanced_search_where_sql($search_query);
+        if ($where_sql !== '') {
+            return $where_sql;
+        }
     }
 
     return $search;
@@ -45,7 +122,7 @@ function vm_advanced_search_clauses($clauses, $wp_query)
 {
     global $wpdb;
 
-    if (!is_admin() && $wp_query->is_main_query() && $wp_query->is_search()) {
+    if (!is_admin() && ($wp_query->is_main_query() || $wp_query->get('ha_advanced_search')) && $wp_query->is_search()) {
         $search_query = $wp_query->get('s');
         if (empty($search_query))
             return $clauses;
